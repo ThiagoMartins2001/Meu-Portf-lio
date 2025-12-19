@@ -1,54 +1,58 @@
-# 🚀 Portfólio Dev.Martins
+# Portfólio Dev.Martins
 
-Este é o portfólio oficial de **Dev.Martins**, desenvolvido para apresentar projetos, habilidades e experiências como **Desenvolvedor Full-Stack**. O projeto foi criado com foco em **Alta Performance**, **Design Moderno** e **Experiência do Usuário (UX)**.
+Bem-vindo ao repositório oficial do meu portfólio profissional. Este projeto foi concebido para demonstrar expertise em desenvolvimento web moderno, focando em arquitetura limpa, performance e experiência do usuário.
 
-![Preview](assets/preview.png)
+## Sobre o Projeto
 
----
+Esta aplicação serve como uma vitrine interativa dos meus trabalhos e habilidades como Desenvolvedor Full-Stack. O design adota uma estética minimalista e profissional, utilizando as mais recentes tecnologias do ecossistema React para garantir uma navegação fluida e responsiva.
 
-## 🛠️ Tecnologias Utilizadas
+## Stack Tecnológica
 
-Este projeto utiliza as tecnologias mais recentes do ecossistema React:
+O desenvolvimento deste portfólio baseou-se em ferramentas de ponta para assegurar qualidade e manutenibilidade:
 
--   **Next.js 16** (App Router): Framework React para produção com renderização híbrida.
--   **React 19**: Biblioteca para construção de interfaces de usuário.
--   **Tailwind CSS 4**: Framework de utilitários CSS para estilização rápida e responsiva.
--   **Framer Motion**: Biblioteca para animações fluidas e complexas.
--   **Lenis**: Rolagem suave (smooth scrolling) para uma experiência premium.
--   **Lucide React**: Biblioteca de ícones leve e moderna.
+*   **Next.js 16 (App Router):** Utilizado para renderização eficiente e estruturação robusta das rotas.
+*   **React 19:** Aproveitando os recursos mais novos da biblioteca para construção de interfaces.
+*   **Tailwind CSS 4:** Para estilização ágil, moderna e totalmente responsiva.
+*   **TypeScript:** Garantindo tipagem estática e segurança no código.
+*   **Framer Motion:** Implementação de animações sofisticadas e transições suaves.
+*   **Lenis:** Biblioteca para controle avançado de scroll.
+*   **Lucide React:** Conjunto de ícones vetoriais leves e consistentes.
 
-## 🎯 Propósito do Projeto
+## Funcionalidades Principais
 
-O objetivo principal deste portfólio é demonstrar a capacidade técnica na construção de aplicações web modernas, responsivas e performáticas. Ele serve como um hub central para:
+*   **Internacionalização (i18n):** Suporte nativo para múltiplos idiomas (Português/Inglês).
+*   **Modo Escuro:** Design otimizado para conforto visual em ambientes com pouca luz.
+*   **Animações de Interface:** Elementos interativos que enriquecem a UX sem comprometer a performance.
+*   **Responsividade:** Layout adaptável para dispositivos móveis, tablets e desktops.
 
--   Exibir projetos desenvolvidos.
--   Compartilhar informações de contato profissional.
--   Demonstrar domínio sobre stack moderna (Next.js 16, Tailwind, etc).
--   Oferecer uma experiência de navegação fluida e agradável.
+## Configuração e Execução
 
----
-
-## 🚀 Como Executar Localmente
+Para rodar este projeto em seu ambiente local, siga as instruções abaixo:
 
 1.  **Clone o repositório:**
     ```bash
     git clone https://github.com/paulorag/portfolio.git
-    cd portfolio
     ```
 
 2.  **Instale as dependências:**
+    Navegue até a pasta do projeto e execute:
     ```bash
     npm install
+    # ou
+    yarn install
     ```
 
-3.  **Execute o servidor de desenvolvimento:**
+3.  **Inicie o servidor de desenvolvimento:**
     ```bash
     npm run dev
     ```
 
-4.  **Acesse:**
-    Abra [http://localhost:3000](http://localhost:3000) no seu navegador.
+4.  **Acesse a aplicação:**
+    Abra seu navegador e vá para `http://localhost:3000`.
+
+## Contato
+
+Sinta-se à vontade para explorar o código e entrar em contato para oportunidades ou colaborações.
 
 ---
-
-© 2025 Dev.Martins. Todos os direitos reservados.
+© 2025 Dev.Martins
