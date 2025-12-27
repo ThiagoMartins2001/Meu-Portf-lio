@@ -67,7 +67,7 @@ export const dictionary = {
                 </>
             ),
             stackTitle: "Minha Stack",
-            stackBackend: "Back-end & Java",
+            stackBackend: "Back-end",
             stackFrontend: "Front-end",
             stackData: "Dados & DevOps",
         },
@@ -187,7 +187,7 @@ export const dictionary = {
                 </>
             ),
             stackTitle: "My Stack",
-            stackBackend: "Back-end & Java",
+            stackBackend: "Back-end",
             stackFrontend: "Front-end",
             stackData: "Data & DevOps",
         },

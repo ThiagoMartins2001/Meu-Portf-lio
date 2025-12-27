@@ -209,19 +209,65 @@ export function Hero() {
 
             <div className="container mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
 
-                {/* Left Column: Profile Photo */}
+                {/* Left Column: Text Info */}
                 <motion.div
                     initial={{ opacity: 0, x: -50 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="flex justify-center md:justify-end"
+                    className="flex flex-col justify-center items-start gap-6"
                 >
-                    <div className="relative w-full max-w-sm aspect-square bg-white/5 backdrop-blur-md border border-white/5 rounded-3xl p-4 shadow-2xl glass-frame">
-                        <img
-                            src="/assets/profile.jpg"
-                            alt="Thiago Martins"
-                            className="w-full h-full object-cover rounded-2xl shadow-lg"
-                        />
+                    <div className="inline-block px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium">
+                        {dict.hero.badge}
+                    </div>
+
+                    <div className="space-y-2">
+                        <span className="text-xl md:text-2xl text-gray-400 font-medium">
+                            {dict.hero.greeting}
+                        </span>
+                        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white">
+                            Thiago <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">Martins</span>
+                        </h1>
+                    </div>
+
+                    <p className="text-lg text-gray-400 leading-relaxed max-w-xl">
+                        {dict.hero.role}
+                    </p>
+
+                    <div className="flex flex-wrap gap-4 items-center mt-2">
+                        <Link
+                            href="#projetos"
+                            className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-all flex items-center gap-2 shadow-lg shadow-blue-500/20"
+                        >
+                            {dict.hero.btnProject}
+                            <ArrowRight size={20} />
+                        </Link>
+
+                        <div className="flex gap-4 ml-4 px-4 py-2 border-l border-white/10">
+                            <a
+                                href="https://github.com/ThiagoMartins2001"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-gray-400 hover:text-white transition-colors"
+                            >
+                                <Github size={24} />
+                            </a>
+                            <a
+                                href="https://www.linkedin.com/in/thiagomartinssobral/"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-gray-400 hover:text-blue-400 transition-colors"
+                            >
+                                <Linkedin size={24} />
+                            </a>
+                            <a
+                                href="https://www.instagram.com/_hey.martins_/"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="text-gray-400 hover:text-pink-500 transition-colors"
+                            >
+                                <Instagram size={24} />
+                            </a>
+                        </div>
                     </div>
                 </motion.div>
 
@@ -261,38 +307,7 @@ export function Hero() {
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap gap-4 justify-center md:justify-start">
 
-                        <a
-                            href="https://github.com/ThiagoMartins2001"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="p-3 rounded-lg border border-white/10 hover:bg-white/5 transition-colors"
-                            aria-label="GitHub"
-                        >
-                            <Github size={24} />
-                        </a>
-
-                        <a
-                            href="https://www.linkedin.com/in/thiagomartinssobral/"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="p-3 rounded-lg border border-white/10 hover:bg-white/5 transition-colors"
-                            aria-label="LinkedIn"
-                        >
-                            <Linkedin size={24} />
-                        </a>
-
-                        <a
-                            href="https://www.instagram.com/_hey.martins_/"
-                            target="_blank"
-                            rel="noreferrer"
-                            className="p-3 rounded-lg border border-white/10 hover:bg-white/5 transition-colors"
-                            aria-label="Instagram"
-                        >
-                            <Instagram size={24} />
-                        </a>
-                    </div>
                 </motion.div>
             </div>
         </section>
