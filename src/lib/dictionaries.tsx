@@ -3,6 +3,12 @@ import React from "react";
 export const dictionary = {
     pt: {
         header: {
+            brand: (
+                <>
+                    Bem-vindo ao meu{" "}
+                    <span className="text-blue-500">Portfólio</span>
+                </>
+            ),
             items: [
                 { name: "Sobre", href: "#sobre" },
                 { name: "Projetos", href: "#projetos" },
@@ -26,44 +32,54 @@ export const dictionary = {
             me: "Mim",
             description1: (
                 <>
-                    Sou um desenvolvedor focado em transformar desafios de
-                    negócio em software eficiente. Minha atuação combina a
-                    robustez do <strong className="text-gray-100">Java</strong>{" "}
-                    com a agilidade do ecossistema{" "}
-                    <strong className="text-gray-100">JavaScript</strong>.
+                    Sou desenvolvedor e estudante de Ciência da Computação.
+                    Iniciei minha trajetória na área por meio do desenvolvimento
+                    de scripts para jogos na plataforma CFX, quando passei a
+                    enxergar a tecnologia não apenas como entretenimento, mas
+                    como uma forma de criar soluções e gerar valor.
                 </>
             ),
             description2: (
                 <>
-                    Na minha experiência profissional atual, especializo-me em
-                    traduzir necessidades complexas em{" "}
-                    <span className="text-blue-500 font-semibold">
-                        soluções de dados
-                    </span>{" "}
-                    e relatórios automatizados utilizando{" "}
-                    <span className="text-blue-500 font-semibold">
-                        SQL Oracle
-                    </span>
-                    . Também trago uma bagagem sólida em sustentação de sistemas
-                    críticos (NOC), onde desenvolvi resiliência e foco em
-                    estabilidade.
+                    Atualmente, atuo com{" "}
+                    <strong className="text-gray-100">
+                        Java e Spring Boot
+                    </strong>
+                    , tecnologias pelas quais desenvolvi um forte interesse por
+                    serem completas e permitirem atuação em diferentes tipos de
+                    aplicações, como{" "}
+                    <strong className="text-gray-100">
+                        web, desktop e mobile
+                    </strong>
+                    . Escolhi{" "}
+                    <strong className="text-gray-100">Java</strong> após
+                    pesquisas de mercado, considerando demanda, remuneração e o
+                    desafio de trabalhar com uma linguagem{" "}
+                    <strong className="text-gray-100">fortemente tipada</strong>
+                    , o que acabou se tornando um gosto pessoal.
                 </>
             ),
             description3: (
                 <>
-                    Hoje, meu objetivo é atuar como{" "}
+                    Hoje, trabalho com desenvolvimento de aplicações web
+                    utilizando{" "}
+                    <strong className="text-gray-100">
+                        Node.js, TypeScript, React, Next.js
+                    </strong>
+                    , além de{" "}
+                    <strong className="text-gray-100">
+                        Java com Spring Boot, MySQL e Docker
+                    </strong>
+                    , focando na criação de{" "}
                     <span className="text-blue-500 font-semibold">
-                        Full-Stack
+                        APIs, microsserviços e sistemas escaláveis
                     </span>
-                    , unindo{" "}
-                    <strong className="text-gray-100">Spring Boot</strong> no
-                    back-end e{" "}
+                    . Nos últimos meses, tenho direcionado meus estudos para{" "}
                     <span className="text-blue-500 font-semibold">
-                        Next.js/React
-                    </span>{" "}
-                    no front-end. Valorizo código limpo,{" "}
-                    <span className="text-blue-500 font-semibold">TDD</span> e
-                    metodologias ágeis para entregar valor real e contínuo.
+                        arquitetura de software
+                    </span>
+                    , priorizando uma base sólida antes da implementação do
+                    código.
                 </>
             ),
             stackTitle: "Minha Stack",
@@ -115,12 +131,18 @@ export const dictionary = {
         footer: {
             title: "Vamos",
             subtitle: "conversar?",
-            text: "Estou disponível para novas oportunidades. Se busca um desenvolvedor que une a solidez do Java com a modernidade do React, me mande um oi.",
+            text: "",
             copy: "Desenvolvido com Next.js 15 & Tailwind CSS.",
         },
     },
     en: {
         header: {
+            brand: (
+                <>
+                    Welcome to my{" "}
+                    <span className="text-blue-500">Portfolio</span>
+                </>
+            ),
             items: [
                 { name: "About", href: "#sobre" },
                 { name: "Projects", href: "#projetos" },
@@ -235,7 +257,7 @@ export const dictionary = {
         footer: {
             title: "Let's",
             subtitle: "talk?",
-            text: "I am available for new opportunities. If you are looking for a developer who combines Java solidity with React modernity, say hello.",
+            text: "",
             copy: "Developed with Next.js 15 & Tailwind CSS.",
         },
     },

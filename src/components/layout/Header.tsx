@@ -28,7 +28,7 @@ export function Header() {
                         strokeWidth={2}
                     />
                     <span className="text-gray-200">
-                        Dev<span className="text-blue-500">.Martins</span>
+                        {dict.header.brand}
                     </span>
                 </Link>
 
