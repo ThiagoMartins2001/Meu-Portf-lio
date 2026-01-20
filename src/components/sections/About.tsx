@@ -58,9 +58,9 @@ export function About() {
                         transition={{ duration: 0.5 }}
                         className="flex justify-center md:justify-center"
                     >
-                        <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-full p-2 border border-white/10 bg-white/5 shadow-2xl group">
+                        <div className="relative w-96 h-96 md:w-[28rem] md:h-[28rem] rounded-full p-2 border border-white/10 bg-white/5 shadow-2xl group">
                             {/* Light Beam / Glow Effect */}
-                            <div className="absolute -inset-1 bg-[conic-gradient(transparent,theme(colors.blue.900),theme(colors.blue.600),theme(colors.blue.900),transparent)] rounded-full blur-md opacity-80 animate-spin-slow -z-10 group-hover:opacity-100 transition-opacity duration-500" />
+                            <div className="absolute -inset-1 bg-[conic-gradient(transparent,theme(colors.blue.600),theme(colors.cyan.400),theme(colors.blue.600),transparent)] rounded-full blur-md opacity-100 animate-spin-slow -z-10 transition-opacity duration-500" />
                             <img
                                 src="/assets/profile.jpg"
                                 alt="Profile"
@@ -84,9 +84,24 @@ export function About() {
                         </h2>
 
                         <div className="space-y-4 text-gray-400 text-lg leading-relaxed text-justify">
-                            <p>{dict.about.description1}</p>
-                            <p>{dict.about.description2}</p>
-                            <p>{dict.about.description3}</p>
+                            <motion.p
+                                whileHover={{ scale: 1.02 }}
+                                transition={{ type: "spring", stiffness: 300 }}
+                            >
+                                {dict.about.description1}
+                            </motion.p>
+                            <motion.p
+                                whileHover={{ scale: 1.02 }}
+                                transition={{ type: "spring", stiffness: 300 }}
+                            >
+                                {dict.about.description2}
+                            </motion.p>
+                            <motion.p
+                                whileHover={{ scale: 1.02 }}
+                                transition={{ type: "spring", stiffness: 300 }}
+                            >
+                                {dict.about.description3}
+                            </motion.p>
                         </div>
                     </motion.div>
                 </div>

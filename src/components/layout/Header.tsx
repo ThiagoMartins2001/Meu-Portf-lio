@@ -15,7 +15,7 @@ export function Header() {
 
     return (
         <header className="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 supports-[backdrop-filter]:bg-[#0a0a0a]/60">
-            <div className="container mx-auto flex h-16 items-center justify-between px-4 md:px-6">
+            <div className="w-full flex h-16 items-center justify-between px-4 md:px-8">
                 <Link
                     href="#inicio"
                     className="flex items-center gap-2 font-bold text-xl tracking-tight hover:opacity-80 transition-opacity group z-50 relative"

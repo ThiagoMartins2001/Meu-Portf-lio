@@ -5,8 +5,7 @@ export const dictionary = {
         header: {
             brand: (
                 <>
-                    Bem-vindo ao meu{" "}
-                    <span className="text-blue-500">Portfólio</span>
+                    Thiago <span className="text-blue-500">Martins</span>
                 </>
             ),
             items: [
@@ -139,8 +138,7 @@ export const dictionary = {
         header: {
             brand: (
                 <>
-                    Welcome to my{" "}
-                    <span className="text-blue-500">Portfolio</span>
+                    Thiago <span className="text-blue-500">Martins</span>
                 </>
             ),
             items: [
