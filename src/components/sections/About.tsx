@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Database, Layout, Server } from "lucide-react";
+import { Database, Layout, Server, AppWindow, FileCode, Palette, MonitorPlay, Coffee, Cpu, Cloud, Container, DatabaseZap, GitBranch } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export function About() {
@@ -47,7 +47,7 @@ export function About() {
             id="sobre"
             className="py-20 px-4 md:px-6 scroll-mt-28 bg-[#0a0a0a] relative z-10"
         >
-            <div className="container mx-auto max-w-6xl flex flex-col gap-20">
+            <div className="container mx-auto max-w-6xl flex flex-col gap-40">
                 {/* Top Row: Photo & Bio */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                     {/* Left: Profile Photo */}
@@ -105,51 +105,6 @@ export function About() {
                         </div>
                     </motion.div>
                 </div>
-
-                {/* Bottom Row: Stack */}
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="flex flex-col gap-8"
-                >
-                    <div className="flex items-center gap-4">
-                        <h3 className="text-2xl font-bold whitespace-nowrap">
-                            {dict.about.stackTitle}
-                        </h3>
-                        <div className="h-px bg-white/10 w-full" />
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                        {skills.map((category, index) => (
-                            <div
-                                key={index}
-                                className="p-6 rounded-2xl border border-white/10 bg-white/5 hover:border-blue-500/30 transition-all shadow-sm hover:shadow-blue-500/5 group"
-                            >
-                                <div className="flex items-center gap-4 mb-6">
-                                    <div className="p-3 rounded-xl bg-[#0a0a0a] border border-white/10 group-hover:border-blue-500/30 transition-colors">
-                                        {category.icon}
-                                    </div>
-                                    <h4 className="font-semibold text-xl text-gray-200">
-                                        {category.title}
-                                    </h4>
-                                </div>
-
-                                <div className="flex flex-wrap gap-2">
-                                    {category.techs.map((tech) => (
-                                        <span
-                                            key={tech}
-                                            className="px-3 py-1.5 text-sm rounded-lg bg-blue-500/5 text-blue-400 border border-blue-500/10 font-medium"
-                                        >
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </motion.div>
             </div>
         </section>
     );

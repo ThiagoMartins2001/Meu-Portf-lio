@@ -10,6 +10,8 @@ export const dictionary = {
             ),
             items: [
                 { name: "Sobre", href: "#sobre" },
+                { name: "Stack", href: "#stack" },
+                { name: "Experiências", href: "#experiencia" },
                 { name: "Projetos", href: "#projetos" },
                 { name: "Contato", href: "#contato" },
             ],
@@ -143,6 +145,8 @@ export const dictionary = {
             ),
             items: [
                 { name: "About", href: "#sobre" },
+                { name: "Stack", href: "#stack" },
+                { name: "Experience", href: "#experiencia" },
                 { name: "Projects", href: "#projetos" },
                 { name: "Contact", href: "#contato" },
             ],
