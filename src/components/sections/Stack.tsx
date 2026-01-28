@@ -60,13 +60,16 @@ export function Stack() {
     // but we mapped best approximations above.
 
     return (
-        <section id="stack" className="py-24 px-4 md:px-6 bg-[#0a0a0a] scroll-mt-20">
+        <section id="stack" className="py-24 px-4 md:px-6 bg-[#0a0a0a] scroll-mt-20 relative z-10">
             <div className="container mx-auto max-w-5xl">
+
+                {/* Separator */}
+                <div className="w-full max-w-2xl mx-auto h-px bg-gradient-to-r from-transparent via-white/25 to-transparent mb-20" />
 
                 {/* Header */}
                 <div className="mb-16">
                     <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-                        Minha Stack
+                        Minhas Stacks
                     </h2>
                     <p className="text-gray-400 text-lg max-w-2xl leading-relaxed">
                         Uma seleção de tecnologias que utilizo para construir aplicações

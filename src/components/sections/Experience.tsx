@@ -45,7 +45,7 @@ export function Experience() {
     ];
 
     return (
-        <section id="experiencia" className="py-24 px-4 md:px-6 bg-[#0a0a0a] relative z-10">
+        <section id="experiencia" className="py-24 px-4 md:px-6 scroll-mt-20 relative z-10">
             <div className="container mx-auto max-w-5xl">
 
                 <motion.div
