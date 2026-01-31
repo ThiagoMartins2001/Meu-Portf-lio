@@ -63,8 +63,14 @@ export function Stack() {
         <section id="stack" className="py-24 px-4 md:px-6 bg-[#0a0a0a] scroll-mt-20 relative z-10">
             <div className="container mx-auto max-w-5xl">
 
-                {/* Separator */}
-                <div className="w-full max-w-2xl mx-auto h-px bg-gradient-to-r from-transparent via-white/25 to-transparent mb-20" />
+                {/* Animated Separator */}
+                <motion.div
+                    initial={{ scaleX: 0, opacity: 0 }}
+                    whileInView={{ scaleX: 1, opacity: 1 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                    transition={{ duration: 1.5, ease: "circOut" }}
+                    className="w-full max-w-2xl mx-auto h-px bg-gradient-to-r from-transparent via-white/50 to-transparent mb-20"
+                />
 
                 {/* Header */}
                 <div className="mb-16">
