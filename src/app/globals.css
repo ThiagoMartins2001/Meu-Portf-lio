@@ -3,7 +3,6 @@
 :root {
     --background: #0a0a0a;
     --foreground: #ededed;
-    color-scheme: dark;
 }
 
 @theme inline {
@@ -11,6 +10,13 @@
     --color-foreground: var(--foreground);
     --font-sans: var(--font-geist-sans);
     --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #0a0a0a;
+        --foreground: #ededed;
+    }
 }
 
 
@@ -31,6 +37,7 @@ body::before {
     background-image: url('/assets/background.jpeg');
     background-size: cover;
     background-position: center;
+    background-attachment: fixed;
     opacity: 0.4; /* Adjust brightness/opacity as in original */
     z-index: -1;
     pointer-events: none;

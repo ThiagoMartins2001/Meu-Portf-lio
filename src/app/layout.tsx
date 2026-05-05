@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "lenis/dist/lenis.css";
@@ -42,10 +42,6 @@ export const metadata: Metadata = {
             "Confira meu portfólio.",
         siteName: "Thiago Martins Portfolio",
     },
-};
-
-export const viewport: Viewport = {
-    themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({
