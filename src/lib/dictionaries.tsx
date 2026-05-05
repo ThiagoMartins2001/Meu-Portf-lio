@@ -12,14 +12,12 @@ export const dictionary = {
                 { name: "Sobre", href: "#sobre" },
                 { name: "Stack", href: "#stack" },
                 { name: "Experiências", href: "#experiencia" },
-                { name: "Projetos", href: "#projetos" },
                 { name: "Contato", href: "#contato" },
             ],
         },
         hero: {
             greeting: "Olá, eu sou",
             role: "Desenvolvedor Full-Stack focado em transformar desafios de negócio em software eficiente. Unindo a robustez do Java (Spring Boot) com a agilidade do React & Next.js.",
-            btnProject: "Ver Projetos",
             badge: "Disponível para novas oportunidades",
             codeProfile: {
                 roleLabel: "atuacao",
@@ -147,14 +145,12 @@ export const dictionary = {
                 { name: "About", href: "#sobre" },
                 { name: "Stack", href: "#stack" },
                 { name: "Experience", href: "#experiencia" },
-                { name: "Projects", href: "#projetos" },
                 { name: "Contact", href: "#contato" },
             ],
         },
         hero: {
             greeting: "Hello, I am",
             role: "Full-Stack Developer focused on transforming business challenges into efficient software. Combining the robustness of Java (Spring Boot) with the agility of React & Next.js.",
-            btnProject: "See Projects",
             badge: "Available for new opportunities",
             codeProfile: {
                 roleLabel: "role",

@@ -234,13 +234,7 @@ export function Hero() {
                     </p>
 
                     <div className="flex flex-wrap gap-4 items-center mt-2">
-                        <Link
-                            href="#projetos"
-                            className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-all flex items-center gap-2 shadow-lg shadow-blue-500/20"
-                        >
-                            {dict.hero.btnProject}
-                            <ArrowRight size={20} />
-                        </Link>
+
 
                         <div className="flex gap-4 ml-4 px-4 py-2 border-l border-white/10">
                             <a

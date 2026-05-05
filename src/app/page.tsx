@@ -1,5 +1,4 @@
 import { Hero } from "@/components/sections/Hero";
-import { Projects } from "@/components/sections/Projects";
 import { About } from "@/components/sections/About";
 import { Stack } from "@/components/sections/Stack";
 import { Experience } from "@/components/sections/Experience";
@@ -21,10 +20,6 @@ export default function Home() {
 
             <SectionReveal>
                 <Experience />
-            </SectionReveal>
-
-            <SectionReveal>
-                <Projects />
             </SectionReveal>
         </main>
     );
