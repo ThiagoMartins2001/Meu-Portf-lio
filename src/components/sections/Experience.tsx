@@ -8,7 +8,7 @@ export function Experience() {
         {
             company: "ADDAF",
             role: "Estagiário em Desenvolvimento de Software",
-            period: "2025 - Atual",
+            period: "2025 - 2026",
             description: [
                 "Desenvolvi e mantive APIs REST em Java com Spring Boot, resultando em maior organização e confiabilidade no processamento de dados internos.",
                 "Implementei integrações com bancos de dados MySQL e Oracle, garantindo consistência das informações e melhor desempenho das aplicações.",
