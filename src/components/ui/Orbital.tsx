@@ -20,7 +20,9 @@ export default function Orbital({ technologies }: OrbitalProps) {
   const [isMobile, setIsMobile] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { amount: 0.2, once: false });
+  
+  // Detecção mais generosa para evitar que fique invisível no refresh
+  const isInView = useInView(containerRef, { margin: "200px 0px 200px 0px", once: false });
 
   // Detectar mobile e garantir montagem no cliente
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function Orbital({ technologies }: OrbitalProps) {
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // Ângulo determinístico para dispersão (usado quando o item sai do centro)
+  // Ângulo determinístico para dispersão
   const getScatterAngle = (name: string) => {
     let hash = 0;
     for (let i = 0; i < name.length; i++) {
@@ -64,10 +66,8 @@ export default function Orbital({ technologies }: OrbitalProps) {
     };
   };
 
-  if (!isMounted) return <div className="w-full h-[600px] md:h-[750px]" />;
-
   return (
-    <div className="w-full text-center py-16 overflow-hidden" ref={containerRef}>
+    <div className="w-full text-center py-16 overflow-visible" ref={containerRef}>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -83,120 +83,115 @@ export default function Orbital({ technologies }: OrbitalProps) {
       </motion.div>
 
       <div className="relative w-full h-[600px] md:h-[750px] mx-auto mb-12 flex items-center justify-center">
-        {/* Core DEV with pulse effect */}
-        <motion.div 
-          className="absolute top-1/2 left-1/2 z-30 flex flex-col items-center"
-          initial={{ x: "-50%", y: "-50%", scale: 0.5, opacity: 0 }}
-          animate={isInView ? { x: "-50%", y: "-50%", scale: 1, opacity: 1 } : { x: "-50%", y: "-50%", scale: 0.5, opacity: 0 }}
-          transition={{ type: "spring", stiffness: 100, damping: 20 }}
-        >
-          <div className="relative">
-            <div className="w-28 h-28 md:w-36 md:h-36 rounded-full border-2 border-cyan-500 bg-cyan-500/10 flex items-center justify-center shadow-[0_0_50px_rgba(6,182,212,0.3)]">
-              <span className="text-cyan-400 text-3xl md:text-5xl font-black tracking-tighter">
-                DEV
-              </span>
-            </div>
-            {/* Ambient Pulse */}
+        {isMounted && (
+          <>
+            {/* Core DEV with pulse effect */}
             <motion.div 
-              className="absolute inset-0 rounded-full border-2 border-cyan-500/30"
-              animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </div>
-          <span className="text-cyan-400 text-[10px] font-black tracking-[0.3em] mt-3 uppercase">
-            The Core
-          </span>
-        </motion.div>
-
-        {/* Orbital Guides */}
-        <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-10">
-          <motion.circle 
-            cx="50%" cy="50%" r="130" fill="none" stroke="currentColor" className="text-cyan-500" strokeWidth="0.5" strokeDasharray="5 5" 
-            animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-          />
-          <motion.circle 
-            cx="50%" cy="50%" r="220" fill="none" stroke="currentColor" className="text-cyan-500" strokeWidth="0.5" strokeDasharray="10 10" 
-            animate={{ rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-          />
-        </svg>
-
-        {/* Technologies - Kinetic System */}
-        {technologies.map((tech) => {
-          const active = isActive(tech);
-          const scatterAngle = getScatterAngle(tech.name);
-          const pos = getPosition(tech);
-          
-          // Lógica de animação: 
-          // 1. "outside": Quando o usuário está longe da seção (scroll out)
-          // 2. "active": Quando o item está filtrado/selecionado
-          // 3. "inactive": Quando o item não está no filtro atual (mas a seção está em vista)
-          const state = (!isInView) ? "outside" : (active ? "active" : "inactive");
-
-          return (
-            <motion.div
-              key={tech.name}
-              initial="outside"
-              animate={state}
-              variants={{
-                active: {
-                  x: pos.x,
-                  y: pos.y,
-                  opacity: 1,
-                  scale: 1,
-                  filter: "blur(0px)",
-                  zIndex: 20,
-                  transition: { 
-                    type: "spring", 
-                    stiffness: 70, 
-                    damping: 15, 
-                    mass: 0.8,
-                    delay: active ? 0 : Math.random() * 0.2 // Pequeno atraso para não virem todos ao mesmo tempo
-                  }
-                },
-                inactive: {
-                  // Se afastam do centro mas não somem totalmente
-                  x: Math.cos(scatterAngle) * (isMobile ? 350 : 550),
-                  y: Math.sin(scatterAngle) * (isMobile ? 350 : 550),
-                  opacity: 0.15, // Ficam visíveis mas "desfocados" no fundo
-                  scale: 0.5,
-                  filter: "blur(3px)",
-                  zIndex: 0,
-                  transition: { type: "spring", stiffness: 40, damping: 20 }
-                },
-                outside: {
-                  // Se afastam para longe quando o usuário sai da seção
-                  x: Math.cos(scatterAngle) * (isMobile ? 800 : 1200),
-                  y: Math.sin(scatterAngle) * (isMobile ? 800 : 1200),
-                  opacity: 0,
-                  scale: 0,
-                  filter: "blur(10px)",
-                  zIndex: 0,
-                  transition: { duration: 1.2, ease: "easeInOut" }
-                }
-              }}
-              className="absolute w-12 h-12 md:w-16 md:h-16 rounded-full border border-cyan-500/20 bg-slate-800/40 backdrop-blur-sm flex items-center justify-center group cursor-pointer"
-              whileHover={{ 
-                scale: 1.3, 
-                borderColor: "rgba(6, 182, 212, 0.8)",
-                backgroundColor: "rgba(30, 41, 59, 0.9)",
-                boxShadow: "0px 0px 30px rgba(6,182,212,0.5)",
-                zIndex: 50
-              }}
+              className="absolute top-1/2 left-1/2 z-30 flex flex-col items-center"
+              initial={{ x: "-50%", y: "-50%", scale: 0.5, opacity: 0 }}
+              animate={isInView ? { x: "-50%", y: "-50%", scale: 1, opacity: 1 } : { x: "-50%", y: "-50%", scale: 0.5, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 100, damping: 20 }}
             >
-              <img
-                src={tech.icon}
-                alt={tech.name}
-                className="w-6 h-6 md:w-8 md:h-8 object-contain transition-transform"
-                title={tech.name}
-              />
-              <motion.span 
-                className="absolute -top-12 left-1/2 -translate-x-1/2 bg-cyan-500 text-slate-900 text-[10px] font-black px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-[60]"
-              >
-                {tech.name}
-              </motion.span>
+              <div className="relative">
+                <div className="w-28 h-28 md:w-36 md:h-36 rounded-full border-2 border-cyan-500 bg-cyan-500/10 flex items-center justify-center shadow-[0_0_50px_rgba(6,182,212,0.3)]">
+                  <span className="text-cyan-400 text-3xl md:text-5xl font-black tracking-tighter">
+                    DEV
+                  </span>
+                </div>
+                <motion.div 
+                  className="absolute inset-0 rounded-full border-2 border-cyan-500/30"
+                  animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0, 0.5] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                />
+              </div>
+              <span className="text-cyan-400 text-[10px] font-black tracking-[0.3em] mt-3 uppercase">
+                The Core
+              </span>
             </motion.div>
-          );
-        })}
+
+            {/* Orbital Guides */}
+            <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-10">
+              <motion.circle 
+                cx="50%" cy="50%" r="130" fill="none" stroke="currentColor" className="text-cyan-500" strokeWidth="0.5" strokeDasharray="5 5" 
+                animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              />
+              <motion.circle 
+                cx="50%" cy="50%" r="220" fill="none" stroke="currentColor" className="text-cyan-500" strokeWidth="0.5" strokeDasharray="10 10" 
+                animate={{ rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+              />
+            </svg>
+
+            {/* Technologies - Kinetic System */}
+            {technologies.map((tech) => {
+              const active = isActive(tech);
+              const scatterAngle = getScatterAngle(tech.name);
+              const pos = getPosition(tech);
+              const state = (!isInView) ? "outside" : (active ? "active" : "inactive");
+
+              return (
+                <motion.div
+                  key={tech.name}
+                  initial="outside"
+                  animate={state}
+                  variants={{
+                    active: {
+                      x: pos.x,
+                      y: pos.y,
+                      opacity: 1,
+                      scale: 1,
+                      filter: "blur(0px)",
+                      zIndex: 20,
+                      transition: { 
+                        type: "spring", 
+                        stiffness: 70, 
+                        damping: 15, 
+                        mass: 0.8,
+                        delay: active ? 0 : Math.random() * 0.2
+                      }
+                    },
+                    inactive: {
+                      x: Math.cos(scatterAngle) * (isMobile ? 350 : 550),
+                      y: Math.sin(scatterAngle) * (isMobile ? 350 : 550),
+                      opacity: 0.15,
+                      scale: 0.5,
+                      filter: "blur(3px)",
+                      zIndex: 0,
+                      transition: { type: "spring", stiffness: 40, damping: 20 }
+                    },
+                    outside: {
+                      x: Math.cos(scatterAngle) * (isMobile ? 800 : 1200),
+                      y: Math.sin(scatterAngle) * (isMobile ? 800 : 1200),
+                      opacity: 0,
+                      scale: 0,
+                      filter: "blur(10px)",
+                      zIndex: 0,
+                      transition: { duration: 1.2, ease: "easeInOut" }
+                    }
+                  }}
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 rounded-full border border-cyan-500/20 bg-slate-800/40 backdrop-blur-sm flex items-center justify-center group cursor-pointer"
+                  whileHover={{ 
+                    scale: 1.3, 
+                    borderColor: "rgba(6, 182, 212, 0.8)",
+                    backgroundColor: "rgba(30, 41, 59, 0.9)",
+                    boxShadow: "0px 0px 30px rgba(6,182,212,0.5)",
+                    zIndex: 50
+                  }}
+                >
+                  <img
+                    src={tech.icon}
+                    alt={tech.name}
+                    className="w-6 h-6 md:w-8 md:h-8 object-contain"
+                  />
+                  <motion.span 
+                    className="absolute -top-12 left-1/2 -translate-x-1/2 bg-cyan-500 text-slate-900 text-[10px] font-black px-2 py-1 rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-[60]"
+                  >
+                    {tech.name}
+                  </motion.span>
+                </motion.div>
+              );
+            })}
+          </>
+        )}
       </div>
 
       {/* Filter Buttons */}
