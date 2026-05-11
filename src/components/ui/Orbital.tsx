@@ -109,19 +109,19 @@ export default function Orbital({ technologies }: OrbitalProps) {
               </span>
             </motion.div>
 
-            {/* Orbital Guides */}
+            {/* Orbital Guides - Otimizado para Mobile */}
             <svg className="absolute inset-0 w-full h-full pointer-events-none opacity-10">
               <motion.circle 
                 cx="50%" cy="50%" r="130" fill="none" stroke="currentColor" className="text-cyan-500" strokeWidth="0.5" strokeDasharray="5 5" 
-                animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                animate={isMobile ? {} : { rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               />
               <motion.circle 
                 cx="50%" cy="50%" r="220" fill="none" stroke="currentColor" className="text-cyan-500" strokeWidth="0.5" strokeDasharray="10 10" 
-                animate={{ rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                animate={isMobile ? {} : { rotate: -360 }} transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
               />
             </svg>
 
-            {/* Technologies - Kinetic System */}
+            {/* Technologies - Kinetic System (Otimizado) */}
             {technologies.map((tech) => {
               const active = isActive(tech);
               const scatterAngle = getScatterAngle(tech.name);
@@ -143,33 +143,34 @@ export default function Orbital({ technologies }: OrbitalProps) {
                       zIndex: 20,
                       transition: { 
                         type: "spring", 
-                        stiffness: 70, 
+                        stiffness: isMobile ? 80 : 70, 
                         damping: 15, 
                         mass: 0.8,
-                        delay: active ? 0 : Math.random() * 0.2
+                        delay: active ? 0 : Math.random() * 0.1
                       }
                     },
                     inactive: {
-                      x: Math.cos(scatterAngle) * (isMobile ? 350 : 550),
-                      y: Math.sin(scatterAngle) * (isMobile ? 350 : 550),
-                      opacity: 0.15,
+                      x: Math.cos(scatterAngle) * (isMobile ? 320 : 550),
+                      y: Math.sin(scatterAngle) * (isMobile ? 320 : 550),
+                      opacity: isMobile ? 0.05 : 0.15,
                       scale: 0.5,
-                      filter: "blur(3px)",
+                      filter: isMobile ? "none" : "blur(3px)",
                       zIndex: 0,
                       transition: { type: "spring", stiffness: 40, damping: 20 }
                     },
                     outside: {
-                      x: Math.cos(scatterAngle) * (isMobile ? 800 : 1200),
-                      y: Math.sin(scatterAngle) * (isMobile ? 800 : 1200),
+                      x: Math.cos(scatterAngle) * (isMobile ? 600 : 1200),
+                      y: Math.sin(scatterAngle) * (isMobile ? 600 : 1200),
                       opacity: 0,
                       scale: 0,
-                      filter: "blur(10px)",
+                      filter: "none",
                       zIndex: 0,
-                      transition: { duration: 1.2, ease: "easeInOut" }
+                      transition: { duration: 0.8, ease: "easeOut" }
                     }
                   }}
-                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 rounded-full border border-cyan-500/20 bg-slate-800/40 backdrop-blur-sm flex items-center justify-center group cursor-pointer"
-                  whileHover={{ 
+                  className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 rounded-full border border-cyan-500/20 bg-slate-800/40 flex items-center justify-center group cursor-pointer ${isMobile ? '' : 'backdrop-blur-sm'}`}
+                  style={{ willChange: "transform, opacity" }}
+                  whileHover={isMobile ? {} : { 
                     scale: 1.3, 
                     borderColor: "rgba(6, 182, 212, 0.8)",
                     backgroundColor: "rgba(30, 41, 59, 0.9)",
