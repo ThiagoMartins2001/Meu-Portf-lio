@@ -93,37 +93,35 @@ export const dictionary = {
                 "Soluções reais desenvolvidas com foco em arquitetura, performance e experiência do usuário.",
             items: [
                 {
-                    title: "Lanchonete da Larica",
+                    title: "Kryon System",
                     description:
-                        "Plataforma digital de autoatendimento para fast-food. Focada em UX/UI moderna para agilizar o fluxo de pedidos.",
-                    tags: ["JavaScript", "CSS", "HTML"],
-                    image: "/projects/projeto-lanchonete.png",
-                    github: "https://github.com/paulorag/lanchoneteLarica",
-                    demo: "https://lanchonete-larica.vercel.app/",
+                        "Este projeto é uma landing page moderna, desenvolvida para apresentar soluções tecnológicas de alto nível com uma experiência visual imersiva. (ainda em desenvolvimento)",
+                    tags: [
+                        "Next.js 16",
+                        "React 19",
+                        "TypeScript",
+                        "CSS",
+                        "SVGs inline otimizados",
+                    ],
+                    image: "/projects/Kryon-System.png",
+                    demo: "https://kryonsystem.com.br/",
                 },
                 {
-                    title: "Sistema Full Stack Poliglota",
+                    title: "Controle total do seu estoque",
                     description:
-                        "Arquitetura Monorepo desafiadora que integra ecossistemas distintos. Demonstra a comunicação eficiente entre serviços.",
+                        "Sistema para controle de vendas, produção e estoque, mantendo os dados físicos e digitais sincronizados para pequenos e médios negócios.",
                     tags: [
-                        "Monorepo",
                         "Java",
                         "Spring Boot",
-                        "Node.js",
+                        "JWT",
+                        "JPA & PostgreSQL",
+                        "Tailwind",
                         "Next.js",
+                        "Axios",
                     ],
-                    image: "/projects/polyglot-user-system.png",
-                    github: "https://github.com/paulorag/polyglot-user-system",
-                    demo: "https://polyglot-user-system.vercel.app/",
-                },
-                {
-                    title: "Room Scheduler",
-                    description:
-                        "Solução corporativa para gestão de espaços. Implementa lógicas complexas de validação para evitar conflitos de horários.",
-                    tags: ["TypeScript", "Regras de Negócio", "React", "Java"],
-                    image: "/projects/roomScheduler.png",
-                    github: "https://github.com/paulorag/roomScheduler",
-                    demo: "https://room-scheduler-gold.vercel.app/",
+                    image: "/projects/SistemaGestao.png",
+                    github: undefined,
+                    demo: "https://sistemagestao.kryonsystem.com.br/login",
                 },
             ],
         },
@@ -218,13 +216,18 @@ export const dictionary = {
                 "Real solutions developed with a focus on architecture, performance, and user experience.",
             items: [
                 {
-                    title: "Larica's Snack Bar",
+                    title: "Kryon System",
                     description:
-                        "Digital self-service platform for fast food. Focused on modern UX/UI to streamline the ordering flow.",
-                    tags: ["JavaScript", "CSS", "HTML"],
-                    image: "/projects/projeto-lanchonete.png",
-                    github: "https://github.com/paulorag/lanchoneteLarica",
-                    demo: "https://lanchonete-larica.vercel.app/",
+                        "Website developed to promote and offer freelance services.",
+                    tags: [
+                        "Framework: Next.js 16 (App Router & Turbopack)",
+                        "UI Library: React 19",
+                        "Language: TypeScript",
+                        "Styling: CSS Modules",
+                        "Icons: Optimized inline SVGs",
+                    ],
+                    image: "/projects/Kryon-System.png",
+                    demo: "https://kryonsystem.com.br/",
                 },
                 {
                     title: "Polyglot Full Stack System",

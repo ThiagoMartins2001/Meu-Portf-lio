@@ -1,12 +1,17 @@
 export const projects = [
     {
-        title: "Lanchonete da Larica",
+        title: "Kryon System",
         description:
-            "Plataforma digital de autoatendimento para fast-food. Focada em UX/UI moderna para agilizar o fluxo de pedidos, com interface responsiva e interativa.",
-        tags: ["Next.js", "React", "Tailwind CSS", "UX/UI"],
-        image: "/projects/projeto-lanchonete.png",
-        github: "https://github.com/paulorag/lanchoneteLarica",
-        demo: "https://lanchonete-larica.vercel.app/",
+            "Site desenvolvido com intenção de divulgação para prestação de serviços freelancer",
+        tags: [
+            "Framework: Next.js 16 (App Router & Turbopack)",
+            "Biblioteca UI: React 19",
+            "Linguagem: TypeScript para tipagem estática e segurança",
+            "Estilização: CSS Modules (CSS Puro e Moderno)",
+            "Ícones: SVGs inline otimizados",
+        ],
+        image: "/projects/Kryon-System.png",
+        demo: "https://kryonsystem.com.br/",
     },
     {
         title: "Sistema Full Stack Poliglota",
