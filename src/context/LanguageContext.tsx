@@ -8,7 +8,7 @@ type Language = "pt" | "en";
 interface LanguageContextType {
     language: Language;
     toggleLanguage: () => void;
-    dict: typeof dictionary.pt;
+    dict: (typeof dictionary)[Language];
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(
