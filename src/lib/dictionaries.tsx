@@ -31,54 +31,31 @@ export const dictionary = {
             me: "Mim",
             description1: (
                 <>
-                    Sou desenvolvedor e estudante de Ciência da Computação.
-                    Iniciei minha trajetória na área por meio do desenvolvimento
-                    de scripts para jogos na plataforma CFX, quando passei a
-                    enxergar a tecnologia não apenas como entretenimento, mas
-                    como uma forma de criar soluções e gerar valor.
+                    Atuo como{" "}
+                    <strong className="text-gray-100">Desenvolvedor de Software</strong>
+                    , com foco em backend e construção de soluções organizadas, eficientes e escaláveis.
+                    Trabalho no desenvolvimento de sistemas, automações e aplicações web que resolvem problemas reais,
+                    sempre com atenção à lógica, desempenho e qualidade do código.
                 </>
             ),
             description2: (
                 <>
-                    Atualmente, atuo com{" "}
-                    <strong className="text-gray-100">
-                        Java e Spring Boot
-                    </strong>
-                    , tecnologias pelas quais desenvolvi um forte interesse por
-                    serem completas e permitirem atuação em diferentes tipos de
-                    aplicações, como{" "}
-                    <strong className="text-gray-100">
-                        web, desktop e mobile
-                    </strong>
-                    . Escolhi{" "}
-                    <strong className="text-gray-100">Java</strong> após
-                    pesquisas de mercado, considerando demanda, remuneração e o
-                    desafio de trabalhar com uma linguagem{" "}
-                    <strong className="text-gray-100">fortemente tipada</strong>
-                    , o que acabou se tornando um gosto pessoal.
+                    Minha trajetória em tecnologia começou com o desenvolvimento de scripts e sistemas para jogos,
+                    experiência que contribuiu para uma base sólida em lógica de programação e resolução de problemas.
+                    Atualmente, concentro minha atuação no desenvolvimento de aplicações utilizando{" "}
+                    <strong className="text-gray-100">C#, .NET, SQL Server e Vue.js</strong>,
+                    além de possuir experiência com{" "}
+                    <strong className="text-gray-100">Java, Spring Boot e desenvolvimento de APIs REST</strong>.
                 </>
             ),
             description3: (
                 <>
-                    Hoje, trabalho com desenvolvimento de aplicações web
-                    utilizando{" "}
-                    <strong className="text-gray-100">
-                        Node.js, TypeScript, React, Next.js
-                    </strong>
-                    , além de{" "}
-                    <strong className="text-gray-100">
-                        Java com Spring Boot, MySQL e Docker
-                    </strong>
-                    , focando na criação de{" "}
-                    <span className="text-blue-500 font-semibold">
-                        APIs, microsserviços e sistemas escaláveis
-                    </span>
-                    . Nos últimos meses, tenho direcionado meus estudos para{" "}
-                    <span className="text-blue-500 font-semibold">
-                        arquitetura de software
-                    </span>
-                    , priorizando uma base sólida antes da implementação do
-                    código.
+                    Tenho experiência com{" "}
+                    <strong className="text-gray-100">React, Next.js, Docker e ambientes Linux</strong>,
+                    além de vivência em suporte e infraestrutura de TI. Essa combinação contribui para uma
+                    visão mais ampla do desenvolvimento de software, considerando aspectos como{" "}
+                    <span className="text-blue-500 font-semibold">organização, manutenção, segurança e desempenho</span>{" "}
+                    desde a arquitetura das aplicações.
                 </>
             ),
             stackTitle: "Minha Stack",
@@ -162,46 +139,31 @@ export const dictionary = {
             me: "Me",
             description1: (
                 <>
-                    I am a developer focused on transforming business challenges
-                    into efficient software. My work combines the robustness of{" "}
-                    <strong className="text-gray-100">Java</strong> with the
-                    agility of the{" "}
-                    <strong className="text-gray-100">JavaScript</strong>{" "}
-                    ecosystem.
+                    I work as a{" "}
+                    <strong className="text-gray-100">Software Developer</strong>
+                    , focusing on backend and building organized, efficient, and scalable solutions.
+                    I work on developing systems, automations, and web applications that solve real problems,
+                    always paying attention to logic, performance, and code quality.
                 </>
             ),
             description2: (
                 <>
-                    In my current professional experience, I specialize in
-                    translating complex needs into{" "}
-                    <span className="text-blue-500 font-semibold">
-                        data solutions
-                    </span>{" "}
-                    and automated reports using{" "}
-                    <span className="text-blue-500 font-semibold">
-                        Oracle SQL
-                    </span>
-                    . I also bring a solid background in critical system support
-                    (NOC), where I developed resilience and a focus on
-                    stability.
+                    My trajectory in technology began with developing scripts and systems for games,
+                    an experience that contributed to a solid foundation in programming logic and problem-solving.
+                    Currently, I focus my work on developing applications using{" "}
+                    <strong className="text-gray-100">C#, .NET, SQL Server, and Vue.js</strong>,
+                    in addition to having experience with{" "}
+                    <strong className="text-gray-100">Java, Spring Boot, and REST API development</strong>.
                 </>
             ),
             description3: (
                 <>
-                    Today, my goal is to work as a{" "}
-                    <span className="text-blue-500 font-semibold">
-                        Full-Stack
-                    </span>{" "}
-                    developer, uniting{" "}
-                    <strong className="text-gray-100">Spring Boot</strong> on
-                    the back-end and{" "}
-                    <span className="text-blue-500 font-semibold">
-                        Next.js/React
-                    </span>{" "}
-                    on the front-end. I value clean code,{" "}
-                    <span className="text-blue-500 font-semibold">TDD</span>,
-                    and agile methodologies to deliver real and continuous
-                    value.
+                    I have experience with{" "}
+                    <strong className="text-gray-100">React, Next.js, Docker, and Linux environments</strong>,
+                    as well as a background in IT support and infrastructure. This combination contributes to a
+                    broader view of software development, considering aspects such as{" "}
+                    <span className="text-blue-500 font-semibold">organization, maintenance, security, and performance</span>{" "}
+                    right from the application architecture.
                 </>
             ),
             stackTitle: "My Stack",

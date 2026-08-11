@@ -84,24 +84,15 @@ export function About() {
                         </h2>
 
                         <div className="space-y-4 text-gray-400 text-lg leading-relaxed text-justify">
-                            <motion.p
-                                whileHover={{ scale: 1.02 }}
-                                transition={{ type: "spring", stiffness: 300 }}
-                            >
+                            <p>
                                 {dict.about.description1}
-                            </motion.p>
-                            <motion.p
-                                whileHover={{ scale: 1.02 }}
-                                transition={{ type: "spring", stiffness: 300 }}
-                            >
+                            </p>
+                            <p>
                                 {dict.about.description2}
-                            </motion.p>
-                            <motion.p
-                                whileHover={{ scale: 1.02 }}
-                                transition={{ type: "spring", stiffness: 300 }}
-                            >
+                            </p>
+                            <p>
                                 {dict.about.description3}
-                            </motion.p>
+                            </p>
                         </div>
                     </motion.div>
                 </div>
