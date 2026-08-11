@@ -1,0 +1,137 @@
+"use client";
+
+import React, { useMemo } from "react";
+import { motion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
+
+type Technology = {
+  name: string;
+  icon: string;
+  category: "language" | "backend" | "frontend" | "database" | "devops";
+};
+
+type OrganogramStackProps = {
+  technologies: Technology[];
+};
+
+export default function OrganogramStack({ technologies }: OrganogramStackProps) {
+  const { dict } = useLanguage();
+
+  const categories = useMemo(() => {
+    const cats = {
+      language: { title: "Languages", items: [] as Technology[], color: "from-blue-500 to-cyan-400", bgGlow: "bg-blue-500/20" },
+      frontend: { title: "Front-end", items: [] as Technology[], color: "from-pink-500 to-rose-400", bgGlow: "bg-pink-500/20" },
+      backend: { title: "Back-end", items: [] as Technology[], color: "from-green-500 to-emerald-400", bgGlow: "bg-green-500/20" },
+      database: { title: "Database", items: [] as Technology[], color: "from-purple-500 to-violet-400", bgGlow: "bg-purple-500/20" },
+      devops: { title: "DevOps", items: [] as Technology[], color: "from-orange-500 to-amber-400", bgGlow: "bg-orange-500/20" },
+    };
+
+    technologies.forEach((tech) => {
+      if (cats[tech.category]) {
+        cats[tech.category].items.push(tech);
+      }
+    });
+
+    return cats;
+  }, [technologies]);
+
+  const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 15 },
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } },
+  };
+
+  return (
+    <div className="w-full py-10 overflow-x-auto pb-20 no-scrollbar">
+      <div className="min-w-[1000px] flex flex-col items-center">
+        {/* Root Node */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9, y: 20 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="relative z-10 flex flex-col items-center"
+        >
+          <div className="px-10 py-5 rounded-2xl bg-[#111] border border-white/10 shadow-2xl relative group cursor-default">
+            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-2xl blur-md opacity-25 group-hover:opacity-50 transition-opacity duration-500 -z-10" />
+            <h3 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
+              {dict.about?.stackTitle || "Minha Stack"}
+            </h3>
+          </div>
+          {/* Vertical line from Root */}
+          <div className="w-[2px] h-12 bg-gradient-to-b from-blue-500/50 to-white/20 mt-2 rounded-full" />
+        </motion.div>
+
+        {/* Categories Level */}
+        <div className="relative flex justify-between w-full max-w-6xl px-4">
+          {/* Top Horizontal Connecting Line */}
+          <div className="absolute top-0 left-[10%] right-[10%] h-[2px] bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)] rounded-full" />
+
+          {categoryKeys.map((key, index) => {
+            const cat = categories[key];
+            return (
+              <div key={key} className="flex flex-col items-center flex-1 relative">
+                {/* Vertical line connecting horizontal bar to Category Node */}
+                <div className="w-[2px] h-8 bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)] rounded-full" />
+                
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.15 + 0.2 }}
+                  className="z-10 flex flex-col items-center w-full"
+                >
+                  {/* Category Node */}
+                  <div className="px-6 py-2.5 rounded-xl bg-[#111] border border-white/10 shadow-xl relative group">
+                    <div className={`absolute -inset-0.5 bg-gradient-to-r ${cat.color} rounded-xl blur opacity-20 group-hover:opacity-40 transition-opacity duration-300 -z-10`} />
+                    <span className="text-[13px] font-bold text-gray-200 tracking-widest uppercase">
+                      {cat.title}
+                    </span>
+                  </div>
+
+                  {/* Tech Items Container */}
+                  <motion.div
+                    variants={containerVariants}
+                    initial="hidden"
+                    whileInView="show"
+                    viewport={{ once: true }}
+                    className="flex flex-col gap-4 w-full items-center mt-6 relative"
+                  >
+                    {/* Continuous vertical line behind items */}
+                    <div className={`absolute -top-6 bottom-4 w-[2px] bg-gradient-to-b ${cat.color} opacity-20 -z-10 rounded-full`} />
+                    
+                    {cat.items.map((tech) => (
+                      <motion.div
+                        key={tech.name}
+                        variants={itemVariants}
+                        whileHover={{ scale: 1.05 }}
+                        className="z-10 relative flex items-center justify-start w-44 bg-[#0a0a0a] border border-white/10 rounded-lg p-2.5 shadow-lg hover:border-white/30 transition-colors cursor-pointer group"
+                      >
+                        <div className="flex items-center gap-3 w-full">
+                           <div className={`w-9 h-9 flex items-center justify-center bg-white/5 rounded-md p-1.5 shrink-0 transition-transform`}>
+                             <img src={tech.icon} alt={tech.name} className="w-full h-full object-contain filter drop-shadow-sm group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all" />
+                           </div>
+                           <span className="text-[14px] text-gray-300 font-medium truncate group-hover:text-white transition-colors">{tech.name}</span>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                </motion.div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}

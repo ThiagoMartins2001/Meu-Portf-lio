@@ -1,6 +1,6 @@
 "use client";
 
-import Orbital from "../ui/Orbital";
+import OrganogramStack from "../ui/OrganogramStack";
 
 const technologies = [
   // Languages
@@ -45,7 +45,7 @@ export function Stack() {
   return (
     <section id="stack" className="py-20 px-4">
       <div className="container mx-auto">
-        <Orbital technologies={technologies} />
+        <OrganogramStack technologies={technologies} />
       </div>
     </section>
   );
