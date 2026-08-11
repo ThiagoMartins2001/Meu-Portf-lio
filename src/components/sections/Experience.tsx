@@ -6,6 +6,20 @@ import { Briefcase, Calendar, CheckCircle2 } from "lucide-react";
 export function Experience() {
     const experiences = [
         {
+            company: "FUJB (Fundação Universitária José Bonifácio)",
+            role: "Estagiário em Desenvolvimento de Software",
+            period: "04/2026 - atual",
+            description: [
+                "Desenvolvimento e manutenção de sistemas internos utilizando C#, .NET e SQL Server.",
+                "Desenvolvimento de interfaces utilizando Vue.js.",
+                "Implementação de funcionalidades voltadas para automação de processos internos.",
+                "Desenvolvimento de um sistema de gestão para o Setor de Informática (SIF).",
+                "Atendimento e suporte técnico Nível 1 aos usuários internos.",
+                "Levantamento e análise de requisitos junto à equipe de informática."
+            ],
+            techs: ["C#", ".NET", "SQL Server", "Vue.js"]
+        },
+        {
             company: "ADDAF",
             role: "Estagiário em Desenvolvimento de Software",
             period: "2025 - 2026",
