@@ -17,7 +17,7 @@ export const dictionary = {
         },
         hero: {
             greeting: "Olá, eu sou",
-            role: "Desenvolvedor Full-Stack focado em transformar desafios de negócio em software eficiente. Unindo a robustez do Java (Spring Boot) com a agilidade do React & Next.js.",
+            role: "Desenvolvedor Full-Stack focado em transformar desafios de negócio em software eficiente. Unindo a robustez do C# (.NET) com a agilidade do Vue.js.",
             badge: "Disponível para novas oportunidades",
             codeProfile: {
                 roleLabel: "atuacao",
@@ -125,7 +125,7 @@ export const dictionary = {
         },
         hero: {
             greeting: "Hello, I am",
-            role: "Full-Stack Developer focused on transforming business challenges into efficient software. Combining the robustness of Java (Spring Boot) with the agility of React & Next.js.",
+            role: "Full-Stack Developer focused on transforming business challenges into efficient software. Combining the robustness of C# (.NET) with the agility of Vue.js.",
             badge: "Available for new opportunities",
             codeProfile: {
                 roleLabel: "role",

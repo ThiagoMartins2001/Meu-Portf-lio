@@ -11,13 +11,14 @@ const codeLines = [
     [
         { text: "public class", color: "text-[#ff6b6b]" },
         { text: " ", color: "text-white" },
-        { text: "Perfil", color: "text-white" },
-        { text: " ", color: "text-white" },
+        { text: "Perfil", color: "text-[#4ec9b0]" },
+    ],
+    [
         { text: "{", color: "text-gray-400" },
     ],
     [
         { text: "    ", color: "text-white" },
-        { text: "String", color: "text-[#ff6b6b]" },
+        { text: "string", color: "text-[#ff6b6b]" },
         { text: " ", color: "text-white" },
         { text: "nome", color: "text-[#a78bfa]" },
         { text: " = ", color: "text-white" },
@@ -26,7 +27,7 @@ const codeLines = [
     ],
     [
         { text: "    ", color: "text-white" },
-        { text: "String", color: "text-[#ff6b6b]" },
+        { text: "string", color: "text-[#ff6b6b]" },
         { text: " ", color: "text-white" },
         { text: "funcao", color: "text-[#a78bfa]" },
         { text: " = ", color: "text-white" },
@@ -39,7 +40,7 @@ const codeLines = [
     ],
     [
         { text: "    ", color: "text-white" },
-        { text: "String", color: "text-[#ff6b6b]" },
+        { text: "string", color: "text-[#ff6b6b]" },
         { text: "[]", color: "text-gray-400" },
         { text: " ", color: "text-white" },
         { text: "stack", color: "text-[#a78bfa]" },
@@ -48,21 +49,24 @@ const codeLines = [
     ],
     [
         { text: "        ", color: "text-white" },
-        { text: '"Java"', color: "text-[#ffb74d]" },
+        { text: '"C#"', color: "text-[#ffb74d]" },
         { text: ", ", color: "text-gray-400" },
-        { text: '"Spring"', color: "text-[#ffb74d]" },
+        { text: '".NET"', color: "text-[#ffb74d]" },
         { text: ", ", color: "text-gray-400" },
-        { text: '"React"', color: "text-[#ffb74d]" },
-        { text: ", ", color: "text-gray-400" },
-        { text: '"Next.js"', color: "text-[#ffb74d]" },
+        { text: '"SQL Server"', color: "text-[#ffb74d]" },
+        { text: ",", color: "text-gray-400" },
+    ],
+    [
+        { text: "        ", color: "text-white" },
+        { text: '"Vue.js"', color: "text-[#ffb74d]" },
     ],
     [
         { text: "    ", color: "text-white" },
         { text: "};", color: "text-gray-400" },
     ],
     [
-        { text: "    ", color: "text-[#ff6b6b]" },
-        { text: "String", color: "text-[#ff6b6b]" },
+        { text: "    ", color: "text-white" },
+        { text: "string", color: "text-[#ff6b6b]" },
         { text: " ", color: "text-white" },
         { text: "foco", color: "text-[#a78bfa]" },
         { text: " = ", color: "text-white" },
@@ -280,7 +284,7 @@ export function Hero() {
                                 <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
                                 <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
                             </div>
-                            <div className="ml-4 text-xs text-white/40 font-medium">Perfil.java</div>
+                            <div className="ml-4 text-xs text-white/40 font-medium">Perfil.cs</div>
                         </div>
 
                         {/* Editor Content */}
