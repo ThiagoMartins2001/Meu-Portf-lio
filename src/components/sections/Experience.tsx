@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Calendar, CheckCircle2 } from "lucide-react";
+import { Briefcase, Calendar, CheckCircle2 } from "lucide-react";
 
 export function Experience() {
     const experiences = [
@@ -59,7 +59,7 @@ export function Experience() {
     ];
 
     return (
-        <section id="experiencia" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-5 lg:px-6 scroll-mt-20 relative z-10 overflow-x-hidden">
+        <section id="experiencia" className="py-16 sm:py-20 lg:py-24 px-4 md:px-6 scroll-mt-20 relative z-10">
             <div className="container mx-auto max-w-5xl">
 
                 <motion.div
@@ -89,12 +89,12 @@ export function Experience() {
                             {/* Dot on timeline */}
                             <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]" />
 
-                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 sm:mb-4 gap-2">
+                            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
                                 <div className="min-w-0">
                                     <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-1 break-words">{exp.role}</h3>
                                     <span className="text-blue-400 font-medium text-sm sm:text-base break-words">{exp.company}</span>
                                 </div>
-                                <div className="flex items-center gap-2 text-gray-500 font-mono text-xs sm:text-sm bg-white/5 px-3 py-1 rounded-full w-fit shrink-0">
+                                <div className="flex items-center gap-2 text-gray-500 font-mono text-sm bg-white/5 px-3 py-1 rounded-full w-fit">
                                     <Calendar size={14} />
                                     {exp.period}
                                 </div>

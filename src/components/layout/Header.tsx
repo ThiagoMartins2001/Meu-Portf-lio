@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { TerminalSquare, Menu, X, Globe } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -13,29 +13,8 @@ export function Header() {
     const languageButtonStyles =
         "group cursor-pointer flex items-center gap-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/5 hover:border-blue-500/30 transition-all duration-300 active:scale-95 font-medium text-gray-300 hover:text-white";
 
-    useEffect(() => {
-        const closeOnTablet = () => {
-            if (window.innerWidth >= 640) {
-                setIsOpen(false);
-            }
-        };
-
-        window.addEventListener("resize", closeOnTablet);
-        return () => window.removeEventListener("resize", closeOnTablet);
-    }, []);
-
-    useEffect(() => {
-        if (!isOpen) return;
-
-        const previousOverflow = document.body.style.overflow;
-        document.body.style.overflow = "hidden";
-        return () => {
-            document.body.style.overflow = previousOverflow;
-        };
-    }, [isOpen]);
-
     return (
-        <header className="fixed top-0 w-full max-w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 supports-[backdrop-filter]:bg-[#0a0a0a]/60">
+        <header className="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 supports-[backdrop-filter]:bg-[#0a0a0a]/60">
             <div className="w-full flex h-14 sm:h-16 items-center justify-between gap-3 px-4 sm:px-5 lg:px-8">
                 <Link
                     href="#inicio"
@@ -45,7 +24,7 @@ export function Header() {
                 >
                     <TerminalSquare
                         className="shrink-0 text-blue-500 group-hover:text-purple-500 transition-colors"
-                        size={24}
+                        size={26}
                         strokeWidth={2}
                     />
                     <span className="truncate text-gray-200">
@@ -53,7 +32,7 @@ export function Header() {
                     </span>
                 </Link>
 
-                <nav className="hidden sm:flex items-center gap-3 md:gap-5 lg:gap-8 shrink-0">
+                <nav className="hidden sm:flex items-center gap-3 md:gap-5 lg:gap-8">
                     {dict.header.items.map((item) => (
                         <Link
                             key={item.name}
@@ -68,7 +47,6 @@ export function Header() {
                     <button
                         onClick={toggleLanguage}
                         className={`${languageButtonStyles} px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm`}
-                        aria-label={language === "pt" ? "Switch to English" : "Mudar para português"}
                     >
                         <Globe
                             size={16}
@@ -78,7 +56,7 @@ export function Header() {
                     </button>
                 </nav>
 
-                <div className="flex items-center gap-2 sm:hidden">
+                <div className="flex items-center gap-3 sm:hidden">
                     <button
                         onClick={toggleLanguage}
                         className={`${languageButtonStyles} py-1 px-2.5 text-xs`}
@@ -96,9 +74,7 @@ export function Header() {
                     <button
                         className="cursor-pointer p-1.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-md transition-colors z-50 relative active:scale-95"
                         onClick={() => setIsOpen(!isOpen)}
-                        aria-label={isOpen ? "Fechar menu" : "Abrir menu"}
-                        aria-expanded={isOpen}
-                        aria-controls="mobile-menu"
+                        aria-label="Alternar menu"
                     >
                         {isOpen ? <X size={24} /> : <Menu size={24} />}
                     </button>
@@ -108,7 +84,6 @@ export function Header() {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        id="mobile-menu"
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
@@ -121,7 +96,7 @@ export function Header() {
                                     key={item.name}
                                     href={item.href}
                                     onClick={() => setIsOpen(false)}
-                                    className="block w-full p-4 text-center text-lg font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-all border border-transparent hover:border-white/5 active:scale-[0.98]"
+                                    className="block w-full p-4 text-center text-lg font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-all border border-transparent hover:border-white/5Active:scale-[0.98]"
                                 >
                                     {item.name}
                                 </Link>

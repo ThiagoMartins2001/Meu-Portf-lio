@@ -13,7 +13,6 @@ export function Projects() {
     const [emblaRef, emblaApi] = useEmblaCarousel({
         align: "start",
         loop: false,
-        containScroll: "trimSnaps",
     });
 
     const [prevBtnEnabled, setPrevBtnEnabled] = useState(false);
@@ -21,6 +20,7 @@ export function Projects() {
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
     const [iframeUrl, setIframeUrl] = useState<string | null>(null);
+    const [modalOrigin, setModalOrigin] = useState({ x: 0, y: 0 });
     const lenis = useLenis();
 
     const scrollPrev = useCallback(() => emblaApi && emblaApi.scrollPrev(), [emblaApi]);
@@ -35,33 +35,11 @@ export function Projects() {
 
     useEffect(() => {
         if (!emblaApi) return;
-
-        const syncCarouselState = () => {
-            setScrollSnaps(emblaApi.scrollSnapList());
-            onSelect();
-        };
-
-        const frame = requestAnimationFrame(syncCarouselState);
+        setScrollSnaps(emblaApi.scrollSnapList());
+        onSelect();
         emblaApi.on("select", onSelect);
-        emblaApi.on("reInit", syncCarouselState);
-
-        return () => {
-            cancelAnimationFrame(frame);
-            emblaApi.off("select", onSelect);
-            emblaApi.off("reInit", syncCarouselState);
-        };
+        emblaApi.on("reInit", onSelect);
     }, [emblaApi, onSelect]);
-
-    useEffect(() => {
-        if (!emblaApi) return;
-
-        const handleResize = () => {
-            emblaApi.reInit();
-        };
-
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-    }, [emblaApi]);
 
     // Previne a rolagem do fundo (body) quando o modal estiver aberto
     useEffect(() => {
@@ -82,7 +60,7 @@ export function Projects() {
     return (
         <section
             id="projetos"
-            className="py-16 sm:py-20 lg:py-24 px-4 sm:px-5 lg:px-6 bg-[#050505] scroll-mt-28 relative z-10 overflow-x-hidden"
+            className="py-16 sm:py-20 lg:py-24 px-4 md:px-6 bg-[#050505] scroll-mt-28 relative z-10"
         >
             <div className="container mx-auto max-w-7xl">
                 <motion.div
@@ -92,7 +70,7 @@ export function Projects() {
                     transition={{ duration: 0.5 }}
                     className="mb-8 sm:mb-12 max-w-3xl"
                 >
-                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 sm:mb-4 tracking-tight text-white">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-white">
                         {dict.projects.title} {dict.projects.subtitle}
                     </h2>
                     <p className="text-gray-400 text-base md:text-lg">
@@ -102,11 +80,11 @@ export function Projects() {
 
                 <div className="relative">
                     <div className="overflow-hidden" ref={emblaRef}>
-                        <div className="flex gap-4 sm:gap-6 pb-6 sm:pb-8">
+                        <div className="flex gap-6 pb-8">
                             {dict.projects.items.map((project, index) => (
                                 <div
                                     key={index}
-                                    className="flex-[0_0_100%] sm:flex-[0_0_calc(50%-12px)] lg:flex-[0_0_calc(45%-12px)] min-w-0"
+                                    className="flex-[0_0_100%] sm:flex-[0_0_85%] lg:flex-[0_0_48%] min-w-0"
                                 >
                                     <motion.div
                                         initial={{ opacity: 0, y: 20 }}
@@ -120,26 +98,25 @@ export function Projects() {
                                             alt={project.title}
                                             fill
                                             className="object-cover object-center group-hover:scale-105 transition-transform duration-700 opacity-60"
-                                            sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 45vw"
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/80 to-transparent" />
                                         
                                         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-8 flex flex-col justify-end">
-                                            <div className="flex flex-wrap gap-2 mb-3 sm:mb-4">
+                                            <div className="flex flex-wrap gap-2 mb-4">
                                                 {project.tags.map((tag, tagIndex) => (
                                                     <span
                                                         key={tagIndex}
-                                                        className="px-2.5 sm:px-3 py-1 font-mono bg-white/5 border border-white/10 text-gray-300 text-[10px] sm:text-[11px] uppercase tracking-wider rounded"
+                                                        className="px-3 py-1 font-mono bg-white/5 border border-white/10 text-gray-300 text-[11px] uppercase tracking-wider rounded"
                                                     >
                                                         {tag}
                                                     </span>
                                                 ))}
                                             </div>
                                             
-                                            <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 sm:mb-3">
+                                            <h3 className="text-2xl font-bold text-white mb-3">
                                                 {project.title}
                                             </h3>
-                                            <p className="text-gray-400 mb-5 sm:mb-8 text-sm line-clamp-3 leading-relaxed">
+                                            <p className="text-gray-400 mb-8 text-sm line-clamp-3 leading-relaxed">
                                                 {project.description}
                                             </p>
                                             
@@ -147,10 +124,14 @@ export function Projects() {
                                                 {project.demo && (
                                                     <>
                                                         <button
-                                                            onClick={() => {
+                                                            onClick={(e) => {
+                                                                setModalOrigin({
+                                                                    x: e.clientX,
+                                                                    y: e.clientY
+                                                                });
                                                                 setIframeUrl(project.demo!);
                                                             }}
-                                                            className="px-4 sm:px-6 py-2.5 bg-[#4c9aff] hover:bg-[#3b82f6] text-[#0a1128] font-semibold text-sm rounded transition-colors flex items-center gap-2"
+                                                            className="px-6 py-2.5 bg-[#4c9aff] hover:bg-[#3b82f6] text-[#0a1128] font-semibold text-sm rounded transition-colors flex items-center gap-2"
                                                         >
                                                             Ver Detalhes &rarr;
                                                         </button>
@@ -183,13 +164,12 @@ export function Projects() {
                         </div>
                     </div>
 
-                    <div className="flex items-center justify-between mt-4 gap-3">
-                        <div className="flex gap-2 min-w-0 overflow-x-auto">
+                    <div className="flex items-center justify-between mt-4">
+                        <div className="flex gap-2">
                             {scrollSnaps.map((_, index) => (
                                 <button
                                     key={index}
-                                    aria-label={`Ir para o projeto ${index + 1}`}
-                                    className={`h-1.5 sm:h-1 rounded-full transition-all duration-300 shrink-0 ${
+                                    className={`h-1 rounded-full transition-all duration-300 ${
                                         index === selectedIndex
                                             ? "w-8 bg-[#4c9aff]"
                                             : "w-8 bg-white/10"
@@ -199,20 +179,18 @@ export function Projects() {
                             ))}
                         </div>
 
-                        <div className="flex gap-3 shrink-0">
+                        <div className="flex gap-3">
                             <button
                                 onClick={scrollPrev}
                                 disabled={!prevBtnEnabled}
-                                aria-label="Projeto anterior"
-                                className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                             >
                                 <ArrowLeft size={18} />
                             </button>
                             <button
                                 onClick={scrollNext}
                                 disabled={!nextBtnEnabled}
-                                aria-label="Próximo projeto"
-                                className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                                className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/70 hover:bg-white/10 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all"
                             >
                                 <ArrowRight size={18} />
                             </button>
@@ -238,31 +216,30 @@ export function Projects() {
                             exit={{ opacity: 0, scale: 0.85 }}
                             transition={{ type: "spring", damping: 20, stiffness: 300, duration: 0.5 }}
                             onClick={(e) => e.stopPropagation()}
-                            className="relative w-full max-w-[1800px] h-[88dvh] sm:h-[80vh] max-h-[92dvh] sm:max-h-[80vh] bg-[#0a0a0a] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col"
+                            className="relative w-full max-w-[1800px] h-[88vh] sm:h-[80vh] max-h-[92vh] sm:max-h-[80vh] bg-[#0a0a0a] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col"
                         >
                             {/* Browser-like Header */}
-                            <div className="flex items-center justify-between gap-3 p-3 border-b border-white/10 bg-[#111]">
-                                <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                                    <div className="flex gap-2 pl-1 sm:pl-2 shrink-0">
+                            <div className="flex items-center justify-between p-3 border-b border-white/10 bg-[#111]">
+                                <div className="flex items-center gap-4">
+                                    <div className="flex gap-2 pl-2">
                                         <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
                                         <div className="w-3 h-3 rounded-full bg-yellow-500/80"></div>
                                         <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
                                     </div>
-                                    <div className="bg-black/50 px-3 sm:px-4 py-1.5 rounded-md text-xs text-gray-400 font-mono max-w-[55vw] sm:max-w-md truncate">
+                                    <div className="bg-black/50 px-4 py-1.5 rounded-md text-xs text-gray-400 font-mono hidden sm:block max-w-md truncate">
                                         {iframeUrl}
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => setIframeUrl(null)}
-                                    aria-label="Fechar detalhes do projeto"
-                                    className="shrink-0 text-gray-400 hover:text-white transition-colors p-2 bg-white/5 hover:bg-white/10 rounded"
+                                    className="text-gray-400 hover:text-white transition-colors p-1 bg-white/5 hover:bg-white/10 rounded"
                                 >
                                     <X size={18} />
                                 </button>
                             </div>
                             
                             {/* Iframe Content */}
-                            <div className="flex-1 w-full bg-white relative min-h-0">
+                            <div className="flex-1 w-full bg-white relative">
                                 <iframe
                                     src={iframeUrl}
                                     className="absolute inset-0 w-full h-full border-none"
