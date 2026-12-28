@@ -31,15 +31,31 @@ export function Header() {
                     aria-label="Voltar ao topo"
                     onClick={() => setIsOpen(false)}
                 >
-                    <TerminalSquare
-                        className="shrink-0 transition-opacity group-hover:opacity-80"
-                        size={26}
-                        strokeWidth={2}
-                        stroke="url(#royal-ice)"
-                        style={{ color: "url(#royal-ice)" }}
-                    />
-                    <span className="header-logo-name truncate text-gray-200">
-                        {dict.header.brand}
+                    <span className="header-logo-icon relative inline-flex h-[26px] w-[26px] shrink-0">
+                        <TerminalSquare
+                            className="header-logo-icon-rest"
+                            size={26}
+                            strokeWidth={2}
+                            stroke="url(#royal-ice)"
+                            style={{ color: "url(#royal-ice)" }}
+                        />
+                        <TerminalSquare
+                            className="header-logo-icon-hover absolute inset-0 text-white"
+                            size={26}
+                            strokeWidth={2}
+                            aria-hidden="true"
+                        />
+                    </span>
+                    <span className="header-logo-name truncate text-white">
+                        <span className="header-logo-word">
+                            <span className="header-logo-face header-logo-face-rest">Thiago</span>
+                            <span className="header-logo-face header-logo-face-hover accent-gradient-text" aria-hidden="true">Thiago</span>
+                        </span>
+                        {" "}
+                        <span className="header-logo-word">
+                            <span className="header-logo-face header-logo-face-rest accent-gradient-text">Martins</span>
+                            <span className="header-logo-face header-logo-face-hover" aria-hidden="true">Martins</span>
+                        </span>
                     </span>
                 </Link>
 

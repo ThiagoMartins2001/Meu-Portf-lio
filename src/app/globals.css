@@ -66,23 +66,38 @@ body::before {
     color: transparent;
 }
 
-/* Header logo: same group-hover color transition as main, with the royal/ice stops reversed. */
-.header-logo-name .accent-gradient-text {
-    background-image: linear-gradient(
-        90deg,
-        #2563EB 0%,
-        #60A5FA 26%,
-        #E6F0FA 50%,
-        #60A5FA 76%,
-        #2563EB 100%
-    );
-    background-size: 200% 100%;
-    background-position: 0% 50%;
-    transition: background-position 150ms cubic-bezier(0.4, 0, 0.2, 1);
+/* Header logo: crossfade icon, Thiago, and Martins on group hover without dropping bg-clip-text. */
+.header-logo-word {
+    position: relative;
+    display: inline-block;
 }
 
-.group:hover .header-logo-name .accent-gradient-text {
-    background-position: 100% 50%;
+.header-logo-face-hover,
+.header-logo-icon-hover {
+    opacity: 0;
+}
+
+.header-logo-face-hover {
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
+}
+
+.header-logo-face-rest,
+.header-logo-face-hover,
+.header-logo-icon-rest,
+.header-logo-icon-hover {
+    transition: opacity 200ms ease;
+}
+
+.group:hover .header-logo-face-rest,
+.group:hover .header-logo-icon-rest {
+    opacity: 0;
+}
+
+.group:hover .header-logo-face-hover,
+.group:hover .header-logo-icon-hover {
+    opacity: 1;
 }
 
 .hero-name-flow {
