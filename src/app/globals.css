@@ -66,6 +66,25 @@ body::before {
     color: transparent;
 }
 
+/* Header logo: same group-hover color transition as main, with the royal/ice stops reversed. */
+.header-logo-name .accent-gradient-text {
+    background-image: linear-gradient(
+        90deg,
+        #2563EB 0%,
+        #60A5FA 26%,
+        #E6F0FA 50%,
+        #60A5FA 76%,
+        #2563EB 100%
+    );
+    background-size: 200% 100%;
+    background-position: 0% 50%;
+    transition: background-position 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.group:hover .header-logo-name .accent-gradient-text {
+    background-position: 100% 50%;
+}
+
 @keyframes glow {
     0%, 100% {
         opacity: 0.4;

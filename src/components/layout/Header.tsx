@@ -38,7 +38,7 @@ export function Header() {
                         stroke="url(#royal-ice)"
                         style={{ color: "url(#royal-ice)" }}
                     />
-                    <span className="truncate text-gray-200">
+                    <span className="header-logo-name truncate text-gray-200">
                         {dict.header.brand}
                     </span>
                 </Link>
