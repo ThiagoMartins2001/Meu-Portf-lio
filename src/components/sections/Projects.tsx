@@ -60,7 +60,7 @@ export function Projects() {
     return (
         <section
             id="projetos"
-            className="py-24 px-4 md:px-6 bg-[#050505] scroll-mt-28 relative z-10"
+            className="py-16 sm:py-20 lg:py-24 px-4 md:px-6 bg-[#050505] scroll-mt-28 relative z-10"
         >
             <div className="container mx-auto max-w-7xl">
                 <motion.div
@@ -68,9 +68,9 @@ export function Projects() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
-                    className="mb-12 max-w-3xl"
+                    className="mb-8 sm:mb-12 max-w-3xl"
                 >
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight text-white">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 tracking-tight text-white">
                         {dict.projects.title} {dict.projects.subtitle}
                     </h2>
                     <p className="text-gray-400 text-base md:text-lg">
@@ -84,14 +84,14 @@ export function Projects() {
                             {dict.projects.items.map((project, index) => (
                                 <div
                                     key={index}
-                                    className="flex-[0_0_100%] md:flex-[0_0_calc(50%-12px)] lg:flex-[0_0_calc(45%-12px)] min-w-0"
+                                    className="flex-[0_0_100%] sm:flex-[0_0_85%] lg:flex-[0_0_48%] min-w-0"
                                 >
                                     <motion.div
                                         initial={{ opacity: 0, y: 20 }}
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.5, delay: index * 0.1 }}
-                                        className="relative h-[480px] rounded-xl overflow-hidden group border border-white/5 bg-[#0a0a0a]"
+                                        className="relative h-[400px] sm:h-[440px] lg:h-[480px] rounded-xl overflow-hidden group border border-white/5 bg-[#0a0a0a]"
                                     >
                                         <Image
                                             src={project.image}
@@ -101,7 +101,7 @@ export function Projects() {
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/80 to-transparent" />
                                         
-                                        <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col justify-end">
+                                        <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 lg:p-8 flex flex-col justify-end">
                                             <div className="flex flex-wrap gap-2 mb-4">
                                                 {project.tags.map((tag, tagIndex) => (
                                                     <span
@@ -120,7 +120,7 @@ export function Projects() {
                                                 {project.description}
                                             </p>
                                             
-                                            <div className="flex items-center gap-6">
+                                            <div className="flex flex-wrap items-center gap-3 sm:gap-6">
                                                 {project.demo && (
                                                     <>
                                                         <button
@@ -207,7 +207,7 @@ export function Projects() {
                         animate={{ opacity: 1, backdropFilter: "blur(8px)" }}
                         exit={{ opacity: 0, backdropFilter: "blur(0px)" }}
                         transition={{ duration: 0.4 }}
-                        className="fixed inset-0 top-0 left-0 right-0 bottom-0 z-[100] flex items-center justify-center bg-black/60 p-1.5 md:p-3"
+                        className="fixed inset-0 top-0 left-0 right-0 bottom-0 z-[100] flex items-center justify-center bg-black/60 p-2 sm:p-3"
                         onClick={() => setIframeUrl(null)}
                     >
                         <motion.div
@@ -216,7 +216,7 @@ export function Projects() {
                             exit={{ opacity: 0, scale: 0.85 }}
                             transition={{ type: "spring", damping: 20, stiffness: 300, duration: 0.5 }}
                             onClick={(e) => e.stopPropagation()}
-                            className="relative w-[98vw] max-w-[1800px] h-[80vh] max-h-[80vh] bg-[#0a0a0a] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col"
+                            className="relative w-full max-w-[1800px] h-[88vh] sm:h-[80vh] max-h-[92vh] sm:max-h-[80vh] bg-[#0a0a0a] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col"
                         >
                             {/* Browser-like Header */}
                             <div className="flex items-center justify-between p-3 border-b border-white/10 bg-[#111]">

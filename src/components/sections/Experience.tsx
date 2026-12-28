@@ -59,24 +59,24 @@ export function Experience() {
     ];
 
     return (
-        <section id="experiencia" className="py-24 px-4 md:px-6 scroll-mt-20 relative z-10">
+        <section id="experiencia" className="py-16 sm:py-20 lg:py-24 px-4 md:px-6 scroll-mt-20 relative z-10">
             <div className="container mx-auto max-w-5xl">
 
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    className="mb-16"
+                    className="mb-10 sm:mb-12 lg:mb-16"
                 >
-                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+                    <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6">
                         Experiência Profissional
                     </h2>
-                    <p className="text-gray-400 text-lg max-w-2xl leading-relaxed">
+                    <p className="text-gray-400 text-base sm:text-lg max-w-2xl leading-relaxed">
                         Uma visão cronológica da minha jornada profissional, principais responsabilidades e conquistas técnicas.
                     </p>
                 </motion.div>
 
-                <div className="relative border-l border-white/10 ml-3 md:ml-6 space-y-12">
+                <div className="relative border-l border-white/10 ml-2 sm:ml-3 lg:ml-6 space-y-8 sm:space-y-10 lg:space-y-12">
                     {experiences.map((exp, idx) => (
                         <motion.div
                             key={idx}
@@ -84,15 +84,15 @@ export function Experience() {
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: idx * 0.1 }}
-                            className="relative pl-8 md:pl-12"
+                            className="relative pl-5 sm:pl-8 lg:pl-12 min-w-0"
                         >
                             {/* Dot on timeline */}
                             <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]" />
 
                             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
-                                <div>
-                                    <h3 className="text-2xl font-bold text-white mb-1">{exp.role}</h3>
-                                    <span className="text-blue-400 font-medium">{exp.company}</span>
+                                <div className="min-w-0">
+                                    <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-1 break-words">{exp.role}</h3>
+                                    <span className="text-blue-400 font-medium text-sm sm:text-base break-words">{exp.company}</span>
                                 </div>
                                 <div className="flex items-center gap-2 text-gray-500 font-mono text-sm bg-white/5 px-3 py-1 rounded-full w-fit">
                                     <Calendar size={14} />
@@ -100,12 +100,12 @@ export function Experience() {
                                 </div>
                             </div>
 
-                            <div className="bg-[#111] border border-white/5 rounded-2xl p-6 md:p-8 hover:border-white/10 transition-colors">
-                                <ul className="space-y-4 mb-8">
+                            <div className="bg-[#111] border border-white/5 rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-white/10 transition-colors">
+                                <ul className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
                                     {exp.description.map((item, i) => (
-                                        <li key={i} className="flex items-start gap-3 text-gray-300 leading-relaxed">
+                                        <li key={i} className="flex items-start gap-2.5 sm:gap-3 text-sm sm:text-base text-gray-300 leading-relaxed">
                                             <CheckCircle2 size={18} className="text-blue-500/50 mt-1 flex-shrink-0" />
-                                            <span>{item}</span>
+                                            <span className="min-w-0 break-words">{item}</span>
                                         </li>
                                     ))}
                                 </ul>

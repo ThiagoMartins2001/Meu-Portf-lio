@@ -56,8 +56,69 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
     },
   };
 
+  const categoryBadge: Record<keyof typeof categories, string> = {
+    language: "bg-blue-500/15 text-blue-300 border-blue-500/30",
+    frontend: "bg-pink-500/15 text-pink-300 border-pink-500/30",
+    backend: "bg-green-500/15 text-green-300 border-green-500/30",
+    database: "bg-purple-500/15 text-purple-300 border-purple-500/30",
+    devops: "bg-orange-500/15 text-orange-300 border-orange-500/30",
+  };
+
   return (
-    <div className="w-full py-10 overflow-x-auto pb-20 no-scrollbar">
+    <>
+    <div className="sm:hidden w-full rounded-2xl border border-white/10 bg-[#0d0d12]/80 p-4">
+      <h3 className="mb-5 text-2xl font-bold text-white">
+        {dict.about?.stackTitle || "Minha Stack"}
+      </h3>
+      <div className="flex flex-col gap-5">
+        {categoryKeys.map((key) => {
+          const cat = categories[key];
+          return (
+            <div key={key} className="min-w-0">
+              <span className={`mb-3 inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${categoryBadge[key]}`}>
+                {cat.title}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {cat.items.map((tech) => (
+                  <span key={tech.name} className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-gray-200">
+                    <img src={tech.icon} alt="" className="h-4 w-4 shrink-0 object-contain" />
+                    <span className="truncate">{tech.name}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <div className="hidden sm:block lg:hidden w-full">
+      <h3 className="mb-5 text-center text-3xl font-bold text-white">
+        {dict.about?.stackTitle || "Minha Stack"}
+      </h3>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+        {categoryKeys.map((key) => {
+          const cat = categories[key];
+          return (
+            <div key={key} className="min-w-0 rounded-2xl border border-white/10 bg-[#111]/80 p-4">
+              <span className={`mb-3 inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${categoryBadge[key]}`}>
+                {cat.title}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {cat.items.map((tech) => (
+                  <span key={tech.name} className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-sm text-gray-200">
+                    <img src={tech.icon} alt="" className="h-4 w-4 shrink-0 object-contain" />
+                    <span className="truncate">{tech.name}</span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+
+    <div className="hidden lg:block w-full py-10 overflow-x-auto pb-20 no-scrollbar">
       <div className="min-w-[1000px] flex flex-col items-center">
         {/* Root Node */}
         <motion.div
@@ -137,5 +198,6 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
         </div>
       </div>
     </div>
+    </>
   );
 }

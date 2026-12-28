@@ -15,29 +15,29 @@ export function Header() {
 
     return (
         <header className="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 supports-[backdrop-filter]:bg-[#0a0a0a]/60">
-            <div className="w-full flex h-16 items-center justify-between px-4 md:px-8">
+            <div className="w-full flex h-14 sm:h-16 items-center justify-between gap-3 px-4 sm:px-5 lg:px-8">
                 <Link
                     href="#inicio"
-                    className="flex items-center gap-2 font-bold text-xl tracking-tight hover:opacity-80 transition-opacity group z-50 relative"
+                    className="flex min-w-0 items-center gap-2 font-bold text-base sm:text-lg lg:text-xl tracking-tight hover:opacity-80 transition-opacity group z-50 relative"
                     aria-label="Voltar ao topo"
                     onClick={() => setIsOpen(false)}
                 >
                     <TerminalSquare
-                        className="text-blue-500 group-hover:text-purple-500 transition-colors"
+                        className="shrink-0 text-blue-500 group-hover:text-purple-500 transition-colors"
                         size={26}
                         strokeWidth={2}
                     />
-                    <span className="text-gray-200">
+                    <span className="truncate text-gray-200">
                         {dict.header.brand}
                     </span>
                 </Link>
 
-                <nav className="hidden md:flex items-center gap-8">
+                <nav className="hidden sm:flex items-center gap-3 md:gap-5 lg:gap-8">
                     {dict.header.items.map((item) => (
                         <Link
                             key={item.name}
                             href={item.href}
-                            className="relative text-[15px] font-medium text-gray-400 hover:text-white transition-colors group py-2"
+                            className="relative whitespace-nowrap text-[13px] md:text-sm lg:text-[15px] font-medium text-gray-400 hover:text-white transition-colors group py-2"
                         >
                             {item.name}
                             <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-gradient-to-r from-blue-500 to-purple-600 transition-all duration-300 group-hover:w-full"></span>
@@ -46,7 +46,7 @@ export function Header() {
 
                     <button
                         onClick={toggleLanguage}
-                        className={`${languageButtonStyles} px-3 py-1.5 text-sm`}
+                        className={`${languageButtonStyles} px-2.5 lg:px-3 py-1.5 text-xs lg:text-sm`}
                     >
                         <Globe
                             size={16}
@@ -56,7 +56,7 @@ export function Header() {
                     </button>
                 </nav>
 
-                <div className="flex items-center gap-3 md:hidden">
+                <div className="flex items-center gap-3 sm:hidden">
                     <button
                         onClick={toggleLanguage}
                         className={`${languageButtonStyles} py-1 px-2.5 text-xs`}
@@ -88,7 +88,7 @@ export function Header() {
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="absolute top-16 left-0 w-full md:hidden overflow-hidden border-b border-white/10 shadow-xl"
+                        className="absolute top-14 left-0 w-full sm:hidden overflow-hidden border-b border-white/10 shadow-xl"
                     >
                         <div className="bg-[#0a0a0a]/95 backdrop-blur-2xl p-4 flex flex-col gap-2">
                             {dict.header.items.map((item) => (

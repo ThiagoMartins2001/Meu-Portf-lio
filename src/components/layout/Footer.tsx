@@ -29,7 +29,7 @@ export function Footer() {
             id="contato"
             className="bg-[#0a0a0a] text-white py-16 scroll-mt-28 relative overflow-hidden"
         >
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-blue-600/10 rounded-full blur-[100px] -z-10" />
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[min(500px,100%)] h-[300px] bg-blue-600/10 rounded-full blur-[100px] -z-10" />
 
             <div className="container mx-auto px-4 md:px-6 flex flex-col items-center text-center gap-8">
                 <div className="space-y-4">
@@ -46,11 +46,11 @@ export function Footer() {
                     )}
                 </div>
 
-                <div className="flex flex-col gap-4 items-start w-fit mx-auto">
+                <div className="flex w-full max-w-xl flex-col gap-4 items-stretch sm:items-start sm:w-fit mx-auto">
                     {/* Botão de Email - Linha inteira */}
                     <button
                         onClick={handleCopyEmail}
-                        className="group cursor-pointer select-none flex items-center gap-3 px-5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-white/10 transition-all active:scale-95 w-full md:w-auto"
+                        className="group cursor-pointer select-none flex items-center gap-3 px-4 sm:px-5 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-white/10 transition-all active:scale-95 w-full md:w-auto"
                         title={
                             language === "pt"
                                 ? "Clique para copiar o e-mail"
@@ -60,7 +60,7 @@ export function Footer() {
                         <div className="p-2 rounded-lg bg-blue-500/10 text-blue-400 group-hover:text-blue-300 transition-colors">
                             <Mail size={20} />
                         </div>
-                        <span className="text-gray-200 font-medium font-mono min-w-[240px]">
+                        <span className="min-w-0 break-all text-gray-200 font-medium font-mono sm:min-w-[240px]">
                             {email}
                         </span>
                         <div className="ml-2 text-gray-500 group-hover:text-white transition-colors">

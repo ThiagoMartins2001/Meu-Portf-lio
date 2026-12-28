@@ -206,41 +206,41 @@ export function Hero() {
     return (
         <section
             id="inicio"
-            className="flex min-h-screen items-center justify-center py-20 px-4 md:px-6 scroll-mt-28 relative overflow-hidden"
+            className="flex min-h-screen items-center justify-center py-16 sm:py-20 px-4 md:px-6 scroll-mt-28 relative overflow-hidden"
         >
-            <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-blue-500/20 rounded-full blur-[100px] -z-10" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-96 h-96 bg-purple-500/20 rounded-full blur-[100px] -z-10" />
+            <div className="absolute top-[-10%] left-[-10%] w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-blue-500/20 rounded-full blur-[100px] -z-10" />
+            <div className="absolute bottom-[-10%] right-[-10%] w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-purple-500/20 rounded-full blur-[100px] -z-10" />
 
-            <div className="container mx-auto max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <div className="container mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-6 lg:gap-10 items-center">
 
                 {/* Left Column: Text Info */}
                 <motion.div
                     initial={{ opacity: 0, x: -50 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="flex flex-col justify-center items-start gap-6"
+                    className="flex flex-col justify-center items-start gap-5 sm:gap-6 min-w-0"
                 >
-                    <div className="inline-block px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-medium">
+                    <div className="inline-block max-w-full px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs sm:text-sm font-medium">
                         {dict.hero.badge}
                     </div>
 
                     <div className="space-y-2">
-                        <span className="text-xl md:text-2xl text-gray-400 font-medium">
+                        <span className="text-lg sm:text-xl lg:text-2xl text-gray-400 font-medium">
                             {dict.hero.greeting}
                         </span>
-                        <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white">
+                        <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white">
                             Thiago <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">Martins</span>
                         </h1>
                     </div>
 
-                    <p className="text-lg text-gray-400 leading-relaxed max-w-xl">
+                    <p className="text-base sm:text-lg text-gray-400 leading-relaxed max-w-xl">
                         {dict.hero.role}
                     </p>
 
                     <div className="flex flex-wrap gap-4 items-center mt-2">
 
 
-                        <div className="flex gap-4 ml-4 px-4 py-2 border-l border-white/10">
+                        <div className="flex gap-4">
                             <a
                                 href="https://github.com/ThiagoMartins2001"
                                 target="_blank"
@@ -274,9 +274,9 @@ export function Hero() {
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
-                    className="flex flex-col gap-8"
+                    className="flex flex-col gap-8 w-full min-w-0"
                 >
-                    <div className="relative w-full bg-black/10 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-2xl font-mono text-sm leading-relaxed min-h-[300px]">
+                    <div className="relative w-full bg-black/10 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-2xl font-mono text-xs sm:text-sm leading-relaxed min-h-[240px] sm:min-h-[300px]">
                         {/* Editor Header */}
                         <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/5">
                             <div className="flex gap-1.5">
@@ -288,7 +288,7 @@ export function Hero() {
                         </div>
 
                         {/* Editor Content */}
-                        <div className="p-4 overflow-x-auto">
+                        <div className="p-3 sm:p-4 overflow-x-auto">
                             <div className="flex">
                                 {/* Line Numbers */}
                                 <div className="flex flex-col text-right text-white/20 select-none pr-4 border-r border-white/5 mr-4 h-full">
