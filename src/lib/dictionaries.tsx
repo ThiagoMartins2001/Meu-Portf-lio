@@ -106,7 +106,7 @@ export const dictionary = {
             title: "Vamos",
             subtitle: "conversar?",
             text: "",
-            copy: "Desenvolvido com Next.js 15 & Tailwind CSS.",
+            copy: "Desenvolvido com Next.js 16 & Tailwind CSS.",
         },
     },
     en: {
@@ -214,7 +214,7 @@ export const dictionary = {
             title: "Let's",
             subtitle: "talk?",
             text: "",
-            copy: "Developed with Next.js 15 & Tailwind CSS.",
+            copy: "Developed with Next.js 16 & Tailwind CSS.",
         },
     },
 };
