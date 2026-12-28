@@ -59,6 +59,69 @@ body::before {
     filter: brightness(0.6);
 }
 
+.accent-gradient-text {
+    background-image: linear-gradient(90deg, #2563EB 0%, #60A5FA 52%, #E6F0FA 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Header logo: crossfade Thiago and Martins on group hover without dropping bg-clip-text. */
+.header-logo-word {
+    position: relative;
+    display: inline-block;
+}
+
+.header-logo-face-hover {
+    position: absolute;
+    inset: 0;
+    white-space: nowrap;
+    opacity: 0;
+}
+
+.header-logo-face-rest,
+.header-logo-face-hover {
+    transition: opacity 200ms ease;
+}
+
+.group:hover .header-logo-face-rest {
+    opacity: 0;
+}
+
+.group:hover .header-logo-face-hover {
+    opacity: 1;
+}
+
+.hero-name-flow {
+    background-image: linear-gradient(
+        90deg,
+        #2563EB 0%,
+        #60A5FA 16%,
+        #E6F0FA 32%,
+        #FFFFFF 50%,
+        #E6F0FA 68%,
+        #60A5FA 84%,
+        #2563EB 100%
+    );
+    background-size: 200% 100%;
+    background-repeat: repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    /* 0% -> 200% shifts the tile left by one full repeat, so the wave runs right to left and loops without a jump. */
+    animation: hero-name-flow 5s linear infinite;
+}
+
+@keyframes hero-name-flow {
+    from {
+        background-position: 0% 50%;
+    }
+    to {
+        background-position: 200% 50%;
+    }
+}
+
 @keyframes glow {
     0%, 100% {
         opacity: 0.4;

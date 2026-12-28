@@ -18,17 +18,25 @@ export function Header() {
             <div className="w-full flex h-14 sm:h-16 items-center justify-between gap-3 px-4 sm:px-5 lg:px-8">
                 <Link
                     href="#inicio"
-                    className="flex min-w-0 items-center gap-2 font-bold text-base sm:text-lg lg:text-xl tracking-tight hover:opacity-80 transition-opacity group z-50 relative"
+                    className="flex min-w-0 items-center gap-2 font-bold text-base sm:text-lg lg:text-xl tracking-tight group z-50 relative"
                     aria-label="Voltar ao topo"
                     onClick={() => setIsOpen(false)}
                 >
                     <TerminalSquare
-                        className="shrink-0 text-blue-500 group-hover:text-purple-500 transition-colors"
+                        className="shrink-0 text-[#2563EB] transition-colors duration-200 group-hover:text-white"
                         size={26}
                         strokeWidth={2}
                     />
-                    <span className="truncate text-gray-200">
-                        {dict.header.brand}
+                    <span className="header-logo-name truncate text-white">
+                        <span className="header-logo-word">
+                            <span className="header-logo-face header-logo-face-rest">Thiago</span>
+                            <span className="header-logo-face header-logo-face-hover accent-gradient-text" aria-hidden="true">Thiago</span>
+                        </span>
+                        {" "}
+                        <span className="header-logo-word">
+                            <span className="header-logo-face header-logo-face-rest accent-gradient-text">Martins</span>
+                            <span className="header-logo-face header-logo-face-hover" aria-hidden="true">Martins</span>
+                        </span>
                     </span>
                 </Link>
 
@@ -40,7 +48,7 @@ export function Header() {
                             className="relative whitespace-nowrap text-[13px] md:text-sm lg:text-[15px] font-medium text-gray-400 hover:text-white transition-colors group py-2"
                         >
                             {item.name}
-                            <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-gradient-to-r from-blue-500 to-purple-600 transition-all duration-300 group-hover:w-full"></span>
+                            <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#E6F0FA] transition-all duration-300 group-hover:w-full"></span>
                         </Link>
                     ))}
 

@@ -27,7 +27,7 @@ export function About() {
             ],
         },
         {
-            icon: <Database className="w-6 h-6 text-purple-500" />,
+            icon: <Database className="w-6 h-6 text-[#60A5FA]" />,
             title: dict.about.stackData,
             techs: [
                 "Oracle SQL",

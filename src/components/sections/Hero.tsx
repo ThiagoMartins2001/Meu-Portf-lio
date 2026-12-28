@@ -20,7 +20,7 @@ const codeLines = [
         { text: "    ", color: "text-white" },
         { text: "string", color: "text-[#ff6b6b]" },
         { text: " ", color: "text-white" },
-        { text: "nome", color: "text-[#a78bfa]" },
+        { text: "nome", color: "text-[#60A5FA]" },
         { text: " = ", color: "text-white" },
         { text: '"Thiago Martins"', color: "text-[#ffb74d]" },
         { text: ";", color: "text-gray-400" },
@@ -29,7 +29,7 @@ const codeLines = [
         { text: "    ", color: "text-white" },
         { text: "string", color: "text-[#ff6b6b]" },
         { text: " ", color: "text-white" },
-        { text: "funcao", color: "text-[#a78bfa]" },
+        { text: "funcao", color: "text-[#60A5FA]" },
         { text: " = ", color: "text-white" },
         { text: '"Dev Full-Stack"', color: "text-[#ffb74d]" },
         { text: ";", color: "text-gray-400" },
@@ -43,7 +43,7 @@ const codeLines = [
         { text: "string", color: "text-[#ff6b6b]" },
         { text: "[]", color: "text-gray-400" },
         { text: " ", color: "text-white" },
-        { text: "stack", color: "text-[#a78bfa]" },
+        { text: "stack", color: "text-[#60A5FA]" },
         { text: " = ", color: "text-white" },
         { text: "{", color: "text-gray-400" },
     ],
@@ -68,7 +68,7 @@ const codeLines = [
         { text: "    ", color: "text-white" },
         { text: "string", color: "text-[#ff6b6b]" },
         { text: " ", color: "text-white" },
-        { text: "foco", color: "text-[#a78bfa]" },
+        { text: "foco", color: "text-[#60A5FA]" },
         { text: " = ", color: "text-white" },
         { text: '"Soluções Eficientes"', color: "text-[#ffb74d]" },
         { text: ";", color: "text-gray-400" },
@@ -209,7 +209,7 @@ export function Hero() {
             className="flex min-h-screen items-center justify-center py-16 sm:py-20 px-4 md:px-6 scroll-mt-28 relative overflow-hidden"
         >
             <div className="absolute top-[-10%] left-[-10%] w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-blue-500/20 rounded-full blur-[100px] -z-10" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-purple-500/20 rounded-full blur-[100px] -z-10" />
+            <div className="absolute bottom-[-10%] right-[-10%] w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-[#2563EB]/20 rounded-full blur-[100px] -z-10" />
 
             <div className="container mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-6 lg:gap-10 items-center">
 
@@ -229,7 +229,7 @@ export function Hero() {
                             {dict.hero.greeting}
                         </span>
                         <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white">
-                            Thiago <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">Martins</span>
+                            Thiago <span className="hero-name-flow">Martins</span>
                         </h1>
                     </div>
 

@@ -248,7 +248,7 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
       language: { title: "Languages", items: [] as Technology[], color: "from-blue-500 to-cyan-400", bgGlow: "bg-blue-500/20" },
       frontend: { title: "Front-end", items: [] as Technology[], color: "from-pink-500 to-rose-400", bgGlow: "bg-pink-500/20" },
       backend: { title: "Back-end", items: [] as Technology[], color: "from-green-500 to-emerald-400", bgGlow: "bg-green-500/20" },
-      database: { title: "Database", items: [] as Technology[], color: "from-purple-500 to-violet-400", bgGlow: "bg-purple-500/20" },
+      database: { title: "Database", items: [] as Technology[], color: "from-[#2563EB] to-[#60A5FA]", bgGlow: "bg-[#2563EB]/20" },
       devops: { title: "DevOps", items: [] as Technology[], color: "from-orange-500 to-amber-400", bgGlow: "bg-orange-500/20" },
     };
 
