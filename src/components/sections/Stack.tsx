@@ -43,8 +43,8 @@ const technologies = [
 
 export function Stack() {
   return (
-    <section id="stack" className="py-20 px-4">
-      <div className="container mx-auto">
+    <section id="stack" className="py-16 sm:py-20 px-4 sm:px-5 lg:px-4 scroll-mt-28 overflow-x-hidden">
+      <div className="container mx-auto max-w-6xl">
         <OrganogramStack technologies={technologies} />
       </div>
     </section>

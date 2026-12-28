@@ -19,11 +19,11 @@
     }
 }
 
-
 html {
     scrollbar-width: none; /* Firefox */
     -ms-overflow-style: none; /* IE and Edge */
     overflow-x: hidden;
+    max-width: 100%;
 }
 
 * {
@@ -39,6 +39,8 @@ body {
     background: var(--background);
     color: var(--foreground);
     position: relative;
+    overflow-x: hidden;
+    max-width: 100%;
     /* Ensure background is visible */
 }
 
@@ -52,11 +54,25 @@ body::before {
     background-image: url('/assets/background.jpeg');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
+    /* scroll avoids iOS/Android bugs with background-attachment: fixed */
+    background-attachment: scroll;
     opacity: 0.4; /* Adjust brightness/opacity as in original */
     z-index: -1;
     pointer-events: none;
     filter: brightness(0.6);
+}
+
+@media (min-width: 1024px) {
+    body::before {
+        background-attachment: fixed;
+    }
+}
+
+img,
+video,
+iframe,
+canvas {
+    max-width: 100%;
 }
 
 @keyframes glow {

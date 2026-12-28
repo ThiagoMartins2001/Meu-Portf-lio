@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { motion, useInView } from "framer-motion";
 
 type TechCategory = "frontend" | "backend" | "devops" | "language" | "database";
 
@@ -26,11 +26,16 @@ export default function Orbital({ technologies }: OrbitalProps) {
 
   // Detectar mobile e garantir montagem no cliente
   useEffect(() => {
-    setIsMounted(true);
+    const frame = requestAnimationFrame(() => {
+      setIsMounted(true);
+      setIsMobile(window.innerWidth < 768);
+    });
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
     window.addEventListener("resize", checkMobile);
-    return () => window.removeEventListener("resize", checkMobile);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("resize", checkMobile);
+    };
   }, []);
 
   // Ângulo determinístico para dispersão
@@ -42,13 +47,13 @@ export default function Orbital({ technologies }: OrbitalProps) {
     return (Math.abs(hash) % 360) * (Math.PI / 180);
   };
 
-  const isActive = (tech: Tech) => {
+  const isActive = useCallback((tech: Tech) => {
     if (filter === "all") return true;
     if (filter === "devops") return tech.category === "devops" || tech.category === "database";
     return tech.category === filter;
-  };
+  }, [filter]);
 
-  const activeTechs = useMemo(() => technologies.filter(isActive), [filter, technologies]);
+  const activeTechs = useMemo(() => technologies.filter(isActive), [technologies, isActive]);
 
   const getPosition = (tech: Tech) => {
     const activeIndex = activeTechs.indexOf(tech);
@@ -146,7 +151,7 @@ export default function Orbital({ technologies }: OrbitalProps) {
                         stiffness: isMobile ? 80 : 70, 
                         damping: 15, 
                         mass: 0.8,
-                        delay: active ? 0 : Math.random() * 0.1
+                        delay: active ? 0 : (Math.abs(getScatterAngle(tech.name)) % 10) * 0.01
                       }
                     },
                     inactive: {

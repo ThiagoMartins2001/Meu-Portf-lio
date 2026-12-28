@@ -8,7 +8,7 @@ import { SectionReveal } from "@/components/ui/SectionReveal";
 
 export default function Home() {
     return (
-        <main className="flex flex-col min-h-screen">
+        <main className="flex flex-col min-h-screen w-full max-w-full overflow-x-hidden">
             <Hero />
 
             <SectionReveal>
