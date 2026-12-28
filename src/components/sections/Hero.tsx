@@ -6,75 +6,88 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useState, useEffect } from "react";
 
+// Paleta de syntax highlighting da IDE (C#)
+const syntax = {
+    keyword: "text-[#FB6476]",
+    type: "text-[#34A9F2]",
+    property: "text-[#A77DEB]",
+    string: "text-[#F2653A]",
+    text: "text-[#E4E4E7]",
+    comment: "text-[#6A9955]",
+    bracket1: "text-[#FAC211]",
+    bracket2: "text-[#E86CA8]",
+} as const;
+
 // Data Structure for Typewriter
 const codeLines = [
     [
-        { text: "public class", color: "text-[#ff6b6b]" },
-        { text: " ", color: "text-white" },
-        { text: "Perfil", color: "text-[#4ec9b0]" },
+        { text: "public class", color: syntax.keyword },
+        { text: " ", color: syntax.text },
+        { text: "Perfil", color: syntax.type },
     ],
     [
-        { text: "{", color: "text-gray-400" },
+        { text: "{", color: syntax.bracket1 },
     ],
     [
-        { text: "    ", color: "text-white" },
-        { text: "string", color: "text-[#ff6b6b]" },
-        { text: " ", color: "text-white" },
-        { text: "nome", color: "text-[#60A5FA]" },
-        { text: " = ", color: "text-white" },
-        { text: '"Thiago Martins"', color: "text-[#ffb74d]" },
-        { text: ";", color: "text-gray-400" },
+        { text: "    ", color: syntax.text },
+        { text: "string", color: syntax.keyword },
+        { text: " ", color: syntax.text },
+        { text: "nome", color: syntax.property },
+        { text: " = ", color: syntax.text },
+        { text: '"Thiago Martins"', color: syntax.string },
+        { text: ";", color: syntax.text },
     ],
     [
-        { text: "    ", color: "text-white" },
-        { text: "string", color: "text-[#ff6b6b]" },
-        { text: " ", color: "text-white" },
-        { text: "funcao", color: "text-[#60A5FA]" },
-        { text: " = ", color: "text-white" },
-        { text: '"Dev Full-Stack"', color: "text-[#ffb74d]" },
-        { text: ";", color: "text-gray-400" },
+        { text: "    ", color: syntax.text },
+        { text: "string", color: syntax.keyword },
+        { text: " ", color: syntax.text },
+        { text: "funcao", color: syntax.property },
+        { text: " = ", color: syntax.text },
+        { text: '"Dev Full-Stack"', color: syntax.string },
+        { text: ";", color: syntax.text },
     ],
     [
-        { text: "    ", color: "text-white" },
-        { text: "// Stack principal", color: "text-[#676e95]" },
+        { text: "    ", color: syntax.text },
+        { text: "// Stack principal", color: syntax.comment },
     ],
     [
-        { text: "    ", color: "text-white" },
-        { text: "string", color: "text-[#ff6b6b]" },
-        { text: "[]", color: "text-gray-400" },
-        { text: " ", color: "text-white" },
-        { text: "stack", color: "text-[#60A5FA]" },
-        { text: " = ", color: "text-white" },
-        { text: "{", color: "text-gray-400" },
+        { text: "    ", color: syntax.text },
+        { text: "string", color: syntax.keyword },
+        { text: "[]", color: syntax.bracket2 },
+        { text: " ", color: syntax.text },
+        { text: "stack", color: syntax.property },
+        { text: " = ", color: syntax.text },
+        { text: "{", color: syntax.bracket2 },
     ],
     [
-        { text: "        ", color: "text-white" },
-        { text: '"C#"', color: "text-[#ffb74d]" },
-        { text: ", ", color: "text-gray-400" },
-        { text: '".NET"', color: "text-[#ffb74d]" },
-        { text: ", ", color: "text-gray-400" },
-        { text: '"SQL Server"', color: "text-[#ffb74d]" },
-        { text: ",", color: "text-gray-400" },
+        { text: "        ", color: syntax.text },
+        { text: '"C#"', color: syntax.string },
+        { text: ", ", color: syntax.text },
+        { text: '".NET"', color: syntax.string },
+        { text: ", ", color: syntax.text },
+        { text: '"SQL Server"', color: syntax.string },
+        { text: ",", color: syntax.text },
     ],
     [
-        { text: "        ", color: "text-white" },
-        { text: '"Vue.js"', color: "text-[#ffb74d]" },
+        { text: "        ", color: syntax.text },
+        { text: '"Vue.js"', color: syntax.string },
     ],
     [
-        { text: "    ", color: "text-white" },
-        { text: "};", color: "text-gray-400" },
+        { text: "    ", color: syntax.text },
+        { text: "}", color: syntax.bracket2 },
+        { text: ";", color: syntax.text },
     ],
     [
-        { text: "    ", color: "text-white" },
-        { text: "string", color: "text-[#ff6b6b]" },
-        { text: " ", color: "text-white" },
-        { text: "foco", color: "text-[#60A5FA]" },
-        { text: " = ", color: "text-white" },
-        { text: '"Soluções Eficientes"', color: "text-[#ffb74d]" },
-        { text: ";", color: "text-gray-400" },
+        { text: "    ", color: syntax.text },
+        { text: "string", color: syntax.keyword },
+        { text: " ", color: syntax.text },
+        { text: "foco", color: syntax.property },
+        { text: " = ", color: syntax.text },
+        { text: '"Soluções Eficientes"', color: syntax.string },
+        { text: ";", color: syntax.text },
     ],
     [
-        { text: "}", color: "text-gray-400" },
+        { text: "}", color: syntax.bracket1 },
     ],
 ];
 
@@ -291,7 +304,7 @@ export function Hero() {
                         <div className="p-3 sm:p-4 overflow-x-auto">
                             <div className="flex">
                                 {/* Line Numbers */}
-                                <div className="flex flex-col text-right text-white/20 select-none pr-4 border-r border-white/5 mr-4 h-full">
+                                <div className="flex flex-col text-right text-[#71717A] select-none pr-4 border-r border-white/5 mr-4 h-full">
                                     {codeLines.map((_, i) => (
                                         <span key={i} className={i <= displayedLines ? "opacity-100" : "opacity-0"}>{i + 1}</span>
                                     ))}
