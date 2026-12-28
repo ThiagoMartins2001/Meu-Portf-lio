@@ -86,7 +86,7 @@ export function Projects() {
         >
             <div className="container mx-auto max-w-7xl">
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={false}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5 }}
@@ -109,7 +109,7 @@ export function Projects() {
                                     className="flex-[0_0_100%] sm:flex-[0_0_calc(50%-12px)] lg:flex-[0_0_calc(45%-12px)] min-w-0"
                                 >
                                     <motion.div
-                                        initial={{ opacity: 0, y: 20 }}
+                                        initial={false}
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.5, delay: index * 0.1 }}
