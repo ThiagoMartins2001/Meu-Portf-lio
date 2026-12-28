@@ -17,14 +17,14 @@ type OrganogramStackProps = {
 type CategoryData = {
   title: string;
   items: Technology[];
-  color: string;
-  bgGlow: string;
+  border: string;
+  stem: string;
 };
 
 type Density = "mobile" | "tablet";
 
 const trunkLine =
-  "w-[2px] rounded-full bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)]";
+  "w-[2px] rounded-full bg-[rgba(230,240,250,0.16)]";
 
 function OrganogramRoot({
   title,
@@ -43,20 +43,19 @@ function OrganogramRoot({
       className="relative z-10 flex flex-col items-center"
     >
       <div
-        className={`relative group cursor-default rounded-2xl border border-white/10 bg-[#111] shadow-2xl ${
+        className={`relative group cursor-default rounded-2xl border border-[rgba(230,240,250,0.12)] bg-[#0B101B] ${
           isMobile ? "px-6 py-3.5" : "px-8 py-4"
         }`}
       >
-        <div className="absolute -inset-1 -z-10 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-400 blur-md opacity-25 transition-opacity duration-500 group-hover:opacity-50" />
         <h3
-          className={`bg-gradient-to-r from-white to-gray-300 bg-clip-text font-bold text-transparent ${
+          className={`font-bold text-[#E6F0FA] ${
             isMobile ? "text-2xl" : "text-3xl"
           }`}
         >
           {title}
         </h3>
       </div>
-      <div className="mt-2 h-8 w-[2px] rounded-full bg-gradient-to-b from-blue-500/50 to-white/20" />
+      <div className="mt-2 h-8 w-[2px] rounded-full bg-[rgba(230,240,250,0.16)]" />
     </motion.div>
   );
 }
@@ -88,15 +87,13 @@ function OrganogramCategory({
         className="z-10 flex w-full flex-col items-center"
       >
         <div
-          className={`group relative rounded-xl border border-white/10 bg-[#111] shadow-xl ${
+          className={`group relative rounded-xl border bg-[#0B101B] ${
             isMobile ? "px-2.5 py-1.5" : "px-5 py-2.5"
           }`}
+          style={{ borderColor: cat.border }}
         >
-          <div
-            className={`absolute -inset-0.5 -z-10 rounded-xl bg-gradient-to-r ${cat.color} blur opacity-20 transition-opacity duration-300 group-hover:opacity-40`}
-          />
           <span
-            className={`font-bold uppercase tracking-widest text-gray-200 ${
+            className={`font-bold uppercase tracking-widest text-[#E6F0FA] ${
               isMobile ? "text-[9px]" : "text-[12px]"
             }`}
           >
@@ -114,7 +111,8 @@ function OrganogramCategory({
           }`}
         >
           <div
-            className={`absolute -top-4 bottom-3 -z-10 w-[2px] rounded-full bg-gradient-to-b ${cat.color} opacity-20`}
+            className="absolute -top-4 bottom-3 -z-10 w-[2px] rounded-full"
+            style={{ backgroundColor: cat.stem }}
           />
 
           {cat.items.map((tech) => (
@@ -122,7 +120,7 @@ function OrganogramCategory({
               key={tech.name}
               variants={itemVariants}
               whileHover={{ scale: 1.05 }}
-              className={`group relative z-10 flex cursor-pointer items-center rounded-lg border border-white/10 bg-[#0a0a0a] shadow-lg transition-colors hover:border-white/30 ${
+              className={`group relative z-10 flex cursor-pointer items-center rounded-lg border border-[rgba(230,240,250,0.12)] bg-[#090D16] transition-colors hover:border-[rgba(230,240,250,0.28)] ${
                 isMobile
                   ? "w-full max-w-[9.25rem] px-1.5 py-1.5"
                   : "w-44 p-2.5"
@@ -137,11 +135,11 @@ function OrganogramCategory({
                   <img
                     src={tech.icon}
                     alt={tech.name}
-                    className="h-full w-full object-contain drop-shadow-sm transition-all group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]"
+                    className="h-full w-full object-contain"
                   />
                 </div>
                 <span
-                  className={`truncate font-medium text-gray-300 transition-colors group-hover:text-white ${
+                  className={`truncate font-medium text-[#94A3B8] transition-colors group-hover:text-white ${
                     isMobile ? "text-[11px]" : "text-[14px]"
                   }`}
                 >
@@ -245,11 +243,11 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
 
   const categories = useMemo(() => {
     const cats = {
-      language: { title: "Languages", items: [] as Technology[], color: "from-blue-500 to-cyan-400", bgGlow: "bg-blue-500/20" },
-      frontend: { title: "Front-end", items: [] as Technology[], color: "from-pink-500 to-rose-400", bgGlow: "bg-pink-500/20" },
-      backend: { title: "Back-end", items: [] as Technology[], color: "from-green-500 to-emerald-400", bgGlow: "bg-green-500/20" },
-      database: { title: "Database", items: [] as Technology[], color: "from-purple-500 to-violet-400", bgGlow: "bg-purple-500/20" },
-      devops: { title: "DevOps", items: [] as Technology[], color: "from-orange-500 to-amber-400", bgGlow: "bg-orange-500/20" },
+      language: { title: "Languages", items: [] as Technology[], border: "rgba(37, 99, 235, 0.55)", stem: "rgba(96, 165, 250, 0.42)" },
+      frontend: { title: "Front-end", items: [] as Technology[], border: "rgba(232, 121, 149, 0.48)", stem: "rgba(232, 121, 149, 0.34)" },
+      backend: { title: "Back-end", items: [] as Technology[], border: "rgba(52, 211, 153, 0.45)", stem: "rgba(52, 211, 153, 0.32)" },
+      database: { title: "Database", items: [] as Technology[], border: "rgba(45, 212, 191, 0.48)", stem: "rgba(45, 212, 191, 0.34)" },
+      devops: { title: "DevOps", items: [] as Technology[], border: "rgba(217, 164, 65, 0.48)", stem: "rgba(217, 164, 65, 0.34)" },
     };
 
     technologies.forEach((tech) => {
@@ -359,27 +357,26 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
           viewport={{ once: true }}
           className="relative z-10 flex flex-col items-center"
         >
-          <div className="px-10 py-5 rounded-2xl bg-[#111] border border-white/10 shadow-2xl relative group cursor-default">
-            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-2xl blur-md opacity-25 group-hover:opacity-50 transition-opacity duration-500 -z-10" />
-            <h3 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
+          <div className="px-10 py-5 rounded-2xl bg-[#0B101B] border border-[rgba(230,240,250,0.12)] relative group cursor-default">
+            <h3 className="text-3xl font-bold text-[#E6F0FA]">
               {dict.about?.stackTitle || "Minha Stack"}
             </h3>
           </div>
           {/* Vertical line from Root */}
-          <div className="w-[2px] h-12 bg-gradient-to-b from-blue-500/50 to-white/20 mt-2 rounded-full" />
+          <div className="w-[2px] h-12 bg-[rgba(230,240,250,0.16)] mt-2 rounded-full" />
         </motion.div>
 
         {/* Categories Level */}
         <div className="relative flex justify-between w-full max-w-6xl px-4">
           {/* Top Horizontal Connecting Line */}
-          <div className="absolute top-0 left-[10%] right-[10%] h-[2px] bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)] rounded-full" />
+          <div className="absolute top-0 left-[10%] right-[10%] h-[2px] bg-[rgba(230,240,250,0.16)] rounded-full" />
 
           {categoryKeys.map((key, index) => {
             const cat = categories[key];
             return (
               <div key={key} className="flex flex-col items-center flex-1 relative">
                 {/* Vertical line connecting horizontal bar to Category Node */}
-                <div className="w-[2px] h-8 bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)] rounded-full" />
+                <div className="w-[2px] h-8 bg-[rgba(230,240,250,0.16)] rounded-full" />
                 
                 <motion.div
                   initial={{ opacity: 0, y: -10 }}
@@ -389,9 +386,11 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
                   className="z-10 flex flex-col items-center w-full"
                 >
                   {/* Category Node */}
-                  <div className="px-6 py-2.5 rounded-xl bg-[#111] border border-white/10 shadow-xl relative group">
-                    <div className={`absolute -inset-0.5 bg-gradient-to-r ${cat.color} rounded-xl blur opacity-20 group-hover:opacity-40 transition-opacity duration-300 -z-10`} />
-                    <span className="text-[13px] font-bold text-gray-200 tracking-widest uppercase">
+                  <div
+                    className="px-6 py-2.5 rounded-xl bg-[#0B101B] border relative group"
+                    style={{ borderColor: cat.border }}
+                  >
+                    <span className="text-[13px] font-bold text-[#E6F0FA] tracking-widest uppercase">
                       {cat.title}
                     </span>
                   </div>
@@ -405,20 +404,23 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
                     className="flex flex-col gap-4 w-full items-center mt-6 relative"
                   >
                     {/* Continuous vertical line behind items */}
-                    <div className={`absolute -top-6 bottom-4 w-[2px] bg-gradient-to-b ${cat.color} opacity-20 -z-10 rounded-full`} />
+                    <div
+                      className="absolute -top-6 bottom-4 w-[2px] -z-10 rounded-full"
+                      style={{ backgroundColor: cat.stem }}
+                    />
                     
                     {cat.items.map((tech) => (
                       <motion.div
                         key={tech.name}
                         variants={itemVariants}
                         whileHover={{ scale: 1.05 }}
-                        className="z-10 relative flex items-center justify-start w-44 bg-[#0a0a0a] border border-white/10 rounded-lg p-2.5 shadow-lg hover:border-white/30 transition-colors cursor-pointer group"
+                        className="z-10 relative flex items-center justify-start w-44 bg-[#090D16] border border-[rgba(230,240,250,0.12)] rounded-lg p-2.5 hover:border-[rgba(230,240,250,0.28)] transition-colors cursor-pointer group"
                       >
                         <div className="flex items-center gap-3 w-full">
                            <div className={`w-9 h-9 flex items-center justify-center bg-white/5 rounded-md p-1.5 shrink-0 transition-transform`}>
-                             <img src={tech.icon} alt={tech.name} className="w-full h-full object-contain filter drop-shadow-sm group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transition-all" />
+                             <img src={tech.icon} alt={tech.name} className="w-full h-full object-contain" />
                            </div>
-                           <span className="text-[14px] text-gray-300 font-medium truncate group-hover:text-white transition-colors">{tech.name}</span>
+                           <span className="text-[14px] text-[#94A3B8] font-medium truncate group-hover:text-white transition-colors">{tech.name}</span>
                         </div>
                       </motion.div>
                     ))}

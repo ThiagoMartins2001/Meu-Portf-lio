@@ -5,7 +5,7 @@ export const dictionary = {
         header: {
             brand: (
                 <>
-                    Thiago <span className="text-blue-500">Martins</span>
+                    Thiago <span className="accent-gradient-text">Martins</span>
                 </>
             ),
             items: [
@@ -32,7 +32,7 @@ export const dictionary = {
             description1: (
                 <>
                     Atuo como{" "}
-                    <strong className="text-gray-100">Desenvolvedor de Software</strong>
+                    <strong className="text-[#E6F0FA]">Desenvolvedor de Software</strong>
                     , com foco em backend e construção de soluções organizadas, eficientes e escaláveis.
                     Trabalho no desenvolvimento de sistemas, automações e aplicações web que resolvem problemas reais,
                     sempre com atenção à lógica, desempenho e qualidade do código.
@@ -43,18 +43,18 @@ export const dictionary = {
                     Minha trajetória em tecnologia começou com o desenvolvimento de scripts e sistemas para jogos,
                     experiência que contribuiu para uma base sólida em lógica de programação e resolução de problemas.
                     Atualmente, concentro minha atuação no desenvolvimento de aplicações utilizando{" "}
-                    <strong className="text-gray-100">C#, .NET, SQL Server e Vue.js</strong>,
+                    <strong className="text-[#E6F0FA]">C#, .NET, SQL Server e Vue.js</strong>,
                     além de possuir experiência com{" "}
-                    <strong className="text-gray-100">Java, Spring Boot e desenvolvimento de APIs REST</strong>.
+                    <strong className="text-[#E6F0FA]">Java, Spring Boot e desenvolvimento de APIs REST</strong>.
                 </>
             ),
             description3: (
                 <>
                     Tenho experiência com{" "}
-                    <strong className="text-gray-100">React, Next.js, Docker e ambientes Linux</strong>,
+                    <strong className="text-[#E6F0FA]">React, Next.js, Docker e ambientes Linux</strong>,
                     além de vivência em suporte e infraestrutura de TI. Essa combinação contribui para uma
                     visão mais ampla do desenvolvimento de software, considerando aspectos como{" "}
-                    <span className="text-blue-500 font-semibold">organização, manutenção, segurança e desempenho</span>{" "}
+                    <span className="text-[#60A5FA] font-semibold">organização, manutenção, segurança e desempenho</span>{" "}
                     desde a arquitetura das aplicações.
                 </>
             ),
@@ -113,7 +113,7 @@ export const dictionary = {
         header: {
             brand: (
                 <>
-                    Thiago <span className="text-blue-500">Martins</span>
+                    Thiago <span className="accent-gradient-text">Martins</span>
                 </>
             ),
             items: [
@@ -140,7 +140,7 @@ export const dictionary = {
             description1: (
                 <>
                     I work as a{" "}
-                    <strong className="text-gray-100">Software Developer</strong>
+                    <strong className="text-[#E6F0FA]">Software Developer</strong>
                     , focusing on backend and building organized, efficient, and scalable solutions.
                     I work on developing systems, automations, and web applications that solve real problems,
                     always paying attention to logic, performance, and code quality.
@@ -151,18 +151,18 @@ export const dictionary = {
                     My trajectory in technology began with developing scripts and systems for games,
                     an experience that contributed to a solid foundation in programming logic and problem-solving.
                     Currently, I focus my work on developing applications using{" "}
-                    <strong className="text-gray-100">C#, .NET, SQL Server, and Vue.js</strong>,
+                    <strong className="text-[#E6F0FA]">C#, .NET, SQL Server, and Vue.js</strong>,
                     in addition to having experience with{" "}
-                    <strong className="text-gray-100">Java, Spring Boot, and REST API development</strong>.
+                    <strong className="text-[#E6F0FA]">Java, Spring Boot, and REST API development</strong>.
                 </>
             ),
             description3: (
                 <>
                     I have experience with{" "}
-                    <strong className="text-gray-100">React, Next.js, Docker, and Linux environments</strong>,
+                    <strong className="text-[#E6F0FA]">React, Next.js, Docker, and Linux environments</strong>,
                     as well as a background in IT support and infrastructure. This combination contributes to a
                     broader view of software development, considering aspects such as{" "}
-                    <span className="text-blue-500 font-semibold">organization, maintenance, security, and performance</span>{" "}
+                    <span className="text-[#60A5FA] font-semibold">organization, maintenance, security, and performance</span>{" "}
                     right from the application architecture.
                 </>
             ),

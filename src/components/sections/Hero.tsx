@@ -9,72 +9,72 @@ import { useState, useEffect } from "react";
 // Data Structure for Typewriter
 const codeLines = [
     [
-        { text: "public class", color: "text-[#ff6b6b]" },
+        { text: "public class", color: "text-[#60A5FA]" },
         { text: " ", color: "text-white" },
-        { text: "Perfil", color: "text-[#4ec9b0]" },
+        { text: "Perfil", color: "text-[#E6F0FA]" },
     ],
     [
-        { text: "{", color: "text-gray-400" },
+        { text: "{", color: "text-[#94A3B8]" },
     ],
     [
         { text: "    ", color: "text-white" },
-        { text: "string", color: "text-[#ff6b6b]" },
+        { text: "string", color: "text-[#60A5FA]" },
         { text: " ", color: "text-white" },
-        { text: "nome", color: "text-[#a78bfa]" },
+        { text: "nome", color: "text-[#B7C9DE]" },
         { text: " = ", color: "text-white" },
-        { text: '"Thiago Martins"', color: "text-[#ffb74d]" },
-        { text: ";", color: "text-gray-400" },
+        { text: '"Thiago Martins"', color: "text-[#D5E4F2]" },
+        { text: ";", color: "text-[#94A3B8]" },
     ],
     [
         { text: "    ", color: "text-white" },
-        { text: "string", color: "text-[#ff6b6b]" },
+        { text: "string", color: "text-[#60A5FA]" },
         { text: " ", color: "text-white" },
-        { text: "funcao", color: "text-[#a78bfa]" },
+        { text: "funcao", color: "text-[#B7C9DE]" },
         { text: " = ", color: "text-white" },
-        { text: '"Dev Full-Stack"', color: "text-[#ffb74d]" },
-        { text: ";", color: "text-gray-400" },
+        { text: '"Dev Full-Stack"', color: "text-[#D5E4F2]" },
+        { text: ";", color: "text-[#94A3B8]" },
     ],
     [
         { text: "    ", color: "text-white" },
-        { text: "// Stack principal", color: "text-[#676e95]" },
+        { text: "// Stack principal", color: "text-[#64748B]" },
     ],
     [
         { text: "    ", color: "text-white" },
-        { text: "string", color: "text-[#ff6b6b]" },
-        { text: "[]", color: "text-gray-400" },
+        { text: "string", color: "text-[#60A5FA]" },
+        { text: "[]", color: "text-[#94A3B8]" },
         { text: " ", color: "text-white" },
-        { text: "stack", color: "text-[#a78bfa]" },
+        { text: "stack", color: "text-[#B7C9DE]" },
         { text: " = ", color: "text-white" },
-        { text: "{", color: "text-gray-400" },
+        { text: "{", color: "text-[#94A3B8]" },
     ],
     [
         { text: "        ", color: "text-white" },
-        { text: '"C#"', color: "text-[#ffb74d]" },
-        { text: ", ", color: "text-gray-400" },
-        { text: '".NET"', color: "text-[#ffb74d]" },
-        { text: ", ", color: "text-gray-400" },
-        { text: '"SQL Server"', color: "text-[#ffb74d]" },
-        { text: ",", color: "text-gray-400" },
+        { text: '"C#"', color: "text-[#D5E4F2]" },
+        { text: ", ", color: "text-[#94A3B8]" },
+        { text: '".NET"', color: "text-[#D5E4F2]" },
+        { text: ", ", color: "text-[#94A3B8]" },
+        { text: '"SQL Server"', color: "text-[#D5E4F2]" },
+        { text: ",", color: "text-[#94A3B8]" },
     ],
     [
         { text: "        ", color: "text-white" },
-        { text: '"Vue.js"', color: "text-[#ffb74d]" },
+        { text: '"Vue.js"', color: "text-[#D5E4F2]" },
     ],
     [
         { text: "    ", color: "text-white" },
-        { text: "};", color: "text-gray-400" },
+        { text: "};", color: "text-[#94A3B8]" },
     ],
     [
         { text: "    ", color: "text-white" },
-        { text: "string", color: "text-[#ff6b6b]" },
+        { text: "string", color: "text-[#60A5FA]" },
         { text: " ", color: "text-white" },
-        { text: "foco", color: "text-[#a78bfa]" },
+        { text: "foco", color: "text-[#B7C9DE]" },
         { text: " = ", color: "text-white" },
-        { text: '"Soluções Eficientes"', color: "text-[#ffb74d]" },
-        { text: ";", color: "text-gray-400" },
+        { text: '"Soluções Eficientes"', color: "text-[#D5E4F2]" },
+        { text: ";", color: "text-[#94A3B8]" },
     ],
     [
-        { text: "}", color: "text-gray-400" },
+        { text: "}", color: "text-[#94A3B8]" },
     ],
 ];
 
@@ -208,9 +208,6 @@ export function Hero() {
             id="inicio"
             className="flex min-h-screen items-center justify-center py-16 sm:py-20 px-4 md:px-6 scroll-mt-28 relative overflow-hidden"
         >
-            <div className="absolute top-[-10%] left-[-10%] w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-blue-500/20 rounded-full blur-[100px] -z-10" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-56 h-56 sm:w-72 sm:h-72 lg:w-96 lg:h-96 bg-purple-500/20 rounded-full blur-[100px] -z-10" />
-
             <div className="container mx-auto max-w-6xl grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-6 lg:gap-10 items-center">
 
                 {/* Left Column: Text Info */}
@@ -220,20 +217,20 @@ export function Hero() {
                     transition={{ duration: 0.5 }}
                     className="flex flex-col justify-center items-start gap-5 sm:gap-6 min-w-0"
                 >
-                    <div className="inline-block max-w-full px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs sm:text-sm font-medium">
+                    <div className="inline-block max-w-full px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[#0B101B] border border-[rgba(230,240,250,0.12)] text-[#E6F0FA] text-xs sm:text-sm font-medium">
                         {dict.hero.badge}
                     </div>
 
                     <div className="space-y-2">
-                        <span className="text-lg sm:text-xl lg:text-2xl text-gray-400 font-medium">
+                        <span className="text-lg sm:text-xl lg:text-2xl text-[#94A3B8] font-medium">
                             {dict.hero.greeting}
                         </span>
                         <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white">
-                            Thiago <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600">Martins</span>
+                            Thiago <span className="accent-gradient-text">Martins</span>
                         </h1>
                     </div>
 
-                    <p className="text-base sm:text-lg text-gray-400 leading-relaxed max-w-xl">
+                    <p className="text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-xl">
                         {dict.hero.role}
                     </p>
 
@@ -245,7 +242,7 @@ export function Hero() {
                                 href="https://github.com/ThiagoMartins2001"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-gray-400 hover:text-white transition-colors"
+                                className="text-[#94A3B8] hover:text-white transition-colors"
                             >
                                 <Github size={24} />
                             </a>
@@ -253,7 +250,7 @@ export function Hero() {
                                 href="https://www.linkedin.com/in/thiagomartinssobral/"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-gray-400 hover:text-blue-400 transition-colors"
+                                className="text-[#94A3B8] hover:text-[#60A5FA] transition-colors"
                             >
                                 <Linkedin size={24} />
                             </a>
@@ -261,7 +258,7 @@ export function Hero() {
                                 href="https://www.instagram.com/_hey.martins_/"
                                 target="_blank"
                                 rel="noreferrer"
-                                className="text-gray-400 hover:text-pink-500 transition-colors"
+                                className="text-[#94A3B8] hover:text-[#E6F0FA] transition-colors"
                             >
                                 <Instagram size={24} />
                             </a>
@@ -276,22 +273,22 @@ export function Hero() {
                     transition={{ duration: 0.5, delay: 0.2 }}
                     className="flex flex-col gap-8 w-full min-w-0"
                 >
-                    <div className="relative w-full bg-black/10 backdrop-blur-xl border border-white/10 rounded-xl overflow-hidden shadow-2xl font-mono text-xs sm:text-sm leading-relaxed min-h-[240px] sm:min-h-[300px]">
+                    <div className="relative w-full bg-[#0B101B]/90 backdrop-blur-xl border border-[rgba(230,240,250,0.12)] rounded-xl overflow-hidden font-mono text-xs sm:text-sm leading-relaxed min-h-[240px] sm:min-h-[300px]">
                         {/* Editor Header */}
-                        <div className="flex items-center gap-2 px-4 py-3 bg-white/5 border-b border-white/5">
+                        <div className="flex items-center gap-2 px-4 py-3 bg-[#090D16]/70 border-b border-[rgba(230,240,250,0.12)]">
                             <div className="flex gap-1.5">
                                 <div className="w-3 h-3 rounded-full bg-[#ff5f56]" />
                                 <div className="w-3 h-3 rounded-full bg-[#ffbd2e]" />
                                 <div className="w-3 h-3 rounded-full bg-[#27c93f]" />
                             </div>
-                            <div className="ml-4 text-xs text-white/40 font-medium">Perfil.cs</div>
+                            <div className="ml-4 text-xs text-[#94A3B8] font-medium">Perfil.cs</div>
                         </div>
 
                         {/* Editor Content */}
                         <div className="p-3 sm:p-4 overflow-x-auto">
                             <div className="flex">
                                 {/* Line Numbers */}
-                                <div className="flex flex-col text-right text-white/20 select-none pr-4 border-r border-white/5 mr-4 h-full">
+                                <div className="flex flex-col text-right text-[rgba(230,240,250,0.28)] select-none pr-4 border-r border-[rgba(230,240,250,0.12)] mr-4 h-full">
                                     {codeLines.map((_, i) => (
                                         <span key={i} className={i <= displayedLines ? "opacity-100" : "opacity-0"}>{i + 1}</span>
                                     ))}

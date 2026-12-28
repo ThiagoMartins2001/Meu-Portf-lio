@@ -1,8 +1,14 @@
 @import "tailwindcss";
 
 :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #090D16;
+    --foreground: #FFFFFF;
+    --ice: #E6F0FA;
+    --slate-soft: #94A3B8;
+    --royal: #2563EB;
+    --sky: #60A5FA;
+    --surface: #0B101B;
+    --border-ice: rgba(230, 240, 250, 0.12);
 }
 
 @theme inline {
@@ -14,8 +20,8 @@
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --background: #0a0a0a;
-        --foreground: #ededed;
+        --background: #090D16;
+        --foreground: #FFFFFF;
     }
 }
 
@@ -24,6 +30,7 @@ html {
     scrollbar-width: none; /* Firefox */
     -ms-overflow-style: none; /* IE and Edge */
     overflow-x: hidden;
+    background: #090D16;
 }
 
 * {
@@ -36,8 +43,8 @@ html {
 }
 
 body {
-    background: var(--background);
-    color: var(--foreground);
+    background: #090D16;
+    color: #FFFFFF;
     position: relative;
     /* Ensure background is visible */
 }
@@ -53,10 +60,35 @@ body::before {
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
-    opacity: 0.4; /* Adjust brightness/opacity as in original */
+    opacity: 0.42;
+    z-index: -2;
+    pointer-events: none;
+    /* Neutralize the photo's purple/violet wash and grade it toward slate-blue */
+    filter: grayscale(0.82) brightness(0.48) contrast(1.08) sepia(0.18) hue-rotate(175deg) saturate(0.55);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        180deg,
+        rgba(9, 13, 22, 0.72) 0%,
+        rgba(9, 13, 22, 0.64) 45%,
+        rgba(9, 13, 22, 0.78) 100%
+    );
     z-index: -1;
     pointer-events: none;
-    filter: brightness(0.6);
+}
+
+.accent-gradient-text {
+    background-image: linear-gradient(90deg, #2563EB 0%, #60A5FA 52%, #E6F0FA 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 @keyframes glow {
