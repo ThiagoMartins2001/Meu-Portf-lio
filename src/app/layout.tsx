@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     openGraph: {
         type: "website",
         locale: "pt_BR",
-        url: "https://thiagomartins.com",
+        url: "https://devmartins.me",
         title: "Thiago Martins | Full-Stack Developer",
         description:
             "Confira meu portfólio.",

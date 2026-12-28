@@ -1,22 +1,22 @@
 # Portfólio Dev.Martins
 
-Bem-vindo ao repositório oficial do meu portfólio profissional. Este projeto foi concebido para demonstrar expertise em desenvolvimento web moderno, focando em arquitetura limpa, performance e experiência do usuário.
+Bem-vindo ao repositório oficial do meu portfólio profissional. Este projeto apresenta meu trabalho como Desenvolvedor Full-Stack, com foco em arquitetura limpa, performance e experiência do usuário.
 
 ## Sobre o Projeto
 
-Esta aplicação serve como uma vitrine interativa dos meus trabalhos e habilidades como Desenvolvedor Full-Stack. O design adota uma estética minimalista e profissional, utilizando as mais recentes tecnologias do ecossistema React para garantir uma navegação fluida e responsiva.
+Esta aplicação é a vitrine dos meus trabalhos e da stack com a qual construo software: **C#/.NET** no backend, **Vue** e **React** nas interfaces e **Next.js** em aplicações web. O design segue uma estética minimalista e profissional, com navegação fluida e responsiva.
 
 ## Stack Tecnológica
 
-O desenvolvimento deste portfólio baseou-se em ferramentas de ponta para assegurar qualidade e manutenibilidade:
+A stack reflete as tecnologias que uso no dia a dia e as ferramentas deste portfólio:
 
-*   **Next.js 16 (App Router):** Utilizado para renderização eficiente e estruturação robusta das rotas.
-*   **React 19:** Aproveitando os recursos mais novos da biblioteca para construção de interfaces.
-*   **Tailwind CSS 4:** Para estilização ágil, moderna e totalmente responsiva.
-*   **TypeScript:** Garantindo tipagem estática e segurança no código.
-*   **Framer Motion:** Implementação de animações sofisticadas e transições suaves.
-*   **Lenis:** Biblioteca para controle avançado de scroll.
-*   **Lucide React:** Conjunto de ícones vetoriais leves e consistentes.
+*   **C# / .NET:** Backend para sistemas, APIs e regras de negócio.
+*   **Vue.js:** Interfaces ágeis e componentizadas.
+*   **React 19:** Construção de interfaces modernas.
+*   **Next.js 16 (App Router):** Aplicações web com renderização eficiente e rotas estruturadas. É também a base deste portfólio.
+*   **TypeScript:** Tipagem estática e segurança no código.
+*   **Tailwind CSS 4:** Estilização ágil, moderna e responsiva.
+*   **Framer Motion, Lenis e Lucide React:** Animações, scroll suave e ícones da interface.
 
 ## Funcionalidades Principais
 
@@ -31,7 +31,7 @@ Para rodar este projeto em seu ambiente local, siga as instruções abaixo:
 
 1.  **Clone o repositório:**
     ```bash
-    git clone https://github.com/paulorag/portfolio.git
+    git clone https://github.com/ThiagoMartins2001/Meu-Portf-lio.git
     ```
 
 2.  **Instale as dependências:**
@@ -55,4 +55,4 @@ Para rodar este projeto em seu ambiente local, siga as instruções abaixo:
 Sinta-se à vontade para explorar o código e entrar em contato para oportunidades ou colaborações.
 
 ---
-© 2025 Dev.Martins
+© 2026 Dev.Martins
