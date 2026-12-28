@@ -79,7 +79,7 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
   const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
 
   const containerVariants = {
-    hidden: { opacity: 1 },
+    hidden: { opacity: 0 },
     show: {
       opacity: 1,
       transition: {
@@ -89,7 +89,7 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 1, y: 0 },
+    hidden: { opacity: 0, y: 15 },
     show: {
       opacity: 1,
       y: 0,
@@ -170,7 +170,7 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
         <div className="w-full min-w-0 flex flex-col items-center">
           {/* Root Node */}
           <motion.div
-            initial={false}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
             whileInView={{ opacity: 1, scale: 1, y: 0 }}
             viewport={{ once: true }}
             className="relative z-10 flex flex-col items-center"
@@ -198,7 +198,7 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
                   <div className="w-[2px] h-8 bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)] rounded-full" />
 
                   <motion.div
-                    initial={false}
+                    initial={{ opacity: 0, y: -10 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.15 + 0.2 }}

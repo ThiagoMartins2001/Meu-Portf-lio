@@ -63,7 +63,7 @@ export function Experience() {
             <div className="container mx-auto max-w-5xl">
 
                 <motion.div
-                    initial={false}
+                    initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="mb-10 sm:mb-12 lg:mb-16"
@@ -80,7 +80,7 @@ export function Experience() {
                     {experiences.map((exp, idx) => (
                         <motion.div
                             key={idx}
-                            initial={false}
+                            initial={{ opacity: 0, x: -20 }}
                             whileInView={{ opacity: 1, x: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: idx * 0.1 }}

@@ -218,7 +218,7 @@ export function Hero() {
 
                 {/* Left Column: Text Info */}
                 <motion.div
-                    initial={false}
+                    initial={{ opacity: 0, x: -50 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5 }}
                     className="flex flex-col justify-center items-start gap-5 sm:gap-6 min-w-0"
@@ -274,7 +274,7 @@ export function Hero() {
 
                 {/* Right Column: Code Box & Info */}
                 <motion.div
-                    initial={false}
+                    initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
                     className="flex flex-col gap-8 w-full min-w-0"

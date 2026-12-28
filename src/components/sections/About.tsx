@@ -16,7 +16,7 @@ export function About() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-8 lg:gap-12 items-center">
                     {/* Left: Profile Photo */}
                     <motion.div
-                        initial={false}
+                        initial={{ opacity: 0, scale: 0.8 }}
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
@@ -35,7 +35,7 @@ export function About() {
 
                     {/* Right: Bio Text */}
                     <motion.div
-                        initial={false}
+                        initial={{ opacity: 0, x: 20 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
