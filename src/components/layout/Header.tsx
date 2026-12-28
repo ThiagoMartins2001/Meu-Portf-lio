@@ -23,7 +23,7 @@ export function Header() {
                     onClick={() => setIsOpen(false)}
                 >
                     <TerminalSquare
-                        className="shrink-0 text-[#2563EB]"
+                        className="shrink-0 text-[#2563EB] transition-colors duration-200 group-hover:text-white"
                         size={26}
                         strokeWidth={2}
                     />
