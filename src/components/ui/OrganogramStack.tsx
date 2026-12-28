@@ -14,6 +14,232 @@ type OrganogramStackProps = {
   technologies: Technology[];
 };
 
+type CategoryData = {
+  title: string;
+  items: Technology[];
+  color: string;
+  bgGlow: string;
+};
+
+type Density = "mobile" | "tablet";
+
+const trunkLine =
+  "w-[2px] rounded-full bg-white/10 shadow-[0_0_10px_rgba(255,255,255,0.1)]";
+
+function OrganogramRoot({
+  title,
+  density,
+}: {
+  title: string;
+  density: Density;
+}) {
+  const isMobile = density === "mobile";
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.9, y: 20 }}
+      whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true }}
+      className="relative z-10 flex flex-col items-center"
+    >
+      <div
+        className={`relative group cursor-default rounded-2xl border border-white/10 bg-[#111] shadow-2xl ${
+          isMobile ? "px-6 py-3.5" : "px-8 py-4"
+        }`}
+      >
+        <div className="absolute -inset-1 -z-10 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-400 blur-md opacity-25 transition-opacity duration-500 group-hover:opacity-50" />
+        <h3
+          className={`bg-gradient-to-r from-white to-gray-300 bg-clip-text font-bold text-transparent ${
+            isMobile ? "text-2xl" : "text-3xl"
+          }`}
+        >
+          {title}
+        </h3>
+      </div>
+      <div className="mt-2 h-8 w-[2px] rounded-full bg-gradient-to-b from-blue-500/50 to-white/20" />
+    </motion.div>
+  );
+}
+
+function OrganogramCategory({
+  cat,
+  index,
+  density,
+  containerVariants,
+  itemVariants,
+}: {
+  cat: CategoryData;
+  index: number;
+  density: Density;
+  containerVariants: Variants;
+  itemVariants: Variants;
+}) {
+  const isMobile = density === "mobile";
+
+  return (
+    <div className="flex w-full min-w-0 flex-col items-center">
+      <div className={`${trunkLine} ${isMobile ? "h-6" : "h-8"}`} />
+
+      <motion.div
+        initial={{ opacity: 0, y: -10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.15 + 0.2 }}
+        className="z-10 flex w-full flex-col items-center"
+      >
+        <div
+          className={`group relative rounded-xl border border-white/10 bg-[#111] shadow-xl ${
+            isMobile ? "px-2.5 py-1.5" : "px-5 py-2.5"
+          }`}
+        >
+          <div
+            className={`absolute -inset-0.5 -z-10 rounded-xl bg-gradient-to-r ${cat.color} blur opacity-20 transition-opacity duration-300 group-hover:opacity-40`}
+          />
+          <span
+            className={`font-bold uppercase tracking-widest text-gray-200 ${
+              isMobile ? "text-[9px]" : "text-[12px]"
+            }`}
+          >
+            {cat.title}
+          </span>
+        </div>
+
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true }}
+          className={`relative mt-4 flex w-full flex-col items-center ${
+            isMobile ? "gap-2.5" : "gap-3.5"
+          }`}
+        >
+          <div
+            className={`absolute -top-4 bottom-3 -z-10 w-[2px] rounded-full bg-gradient-to-b ${cat.color} opacity-20`}
+          />
+
+          {cat.items.map((tech) => (
+            <motion.div
+              key={tech.name}
+              variants={itemVariants}
+              whileHover={{ scale: 1.05 }}
+              className={`group relative z-10 flex cursor-pointer items-center rounded-lg border border-white/10 bg-[#0a0a0a] shadow-lg transition-colors hover:border-white/30 ${
+                isMobile
+                  ? "w-full max-w-[9.25rem] px-1.5 py-1.5"
+                  : "w-44 p-2.5"
+              }`}
+            >
+              <div className={`flex w-full items-center ${isMobile ? "gap-2" : "gap-3"}`}>
+                <div
+                  className={`flex shrink-0 items-center justify-center rounded-md bg-white/5 transition-transform ${
+                    isMobile ? "h-7 w-7 p-1" : "h-9 w-9 p-1.5"
+                  }`}
+                >
+                  <img
+                    src={tech.icon}
+                    alt={tech.name}
+                    className="h-full w-full object-contain drop-shadow-sm transition-all group-hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]"
+                  />
+                </div>
+                <span
+                  className={`truncate font-medium text-gray-300 transition-colors group-hover:text-white ${
+                    isMobile ? "text-[11px]" : "text-[14px]"
+                  }`}
+                >
+                  {tech.name}
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.div>
+    </div>
+  );
+}
+
+function TwoColumnTier({
+  left,
+  right,
+  leftIndex,
+  rightIndex,
+  density,
+  containerVariants,
+  itemVariants,
+  className = "",
+}: {
+  left: CategoryData;
+  right: CategoryData;
+  leftIndex: number;
+  rightIndex: number;
+  density: Density;
+  containerVariants: Variants;
+  itemVariants: Variants;
+  className?: string;
+}) {
+  return (
+    <div className={`relative w-full ${className}`}>
+      <div
+        className={`absolute left-1/4 right-1/4 top-0 h-[2px] ${trunkLine}`}
+      />
+      <div
+        className={`absolute bottom-0 left-1/2 top-0 -translate-x-1/2 ${trunkLine}`}
+      />
+      <div className="grid w-full grid-cols-2">
+        <div className={density === "mobile" ? "min-w-0 px-1" : "min-w-0 px-2"}>
+          <OrganogramCategory
+            cat={left}
+            index={leftIndex}
+            density={density}
+            containerVariants={containerVariants}
+            itemVariants={itemVariants}
+          />
+        </div>
+        <div className={density === "mobile" ? "min-w-0 px-1" : "min-w-0 px-2"}>
+          <OrganogramCategory
+            cat={right}
+            index={rightIndex}
+            density={density}
+            containerVariants={containerVariants}
+            itemVariants={itemVariants}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ThreeColumnTier({
+  columns,
+  density,
+  containerVariants,
+  itemVariants,
+}: {
+  columns: Array<{ cat: CategoryData; index: number }>;
+  density: Density;
+  containerVariants: Variants;
+  itemVariants: Variants;
+}) {
+  return (
+    <div className="relative w-full">
+      <div
+        className={`absolute left-[16.666%] right-[16.666%] top-0 h-[2px] ${trunkLine}`}
+      />
+      <div className="grid w-full grid-cols-3">
+        {columns.map(({ cat, index }) => (
+          <div key={cat.title} className="min-w-0 px-1.5">
+            <OrganogramCategory
+              cat={cat}
+              index={index}
+              density={density}
+              containerVariants={containerVariants}
+              itemVariants={itemVariants}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function OrganogramStack({ technologies }: OrganogramStackProps) {
   const { dict } = useLanguage();
 
@@ -37,7 +263,7 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
 
   const categoryKeys = Object.keys(categories) as Array<keyof typeof categories>;
 
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
@@ -56,66 +282,72 @@ export default function OrganogramStack({ technologies }: OrganogramStackProps) 
     },
   };
 
-  const categoryBadge: Record<keyof typeof categories, string> = {
-    language: "bg-blue-500/15 text-blue-300 border-blue-500/30",
-    frontend: "bg-pink-500/15 text-pink-300 border-pink-500/30",
-    backend: "bg-green-500/15 text-green-300 border-green-500/30",
-    database: "bg-purple-500/15 text-purple-300 border-purple-500/30",
-    devops: "bg-orange-500/15 text-orange-300 border-orange-500/30",
-  };
+  const stackTitle = dict.about?.stackTitle || "Minha Stack";
 
   return (
     <>
-    <div className="sm:hidden w-full rounded-2xl border border-white/10 bg-[#0d0d12]/80 p-4">
-      <h3 className="mb-5 text-2xl font-bold text-white">
-        {dict.about?.stackTitle || "Minha Stack"}
-      </h3>
-      <div className="flex flex-col gap-5">
-        {categoryKeys.map((key) => {
-          const cat = categories[key];
-          return (
-            <div key={key} className="min-w-0">
-              <span className={`mb-3 inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${categoryBadge[key]}`}>
-                {cat.title}
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {cat.items.map((tech) => (
-                  <span key={tech.name} className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-gray-200">
-                    <img src={tech.icon} alt="" className="h-4 w-4 shrink-0 object-contain" />
-                    <span className="truncate">{tech.name}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-          );
-        })}
+    <div className="flex w-full flex-col items-center overflow-x-hidden py-4 sm:hidden">
+      <OrganogramRoot title={stackTitle} density="mobile" />
+
+      <TwoColumnTier
+        left={categories.language}
+        right={categories.frontend}
+        leftIndex={0}
+        rightIndex={1}
+        density="mobile"
+        containerVariants={containerVariants}
+        itemVariants={itemVariants}
+      />
+
+      <div className={`${trunkLine} h-8`} />
+
+      <TwoColumnTier
+        left={categories.backend}
+        right={categories.database}
+        leftIndex={2}
+        rightIndex={3}
+        density="mobile"
+        containerVariants={containerVariants}
+        itemVariants={itemVariants}
+      />
+
+      <div className="w-1/2 min-w-0">
+        <OrganogramCategory
+          cat={categories.devops}
+          index={4}
+          density="mobile"
+          containerVariants={containerVariants}
+          itemVariants={itemVariants}
+        />
       </div>
     </div>
 
-    <div className="hidden sm:block lg:hidden w-full">
-      <h3 className="mb-5 text-center text-3xl font-bold text-white">
-        {dict.about?.stackTitle || "Minha Stack"}
-      </h3>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
-        {categoryKeys.map((key) => {
-          const cat = categories[key];
-          return (
-            <div key={key} className="min-w-0 rounded-2xl border border-white/10 bg-[#111]/80 p-4">
-              <span className={`mb-3 inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${categoryBadge[key]}`}>
-                {cat.title}
-              </span>
-              <div className="flex flex-wrap gap-2">
-                {cat.items.map((tech) => (
-                  <span key={tech.name} className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-sm text-gray-200">
-                    <img src={tech.icon} alt="" className="h-4 w-4 shrink-0 object-contain" />
-                    <span className="truncate">{tech.name}</span>
-                  </span>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+    <div className="hidden w-full flex-col items-center overflow-x-hidden py-6 sm:flex lg:hidden">
+      <OrganogramRoot title={stackTitle} density="tablet" />
+
+      <ThreeColumnTier
+        columns={[
+          { cat: categories.language, index: 0 },
+          { cat: categories.frontend, index: 1 },
+          { cat: categories.backend, index: 2 },
+        ]}
+        density="tablet"
+        containerVariants={containerVariants}
+        itemVariants={itemVariants}
+      />
+
+      <div className={`${trunkLine} h-10`} />
+
+      <TwoColumnTier
+        left={categories.database}
+        right={categories.devops}
+        leftIndex={3}
+        rightIndex={4}
+        density="tablet"
+        containerVariants={containerVariants}
+        itemVariants={itemVariants}
+        className="mx-auto w-2/3"
+      />
     </div>
 
     <div className="hidden lg:block w-full py-10 overflow-x-auto pb-20 no-scrollbar">
