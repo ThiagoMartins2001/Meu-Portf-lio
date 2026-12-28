@@ -229,7 +229,7 @@ export function Hero() {
                             {dict.hero.greeting}
                         </span>
                         <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold tracking-tight text-white">
-                            Thiago <span className="accent-gradient-text">Martins</span>
+                            <span className="hero-name-flow">Thiago Martins</span>
                         </h1>
                     </div>
 
