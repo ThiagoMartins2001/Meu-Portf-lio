@@ -11,10 +11,10 @@ export function Header() {
     const { dict, toggleLanguage, language } = useLanguage();
 
     const languageButtonStyles =
-        "group cursor-pointer flex items-center gap-2 rounded-full bg-[#0B101B] hover:bg-[#0B101B] border border-[rgba(230,240,250,0.12)] hover:border-[rgba(230,240,250,0.28)] transition-all duration-300 active:scale-95 font-medium text-[#E6F0FA] hover:text-white";
+        "group cursor-pointer flex items-center gap-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/5 hover:border-blue-500/30 transition-all duration-300 active:scale-95 font-medium text-gray-300 hover:text-white";
 
     return (
-        <header className="fixed top-0 w-full z-50 bg-[#090D16]/80 backdrop-blur-xl border-b border-[rgba(230,240,250,0.12)] supports-[backdrop-filter]:bg-[#090D16]/70">
+        <header className="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 supports-[backdrop-filter]:bg-[#0a0a0a]/60">
             <svg aria-hidden="true" className="absolute h-0 w-0 overflow-hidden">
                 <defs>
                     <linearGradient id="royal-ice" x1="0%" y1="50%" x2="100%" y2="50%">
@@ -32,13 +32,13 @@ export function Header() {
                     onClick={() => setIsOpen(false)}
                 >
                     <TerminalSquare
-                        className="shrink-0"
+                        className="shrink-0 transition-opacity group-hover:opacity-80"
                         size={26}
                         strokeWidth={2}
                         stroke="url(#royal-ice)"
                         style={{ color: "url(#royal-ice)" }}
                     />
-                    <span className="truncate text-[#E6F0FA]">
+                    <span className="truncate text-gray-200">
                         {dict.header.brand}
                     </span>
                 </Link>
@@ -48,7 +48,7 @@ export function Header() {
                         <Link
                             key={item.name}
                             href={item.href}
-                            className="relative whitespace-nowrap text-[13px] md:text-sm lg:text-[15px] font-medium text-[#94A3B8] hover:text-white transition-colors group py-2"
+                            className="relative whitespace-nowrap text-[13px] md:text-sm lg:text-[15px] font-medium text-gray-400 hover:text-white transition-colors group py-2"
                         >
                             {item.name}
                             <span className="absolute left-0 bottom-0 w-0 h-[2px] bg-gradient-to-r from-[#2563EB] via-[#60A5FA] to-[#E6F0FA] transition-all duration-300 group-hover:w-full"></span>
@@ -61,7 +61,7 @@ export function Header() {
                     >
                         <Globe
                             size={16}
-                            className="text-[#94A3B8] group-hover:text-[#60A5FA] transition-colors"
+                            className="text-gray-400 group-hover:text-blue-400 transition-colors"
                         />
                         <span>{language === "pt" ? "EN" : "PT"}</span>
                     </button>
@@ -75,15 +75,15 @@ export function Header() {
                     >
                         <Globe
                             size={14}
-                            className="text-[#94A3B8] group-hover:text-[#60A5FA] transition-colors"
+                            className="text-gray-400 group-hover:text-blue-400 transition-colors"
                         />
                         {language === "pt" ? "EN" : "PT"}
                     </button>
 
-                    <div className="h-6 w-[1px] bg-[rgba(230,240,250,0.12)]"></div>
+                    <div className="h-6 w-[1px] bg-white/10"></div>
 
                     <button
-                        className="cursor-pointer p-1.5 text-[#94A3B8] hover:text-white hover:bg-white/5 rounded-md transition-colors z-50 relative active:scale-95"
+                        className="cursor-pointer p-1.5 text-gray-400 hover:text-white hover:bg-white/5 rounded-md transition-colors z-50 relative active:scale-95"
                         onClick={() => setIsOpen(!isOpen)}
                         aria-label="Alternar menu"
                     >
@@ -99,20 +99,20 @@ export function Header() {
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
                         transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="absolute top-14 left-0 w-full sm:hidden overflow-hidden border-b border-[rgba(230,240,250,0.12)]"
+                        className="absolute top-14 left-0 w-full sm:hidden overflow-hidden border-b border-white/10 shadow-xl"
                     >
-                        <div className="bg-[#090D16]/95 backdrop-blur-2xl p-4 flex flex-col gap-2">
+                        <div className="bg-[#0a0a0a]/95 backdrop-blur-2xl p-4 flex flex-col gap-2">
                             {dict.header.items.map((item) => (
                                 <Link
                                     key={item.name}
                                     href={item.href}
                                     onClick={() => setIsOpen(false)}
-                                    className="block w-full p-4 text-center text-lg font-medium text-[#E6F0FA] hover:text-white hover:bg-white/5 rounded-xl transition-all border border-transparent hover:border-[rgba(230,240,250,0.12)] active:scale-[0.98]"
+                                    className="block w-full p-4 text-center text-lg font-medium text-gray-300 hover:text-white hover:bg-white/5 rounded-xl transition-all border border-transparent hover:border-white/5Active:scale-[0.98]"
                                 >
                                     {item.name}
                                 </Link>
                             ))}
-                            <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-[rgba(230,240,250,0.2)] to-transparent mt-2"></div>
+                            <div className="w-full h-[1px] bg-gradient-to-r from-transparent via-blue-500/20 to-transparent mt-2 shadow-sm"></div>
                         </div>
                     </motion.div>
                 )}

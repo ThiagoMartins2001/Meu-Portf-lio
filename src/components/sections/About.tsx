@@ -14,7 +14,7 @@ export function About() {
             techs: ["Java", "Spring Boot", "Node.js", "Lua", "API REST", "MVC"],
         },
         {
-            icon: <Layout className="w-6 h-6 text-[#60A5FA]" />,
+            icon: <Layout className="w-6 h-6 text-blue-500" />,
             title: dict.about.stackFrontend,
             techs: [
                 "React.js",
@@ -45,7 +45,7 @@ export function About() {
     return (
         <section
             id="sobre"
-            className="py-16 sm:py-20 px-4 md:px-6 scroll-mt-28 bg-transparent relative z-10 overflow-x-hidden"
+            className="py-16 sm:py-20 px-4 md:px-6 scroll-mt-28 bg-[#0a0a0a] relative z-10 overflow-x-hidden"
         >
             <div className="container mx-auto max-w-6xl flex flex-col gap-10 lg:gap-40">
                 {/* Top Row: Photo & Bio */}
@@ -58,13 +58,13 @@ export function About() {
                         transition={{ duration: 0.5 }}
                         className="flex justify-center md:justify-center"
                     >
-                        <div className="relative w-44 h-44 sm:w-56 sm:h-56 lg:w-[28rem] lg:h-[28rem] rounded-full p-[2px] bg-[#0B101B] group">
-                            {/* Thin rotating ring, kept as animation without spread glow */}
-                            <div className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent_0%,#2563EB_28%,#60A5FA_50%,#E6F0FA_72%,transparent_100%)] animate-spin-slow" />
+                        <div className="relative w-44 h-44 sm:w-56 sm:h-56 lg:w-[28rem] lg:h-[28rem] rounded-full p-2 border border-white/10 bg-white/5 shadow-2xl group">
+                            {/* Light Beam / Glow Effect */}
+                            <div className="absolute -inset-1 bg-[conic-gradient(transparent,theme(colors.blue.600),theme(colors.cyan.400),theme(colors.blue.600),transparent)] rounded-full blur-md opacity-100 animate-spin-slow -z-10 transition-opacity duration-500" />
                             <img
                                 src="/assets/profile.jpg"
                                 alt="Profile"
-                                className="relative z-10 w-full h-full object-cover rounded-full border border-[rgba(230,240,250,0.12)]"
+                                className="w-full h-full object-cover rounded-full shadow-inner"
                             />
                         </div>
                     </motion.div>
@@ -76,14 +76,14 @@ export function About() {
                         viewport={{ once: true }}
                         transition={{ duration: 0.5 }}
                     >
-                        <h2 className="text-3xl lg:text-4xl font-bold mb-4 sm:mb-6 text-white">
+                        <h2 className="text-3xl lg:text-4xl font-bold mb-4 sm:mb-6">
                             {dict.about.title}{" "}
-                            <span className="accent-gradient-text">
+                            <span className="text-blue-600">
                                 {dict.about.me}
                             </span>
                         </h2>
 
-                        <div className="space-y-4 text-[#94A3B8] text-base sm:text-lg leading-relaxed text-left lg:text-justify">
+                        <div className="space-y-4 text-gray-400 text-base sm:text-lg leading-relaxed text-left lg:text-justify">
                             <p>
                                 {dict.about.description1}
                             </p>

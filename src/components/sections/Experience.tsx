@@ -71,12 +71,12 @@ export function Experience() {
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4 sm:mb-6">
                         Experiência Profissional
                     </h2>
-                    <p className="text-[#94A3B8] text-base sm:text-lg max-w-2xl leading-relaxed">
+                    <p className="text-gray-400 text-base sm:text-lg max-w-2xl leading-relaxed">
                         Uma visão cronológica da minha jornada profissional, principais responsabilidades e conquistas técnicas.
                     </p>
                 </motion.div>
 
-                <div className="relative border-l border-[rgba(230,240,250,0.12)] ml-2 sm:ml-3 lg:ml-6 space-y-8 sm:space-y-10 lg:space-y-12">
+                <div className="relative border-l border-white/10 ml-2 sm:ml-3 lg:ml-6 space-y-8 sm:space-y-10 lg:space-y-12">
                     {experiences.map((exp, idx) => (
                         <motion.div
                             key={idx}
@@ -87,24 +87,24 @@ export function Experience() {
                             className="relative pl-5 sm:pl-8 lg:pl-12 min-w-0"
                         >
                             {/* Dot on timeline */}
-                            <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-[#2563EB] border border-[rgba(230,240,250,0.12)]" />
+                            <div className="absolute -left-[5px] top-2 w-2.5 h-2.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]" />
 
                             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
                                 <div className="min-w-0">
                                     <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-white mb-1 break-words">{exp.role}</h3>
-                                    <span className="text-[#60A5FA] font-medium text-sm sm:text-base break-words">{exp.company}</span>
+                                    <span className="text-blue-400 font-medium text-sm sm:text-base break-words">{exp.company}</span>
                                 </div>
-                                <div className="flex items-center gap-2 text-[#94A3B8] font-mono text-sm bg-[#0B101B] border border-[rgba(230,240,250,0.12)] px-3 py-1 rounded-full w-fit">
+                                <div className="flex items-center gap-2 text-gray-500 font-mono text-sm bg-white/5 px-3 py-1 rounded-full w-fit">
                                     <Calendar size={14} />
                                     {exp.period}
                                 </div>
                             </div>
 
-                            <div className="bg-[#0B101B] border border-[rgba(230,240,250,0.12)] rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-[rgba(230,240,250,0.22)] transition-colors">
+                            <div className="bg-[#111] border border-white/5 rounded-2xl p-4 sm:p-6 lg:p-8 hover:border-white/10 transition-colors">
                                 <ul className="space-y-3 sm:space-y-4 mb-6 sm:mb-8">
                                     {exp.description.map((item, i) => (
-                                        <li key={i} className="flex items-start gap-2.5 sm:gap-3 text-sm sm:text-base text-[#E6F0FA] leading-relaxed">
-                                            <CheckCircle2 size={18} className="text-[#60A5FA] mt-1 flex-shrink-0" />
+                                        <li key={i} className="flex items-start gap-2.5 sm:gap-3 text-sm sm:text-base text-gray-300 leading-relaxed">
+                                            <CheckCircle2 size={18} className="text-blue-500/50 mt-1 flex-shrink-0" />
                                             <span className="min-w-0 break-words">{item}</span>
                                         </li>
                                     ))}
@@ -114,7 +114,7 @@ export function Experience() {
                                     {exp.techs.map((tech) => (
                                         <span
                                             key={tech}
-                                            className="px-3 py-1 text-xs font-medium text-[#94A3B8] bg-[#090D16] rounded-full border border-[rgba(230,240,250,0.12)] hover:text-white hover:border-[rgba(230,240,250,0.22)] transition-colors"
+                                            className="px-3 py-1 text-xs font-medium text-gray-400 bg-white/5 rounded-full border border-white/5 hover:text-white hover:border-white/10 transition-colors"
                                         >
                                             {tech}
                                         </span>

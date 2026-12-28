@@ -62,7 +62,7 @@ export function ParticlesBackground() {
             }
 
             draw() {
-                ctx!.fillStyle = `rgba(230, 240, 250, ${this.opacity})`;
+                ctx!.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
                 ctx!.beginPath();
                 ctx!.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx!.fill();
