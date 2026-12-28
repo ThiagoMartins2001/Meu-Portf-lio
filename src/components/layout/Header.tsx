@@ -15,37 +15,18 @@ export function Header() {
 
     return (
         <header className="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-white/5 supports-[backdrop-filter]:bg-[#0a0a0a]/60">
-            <svg aria-hidden="true" className="absolute h-0 w-0 overflow-hidden">
-                <defs>
-                    <linearGradient id="royal-ice" x1="0%" y1="50%" x2="100%" y2="50%">
-                        <stop offset="0%" stopColor="#2563EB" />
-                        <stop offset="55%" stopColor="#60A5FA" />
-                        <stop offset="100%" stopColor="#E6F0FA" />
-                    </linearGradient>
-                </defs>
-            </svg>
             <div className="w-full flex h-14 sm:h-16 items-center justify-between gap-3 px-4 sm:px-5 lg:px-8">
                 <Link
                     href="#inicio"
-                    className="flex min-w-0 items-center gap-2 font-bold text-base sm:text-lg lg:text-xl tracking-tight hover:opacity-80 transition-opacity group z-50 relative"
+                    className="flex min-w-0 items-center gap-2 font-bold text-base sm:text-lg lg:text-xl tracking-tight group z-50 relative"
                     aria-label="Voltar ao topo"
                     onClick={() => setIsOpen(false)}
                 >
-                    <span className="header-logo-icon relative inline-flex h-[26px] w-[26px] shrink-0">
-                        <TerminalSquare
-                            className="header-logo-icon-rest"
-                            size={26}
-                            strokeWidth={2}
-                            stroke="url(#royal-ice)"
-                            style={{ color: "url(#royal-ice)" }}
-                        />
-                        <TerminalSquare
-                            className="header-logo-icon-hover absolute inset-0 text-white"
-                            size={26}
-                            strokeWidth={2}
-                            aria-hidden="true"
-                        />
-                    </span>
+                    <TerminalSquare
+                        className="shrink-0 text-[#2563EB]"
+                        size={26}
+                        strokeWidth={2}
+                    />
                     <span className="header-logo-name truncate text-white">
                         <span className="header-logo-word">
                             <span className="header-logo-face header-logo-face-rest">Thiago</span>

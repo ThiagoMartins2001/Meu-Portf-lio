@@ -66,37 +66,29 @@ body::before {
     color: transparent;
 }
 
-/* Header logo: crossfade icon, Thiago, and Martins on group hover without dropping bg-clip-text. */
+/* Header logo: crossfade Thiago and Martins on group hover without dropping bg-clip-text. */
 .header-logo-word {
     position: relative;
     display: inline-block;
-}
-
-.header-logo-face-hover,
-.header-logo-icon-hover {
-    opacity: 0;
 }
 
 .header-logo-face-hover {
     position: absolute;
     inset: 0;
     white-space: nowrap;
-}
-
-.header-logo-face-rest,
-.header-logo-face-hover,
-.header-logo-icon-rest,
-.header-logo-icon-hover {
-    transition: opacity 200ms ease;
-}
-
-.group:hover .header-logo-face-rest,
-.group:hover .header-logo-icon-rest {
     opacity: 0;
 }
 
-.group:hover .header-logo-face-hover,
-.group:hover .header-logo-icon-hover {
+.header-logo-face-rest,
+.header-logo-face-hover {
+    transition: opacity 200ms ease;
+}
+
+.group:hover .header-logo-face-rest {
+    opacity: 0;
+}
+
+.group:hover .header-logo-face-hover {
     opacity: 1;
 }
 
