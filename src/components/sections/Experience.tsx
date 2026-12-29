@@ -82,7 +82,7 @@ function applyCoverflow(slides: HTMLElement[], progress: number, hoveredIndex: n
         node.style.transform = `translateX(-50%)`;
         node.style.zIndex = String(visible ? Math.round(20 - abs * 8) : 1);
         node.style.opacity = String(opacity);
-        node.style.pointerEvents = visible && abs < 0.98 ? "auto" : "none";
+        node.style.pointerEvents = "none";
 
         const cardNode = node.querySelector<HTMLElement>("[data-experience-card]");
         if (!cardNode) return;
@@ -92,6 +92,7 @@ function applyCoverflow(slides: HTMLElement[], progress: number, hoveredIndex: n
         cardNode.style.marginRight = "auto";
         cardNode.style.transformOrigin = "right center";
         cardNode.style.transform = `translateX(${shift}px) rotateY(${rotate}deg) scale(${hoverScale})`;
+        cardNode.style.pointerEvents = visible && abs < 0.98 ? "auto" : "none";
         cardNode.style.borderColor = abs < 0.5 ? "rgba(96,165,250,0.48)" : "rgba(255,255,255,0.13)";
         cardNode.style.backgroundColor = "#111";
         cardNode.style.backgroundImage = abs < 0.5 ? "linear-gradient(160deg,#151515 0%,#111 55%)" : "none";
@@ -486,7 +487,7 @@ export function Experience() {
                 >
                     <div
                         ref={carouselAreaRef}
-                        className="group relative"
+                        className="group relative isolate"
                         onPointerEnter={(event) => {
                             if (event.pointerType !== "mouse") return;
                             carouselHoveredRef.current = true;
@@ -504,7 +505,7 @@ export function Experience() {
                             type="button"
                             onClick={scrollPrev}
                             aria-label={copy.previous}
-                            className="absolute left-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:left-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                            className="absolute left-1 top-1/2 z-50 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:left-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
                         >
                             <ArrowLeft size={19} />
                         </button>
@@ -512,12 +513,12 @@ export function Experience() {
                             type="button"
                             onClick={scrollNext}
                             aria-label={copy.next}
-                            className="absolute right-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:right-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                            className="absolute right-1 top-1/2 z-50 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:right-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
                         >
                             <ArrowRight size={19} />
                         </button>
                     <div
-                        className="overflow-hidden py-4 [perspective:1500px] sm:py-6"
+                        className="relative z-0 overflow-hidden py-4 [perspective:1500px] sm:py-6"
                         ref={viewportRef}
                         onPointerDown={(event) => {
                             if (event.pointerType === "mouse" && event.button !== 0) return;
