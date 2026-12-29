@@ -2,13 +2,14 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Calendar, CheckCircle2, X } from "lucide-react";
-import useEmblaCarousel from "embla-carousel-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLenis } from "lenis/react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const AUTOPLAY_MS = 5500;
+const ROTATION_MS_PER_CARD = 8000;
+const STEP_MS = 520;
+const DRAG_THRESHOLD = 8;
 
 type ExperienceItem = {
     company: string;
@@ -18,18 +19,44 @@ type ExperienceItem = {
     techs: string[];
 };
 
-type EmblaApi = NonNullable<ReturnType<typeof useEmblaCarousel>[1]>;
-
-type EmblaEngine = {
-    options: { loop?: boolean };
-    slideRegistry: number[][];
-    slideLooper: {
-        loopPoints: Array<{ index: number; target: () => number }>;
-    };
+type StepAnimation = {
+    from: number;
+    delta: number;
+    start: number;
+    duration: number;
 };
 
 function clamp(value: number, min: number, max: number) {
     return Math.min(max, Math.max(min, value));
+}
+
+function wrapProgress(value: number, count: number) {
+    return ((value % count) + count) % count;
+}
+
+function wrappedDiff(index: number, progress: number, count: number) {
+    let diff = wrapProgress(index - progress, count);
+    if (diff > count / 2) diff -= count;
+    return diff;
+}
+
+function nearestIndex(progress: number, count: number) {
+    return Math.round(progress) % count;
+}
+
+function shortestDelta(from: number, to: number, count: number) {
+    let delta = wrapProgress(to - from, count);
+    if (delta > count / 2) delta -= count;
+    return delta;
+}
+
+function stepTarget(progress: number, direction: -1 | 1) {
+    if (direction === 1) return Math.floor(progress + 1e-4) + 1;
+    return Math.ceil(progress - 1e-4) - 1;
+}
+
+function easeOutCubic(t: number) {
+    return 1 - (1 - t) ** 3;
 }
 
 function formatCount(index: number, total: number) {
@@ -46,75 +73,52 @@ function depthSettings(isMobile: boolean, isTablet: boolean) {
     };
 }
 
-function applyCoverflow(emblaApi: EmblaApi, hoveredIndex: number | null = null) {
-    const engine = emblaApi.internalEngine() as unknown as EmblaEngine;
-    const scrollProgress = emblaApi.scrollProgress();
-    const snaps = emblaApi.scrollSnapList();
-    const slides = emblaApi.slideNodes();
-    const adjacent = snaps.length > 1 ? Math.abs(snaps[1] - snaps[0]) || 1 / snaps.length : 1;
+function applyCoverflow(slides: HTMLElement[], progress: number, hoveredIndex: number | null = null) {
+    const count = slides.length;
+    if (count === 0) return;
 
     const width = window.innerWidth;
     const isMobile = width < 640;
     const isTablet = width < 1024;
     const { maxRotate, sideScale, pull, sideWidth, depth } = depthSettings(isMobile, isTablet);
+    const slideWidth = slides[0]?.offsetWidth ?? 0;
 
-    snaps.forEach((scrollSnap, snapIndex) => {
-        let diff = scrollSnap - scrollProgress;
-        const slidesInSnap = engine.slideRegistry[snapIndex] ?? [snapIndex];
+    slides.forEach((node, slideIndex) => {
+        const normalized = wrappedDiff(slideIndex, progress, count);
+        const abs = Math.abs(normalized);
+        const rotate = clamp(normalized, -1.7, 1.7) * maxRotate * -1;
+        const hoverScale = slideIndex === hoveredIndex ? 1.02 : 1;
+        const scale = (1 - Math.min(abs, 1.35) * (1 - sideScale)) * hoverScale;
+        const translateX = normalized * -pull;
+        const translateY = Math.min(abs, 1) * (isMobile ? 4 : 10);
+        const translateZ = depth * Math.min(abs, 1);
+        const zIndex = Math.round(50 - abs * 12);
+        const opacity = abs > 1.45 ? clamp(1 - (abs - 1.45) * 1.4, 0, 1) : 1;
 
-        slidesInSnap.forEach((slideIndex) => {
-            if (engine.options.loop) {
-                engine.slideLooper.loopPoints.forEach((loopItem) => {
-                    const target = loopItem.target();
-                    if (slideIndex === loopItem.index && target !== 0) {
-                        const sign = Math.sign(target);
-                        if (sign === -1) diff = scrollSnap - (1 + scrollProgress);
-                        if (sign === 1) diff = scrollSnap + (1 - scrollProgress);
-                    }
-                });
-            }
+        node.style.transform = `translateX(calc(-50% + ${normalized * slideWidth}px))`;
+        node.style.zIndex = String(Math.max(1, zIndex));
+        node.style.opacity = String(opacity);
 
-            const node = slides[slideIndex];
-            if (!node) return;
+        const cardNode = node.querySelector<HTMLElement>("[data-experience-card]");
+        if (!cardNode) return;
 
-            const normalized = diff / adjacent;
-            const abs = Math.abs(normalized);
-            const rotate = clamp(normalized, -1.7, 1.7) * maxRotate * -1;
-            const hoverScale = slideIndex === hoveredIndex ? 1.02 : 1;
-            const scale = (1 - Math.min(abs, 1.35) * (1 - sideScale)) * hoverScale;
-            const translateX = normalized * -pull;
-            const translateY = Math.min(abs, 1) * (isMobile ? 4 : 10);
-            const translateZ = depth * Math.min(abs, 1);
-            const zIndex = Math.round(50 - abs * 12);
-            const opacity = abs > 1.45 ? clamp(1 - (abs - 1.45) * 1.4, 0, 1) : 1;
+        cardNode.style.transform = `translateX(${translateX}%) translateY(${translateY}px) translateZ(${translateZ}px) rotateY(${rotate}deg) scale(${scale})`;
+        cardNode.style.transformOrigin = "center center";
 
-            const cardNode = node.querySelector<HTMLElement>("[data-experience-card]");
-            if (cardNode) {
-                cardNode.style.transform = `translateX(${translateX}%) translateY(${translateY}px) translateZ(${translateZ}px) rotateY(${rotate}deg) scale(${scale})`;
-                cardNode.style.transformOrigin = "center center";
-            }
-            node.style.zIndex = String(Math.max(1, zIndex));
-            node.style.opacity = String(opacity);
+        const t = clamp(abs, 0, 1);
+        const cardWidth = 100 - t * (100 - sideWidth);
+        cardNode.style.width = `${cardWidth}%`;
 
-            const card = cardNode;
-            if (!card) return;
-
-            const t = clamp(abs, 0, 1);
-            const cardWidth = 100 - t * (100 - sideWidth);
-            card.style.width = `${cardWidth}%`;
-
-            if (normalized < -0.04) {
-                // Keep the left card against the center so it stays in view.
-                card.style.marginLeft = "auto";
-                card.style.marginRight = "0";
-            } else if (normalized > 0.04) {
-                card.style.marginLeft = "0";
-                card.style.marginRight = "auto";
-            } else {
-                card.style.marginLeft = "auto";
-                card.style.marginRight = "auto";
-            }
-        });
+        if (normalized < -0.04) {
+            cardNode.style.marginLeft = "auto";
+            cardNode.style.marginRight = "0";
+        } else if (normalized > 0.04) {
+            cardNode.style.marginLeft = "0";
+            cardNode.style.marginRight = "auto";
+        } else {
+            cardNode.style.marginLeft = "auto";
+            cardNode.style.marginRight = "auto";
+        }
     });
 }
 
@@ -176,14 +180,6 @@ export function Experience() {
     const copy = dict.experience;
     const items = copy.items as ExperienceItem[];
 
-    const [emblaRef, emblaApi] = useEmblaCarousel({
-        loop: true,
-        align: "center",
-        containScroll: false,
-        duration: 28,
-        skipSnaps: false,
-    });
-
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
@@ -198,31 +194,59 @@ export function Experience() {
     const dialogRef = useRef<HTMLDivElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
     const carouselRef = useRef<HTMLDivElement>(null);
-    const pointerOrigin = useRef<{ x: number; y: number } | null>(null);
+    const viewportRef = useRef<HTMLDivElement>(null);
     const dragMoved = useRef(false);
+    const dragState = useRef<{ startX: number; startProgress: number; lastProgress: number } | null>(null);
+    const progressRef = useRef(0);
+    const stepRef = useRef<StepAnimation | null>(null);
     const hoveredIndexRef = useRef<number | null>(null);
+    const pausedRef = useRef(false);
+    const selectedIndexRef = useRef(0);
     hoveredIndexRef.current = hoveredIndex;
     const expanded = expandedIndex !== null;
-    const autoplayPaused = hoveredIndex !== null || expanded || dragging || pageHidden;
+    pausedRef.current = hoveredIndex !== null || expanded || dragging || pageHidden;
 
-    const onSelect = useCallback(() => {
-        if (!emblaApi) return;
-        setSelectedIndex(emblaApi.selectedScrollSnap());
-    }, [emblaApi]);
+    const slides = useCallback(() => {
+        return Array.from(viewportRef.current?.querySelectorAll<HTMLElement>("[data-experience-slide]") ?? []);
+    }, []);
+
+    const renderCoverflow = useCallback(() => {
+        applyCoverflow(slides(), progressRef.current, hoveredIndexRef.current);
+        const nextIndex = nearestIndex(progressRef.current, items.length);
+        if (nextIndex !== selectedIndexRef.current) {
+            selectedIndexRef.current = nextIndex;
+            setSelectedIndex(nextIndex);
+        }
+    }, [items.length, slides]);
+
+    const startStep = useCallback(
+        (delta: number) => {
+            if (Math.abs(delta) < 1e-4) return;
+            stepRef.current = {
+                from: progressRef.current,
+                delta,
+                start: performance.now(),
+                duration: STEP_MS,
+            };
+        },
+        []
+    );
 
     const scrollPrev = useCallback(() => {
-        emblaApi?.scrollPrev();
-    }, [emblaApi]);
+        const target = stepTarget(progressRef.current, -1);
+        startStep(target - progressRef.current);
+    }, [startStep]);
 
     const scrollNext = useCallback(() => {
-        emblaApi?.scrollNext();
-    }, [emblaApi]);
+        const target = stepTarget(progressRef.current, 1);
+        startStep(target - progressRef.current);
+    }, [startStep]);
 
     const goTo = useCallback(
         (index: number) => {
-            emblaApi?.scrollTo(index);
+            startStep(shortestDelta(progressRef.current, index, items.length));
         },
-        [emblaApi]
+        [items.length, startStep]
     );
 
     const closeExpanded = useCallback(() => {
@@ -235,64 +259,48 @@ export function Experience() {
             const next = (expandedIndex + direction + items.length) % items.length;
             setSlideDirection(direction);
             setExpandedIndex(next);
-            emblaApi?.scrollTo(next);
+            progressRef.current = next;
+            stepRef.current = null;
+            selectedIndexRef.current = next;
+            setSelectedIndex(next);
         },
-        [emblaApi, expandedIndex, items.length]
+        [expandedIndex, items.length]
     );
 
     useEffect(() => {
-        if (!emblaApi) return;
+        let frame = 0;
+        let last = performance.now();
 
-        const onScroll = () => applyCoverflow(emblaApi, hoveredIndexRef.current);
-        const onPointerDown = () => setDragging(true);
-        const onPointerUp = () => setDragging(false);
+        const tick = (now: number) => {
+            const dt = Math.min(48, now - last);
+            last = now;
+            const step = stepRef.current;
 
-        onSelect();
-        applyCoverflow(emblaApi, hoveredIndexRef.current);
+            if (step) {
+                const t = clamp((now - step.start) / step.duration, 0, 1);
+                progressRef.current = wrapProgress(step.from + step.delta * easeOutCubic(t), items.length);
+                if (t >= 1) {
+                    progressRef.current = wrapProgress(step.from + step.delta, items.length);
+                    stepRef.current = null;
+                }
+            } else if (!pausedRef.current && !dragState.current) {
+                progressRef.current = wrapProgress(
+                    progressRef.current + dt / ROTATION_MS_PER_CARD,
+                    items.length
+                );
+            }
 
-        emblaApi.on("select", onSelect);
-        emblaApi.on("reInit", onSelect);
-        emblaApi.on("reInit", onScroll);
-        emblaApi.on("scroll", onScroll);
-        emblaApi.on("select", onScroll);
-        emblaApi.on("pointerDown", onPointerDown);
-        emblaApi.on("pointerUp", onPointerUp);
-
-        const onResize = () => applyCoverflow(emblaApi, hoveredIndexRef.current);
-        window.addEventListener("resize", onResize);
-
-        return () => {
-            emblaApi.off("select", onSelect);
-            emblaApi.off("reInit", onSelect);
-            emblaApi.off("reInit", onScroll);
-            emblaApi.off("scroll", onScroll);
-            emblaApi.off("select", onScroll);
-            emblaApi.off("pointerDown", onPointerDown);
-            emblaApi.off("pointerUp", onPointerUp);
-            window.removeEventListener("resize", onResize);
+            renderCoverflow();
+            frame = window.requestAnimationFrame(tick);
         };
-    }, [emblaApi, onSelect]);
+
+        frame = window.requestAnimationFrame(tick);
+        return () => window.cancelAnimationFrame(frame);
+    }, [items.length, renderCoverflow]);
 
     useEffect(() => {
-        if (!emblaApi) return;
-        applyCoverflow(emblaApi, hoveredIndex);
-    }, [emblaApi, hoveredIndex]);
-
-    useEffect(() => {
-        if (!emblaApi) return;
-        emblaApi.reInit();
-        applyCoverflow(emblaApi, hoveredIndexRef.current);
-    }, [emblaApi, language]);
-
-    useEffect(() => {
-        if (!emblaApi || autoplayPaused) return;
-
-        const id = window.setInterval(() => {
-            emblaApi.scrollNext();
-        }, AUTOPLAY_MS);
-
-        return () => window.clearInterval(id);
-    }, [emblaApi, autoplayPaused, selectedIndex]);
+        renderCoverflow();
+    }, [hoveredIndex, language, renderCoverflow]);
 
     useEffect(() => {
         setMounted(true);
@@ -319,14 +327,30 @@ export function Experience() {
     }, []);
 
     useEffect(() => {
-        const endDrag = () => setDragging(false);
+        const endDrag = () => {
+            const drag = dragState.current;
+            if (!drag) {
+                setDragging(false);
+                return;
+            }
+
+            dragState.current = null;
+            setDragging(false);
+
+            if (!dragMoved.current) return;
+
+            const direction: -1 | 1 = drag.lastProgress >= drag.startProgress ? 1 : -1;
+            const target = stepTarget(progressRef.current, direction);
+            startStep(target - progressRef.current);
+        };
+
         window.addEventListener("pointerup", endDrag);
         window.addEventListener("pointercancel", endDrag);
         return () => {
             window.removeEventListener("pointerup", endDrag);
             window.removeEventListener("pointercancel", endDrag);
         };
-    }, []);
+    }, [startStep]);
 
     useEffect(() => {
         if (expanded) return;
@@ -395,13 +419,7 @@ export function Experience() {
 
     const handleCardActivate = (index: number) => {
         if (dragMoved.current) return;
-
-        if (index === selectedIndex) {
-            setExpandedIndex(index);
-            return;
-        }
-
-        goTo(index);
+        setExpandedIndex(index);
     };
 
     const onCarouselKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -480,29 +498,42 @@ export function Experience() {
                         </button>
                     <div
                         className="overflow-hidden py-4 [perspective:1500px] sm:py-6"
-                        ref={emblaRef}
+                        ref={viewportRef}
                         onPointerDown={(event) => {
-                            pointerOrigin.current = { x: event.clientX, y: event.clientY };
+                            if (event.pointerType === "mouse" && event.button !== 0) return;
                             dragMoved.current = false;
+                            stepRef.current = null;
+                            dragState.current = {
+                                startX: event.clientX,
+                                startProgress: progressRef.current,
+                                lastProgress: progressRef.current,
+                            };
+                            setDragging(true);
+                            event.currentTarget.setPointerCapture(event.pointerId);
                         }}
                         onPointerMove={(event) => {
-                            const origin = pointerOrigin.current;
-                            if (!origin) return;
-                            if (Math.hypot(event.clientX - origin.x, event.clientY - origin.y) > 8) {
-                                dragMoved.current = true;
-                            }
+                            const drag = dragState.current;
+                            if (!drag) return;
+                            const dx = event.clientX - drag.startX;
+                            if (Math.abs(dx) > DRAG_THRESHOLD) dragMoved.current = true;
+                            if (!dragMoved.current) return;
+
+                            const slideWidth = slides()[0]?.offsetWidth || 1;
+                            drag.lastProgress = drag.startProgress - dx / slideWidth;
+                            progressRef.current = wrapProgress(drag.lastProgress, items.length);
+                            renderCoverflow();
                         }}
                     >
-                        <div className="flex touch-pan-y [transform-style:preserve-3d]">
+                        <div className="relative h-[472px] touch-pan-y [transform-style:preserve-3d] sm:h-[504px] lg:h-[548px]">
                             {items.map((exp, index) => {
                                 const active = index === selectedIndex;
                                 const showFull = active && !compactViewport;
-                                const hovered = hoveredIndex === index;
 
                                 return (
                                     <div
                                         key={index}
-                                        className="relative min-w-0 flex-[0_0_78%] px-1.5 sm:flex-[0_0_66%] sm:px-2 lg:flex-[0_0_52%] [transform-style:preserve-3d]"
+                                        data-experience-slide
+                                        className="absolute top-0 left-1/2 h-full w-[78%] px-1.5 sm:w-[66%] sm:px-2 lg:w-[52%] [transform-style:preserve-3d]"
                                     >
                                         <button
                                             type="button"
