@@ -19,7 +19,7 @@ export default function Home() {
                 <Stack />
             </SectionReveal>
 
-            <SectionReveal>
+            <SectionReveal preserve3d>
                 <Experience />
             </SectionReveal>
 
