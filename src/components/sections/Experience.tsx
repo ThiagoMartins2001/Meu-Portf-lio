@@ -203,7 +203,7 @@ export function Experience() {
     const hoveredIndexRef = useRef<number | null>(null);
     hoveredIndexRef.current = hoveredIndex;
     const expanded = expandedIndex !== null;
-    const autoplayPaused = hoveredIndex !== null || expanded || dragging || pageHidden || reduceMotion;
+    const autoplayPaused = hoveredIndex !== null || expanded || dragging || pageHidden;
 
     const onSelect = useCallback(() => {
         if (!emblaApi) return;
@@ -313,9 +313,28 @@ export function Experience() {
 
     useEffect(() => {
         const onVisibility = () => setPageHidden(document.hidden);
+        onVisibility();
         document.addEventListener("visibilitychange", onVisibility);
         return () => document.removeEventListener("visibilitychange", onVisibility);
     }, []);
+
+    useEffect(() => {
+        const endDrag = () => setDragging(false);
+        window.addEventListener("pointerup", endDrag);
+        window.addEventListener("pointercancel", endDrag);
+        return () => {
+            window.removeEventListener("pointerup", endDrag);
+            window.removeEventListener("pointercancel", endDrag);
+        };
+    }, []);
+
+    useEffect(() => {
+        if (expanded) return;
+
+        const hoveredCard = document.querySelector<HTMLElement>("[data-experience-card]:hover");
+        const index = hoveredCard?.dataset.experienceIndex;
+        setHoveredIndex(index == null ? null : Number(index));
+    }, [expanded]);
 
     useEffect(() => {
         if (!expanded) return;
@@ -436,7 +455,13 @@ export function Experience() {
                     onKeyDown={onCarouselKeyDown}
                     className="outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
                 >
-                    <div className="group relative">
+                    <div
+                        className="group relative"
+                        onPointerLeave={(event) => {
+                            if (event.pointerType !== "mouse") return;
+                            setHoveredIndex(null);
+                        }}
+                    >
                         <button
                             type="button"
                             onClick={scrollPrev}
@@ -482,6 +507,7 @@ export function Experience() {
                                         <button
                                             type="button"
                                             data-experience-card
+                                            data-experience-index={index}
                                             aria-current={active ? "true" : undefined}
                                             aria-label={active ? `${copy.details}: ${exp.role}` : `${exp.role}, ${exp.company}`}
                                             onClick={() => handleCardActivate(index)}
