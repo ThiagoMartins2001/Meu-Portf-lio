@@ -445,6 +445,7 @@ export function Experience() {
                         </p>
                     </div>
                 </motion.div>
+            </div>
 
                 <div
                     ref={carouselRef}
@@ -456,7 +457,7 @@ export function Experience() {
                     className="outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
                 >
                     <div
-                        className="group relative"
+                        className="group flex items-center gap-2 sm:gap-3"
                         onPointerLeave={(event) => {
                             if (event.pointerType !== "mouse") return;
                             setHoveredIndex(null);
@@ -466,20 +467,12 @@ export function Experience() {
                             type="button"
                             onClick={scrollPrev}
                             aria-label={copy.previous}
-                            className="absolute left-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:left-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                            className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:flex"
                         >
                             <ArrowLeft size={19} />
                         </button>
-                        <button
-                            type="button"
-                            onClick={scrollNext}
-                            aria-label={copy.next}
-                            className="absolute right-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:right-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
-                        >
-                            <ArrowRight size={19} />
-                        </button>
                     <div
-                        className="overflow-hidden py-4 [perspective:1500px] sm:py-6"
+                        className="min-w-0 flex-1 overflow-hidden py-4 [perspective:1500px] sm:py-6"
                         ref={emblaRef}
                         onPointerDown={(event) => {
                             pointerOrigin.current = { x: event.clientX, y: event.clientY };
@@ -565,10 +558,17 @@ export function Experience() {
                             })}
                         </div>
                     </div>
+                        <button
+                            type="button"
+                            onClick={scrollNext}
+                            aria-label={copy.next}
+                            className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                        >
+                            <ArrowRight size={19} />
+                        </button>
                     </div>
-                </div>
 
-                <div className="mt-2 flex items-center justify-between gap-3 sm:mt-3">
+                <div className="mt-2 flex items-center justify-between gap-3 sm:mt-3 [@media(hover:hover)_and_(pointer:fine)]:px-14">
                     <p className="hidden min-w-0 text-[13px] text-[#a1a1aa] md:block">{copy.hint}</p>
                     <p className="min-w-0 flex-1 text-[13px] leading-snug text-[#a1a1aa] md:hidden">{copy.hintMobile}</p>
 
@@ -594,7 +594,7 @@ export function Experience() {
                         {formatCount(selectedIndex, items.length)}
                     </span>
                 </div>
-            </div>
+                </div>
 
             {mounted && createPortal(
                 <AnimatePresence>
