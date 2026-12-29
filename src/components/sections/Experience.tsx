@@ -59,75 +59,45 @@ function easeOutCubic(t: number) {
     return 1 - (1 - t) ** 3;
 }
 
-function smoothstep(value: number) {
-    const t = clamp(value, 0, 1);
-    return t * t * (3 - 2 * t);
-}
-
-function frontness(abs: number) {
-    return smoothstep(1 - clamp(abs, 0, 1));
-}
-
 function formatCount(index: number, total: number) {
     return `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
-}
-
-function depthSettings(isMobile: boolean, isTablet: boolean) {
-    return {
-        maxRotate: 0,
-        sideScale: isMobile ? 0.88 : 0.86,
-        pull: isMobile ? 14 : isTablet ? 18 : 22,
-        sideWidth: isMobile ? 95 : isTablet ? 82 : 80,
-        depth: isMobile ? -28 : -40,
-    };
 }
 
 function applyCoverflow(slides: HTMLElement[], progress: number, hoveredIndex: number | null = null) {
     const count = slides.length;
     if (count === 0) return;
 
-    const width = window.innerWidth;
-    const isMobile = width < 640;
-    const isTablet = width < 1024;
-    const { maxRotate, sideScale, pull, sideWidth, depth } = depthSettings(isMobile, isTablet);
     const slideWidth = slides[0]?.offsetWidth ?? 0;
 
     slides.forEach((node, slideIndex) => {
         const normalized = wrappedDiff(slideIndex, progress, count);
         const abs = Math.abs(normalized);
-        const rotate = clamp(normalized, -1.7, 1.7) * maxRotate * -1;
+        const turning = clamp(normalized, -1, 1);
         const hoverScale = slideIndex === hoveredIndex ? 1.02 : 1;
-        const scale = (1 - Math.min(abs, 1.35) * (1 - sideScale)) * hoverScale;
-        const translateX = normalized * -pull;
-        const translateY = Math.min(abs, 1) * (isMobile ? 4 : 10);
-        const translateZ = depth * Math.min(abs, 1);
-        const front = frontness(abs);
-        const zIndex = Math.round(40 + front * 20);
-        const farFade = abs > 1.45 ? clamp(1 - (abs - 1.45) * 1.4, 0, 1) : 1;
-        const opacity = farFade * (0.82 + 0.18 * front);
+        const rotate = turning * -82;
+        const shift = turning * slideWidth * 0.55;
+        const visible = abs < 0.56;
+        const opacity = visible ? 1 : 0;
 
-        node.style.transform = `translateX(calc(-50% + ${normalized * slideWidth}px))`;
-        node.style.zIndex = String(Math.max(1, zIndex));
+        node.style.transform = `translateX(-50%)`;
+        node.style.zIndex = String(visible ? Math.round(20 - abs * 8) : 1);
         node.style.opacity = String(opacity);
+        node.style.pointerEvents = visible && abs < 0.98 ? "auto" : "none";
 
         const cardNode = node.querySelector<HTMLElement>("[data-experience-card]");
         if (!cardNode) return;
 
-        const t = clamp(abs, 0, 1);
-        const cardWidth = 100 - t * (100 - sideWidth);
-        const unusedPx = slideWidth * (1 - cardWidth / 100);
-        const alignShift = -clamp(normalized, -1, 1) * (unusedPx / 2);
-
-        cardNode.style.width = `${cardWidth}%`;
+        cardNode.style.width = "100%";
         cardNode.style.marginLeft = "auto";
         cardNode.style.marginRight = "auto";
-        cardNode.style.transform = `translateX(calc(${translateX}% + ${alignShift}px)) translateY(${translateY}px) translateZ(${translateZ}px) rotateY(${rotate}deg) scale(${scale})`;
-        cardNode.style.transformOrigin = "center center";
-        cardNode.style.setProperty("--front", front.toFixed(3));
-        cardNode.style.borderColor = `color-mix(in srgb, rgba(255,255,255,0.13), rgba(96,165,250,0.48) ${Math.round(front * 100)}%)`;
+        cardNode.style.transformOrigin = "right center";
+        cardNode.style.transform = `translateX(${shift}px) rotateY(${rotate}deg) scale(${hoverScale})`;
+        cardNode.style.borderColor = abs < 0.5 ? "rgba(96,165,250,0.48)" : "rgba(255,255,255,0.13)";
         cardNode.style.backgroundColor = "#111";
-        cardNode.style.backgroundImage = `linear-gradient(160deg, rgba(21,21,21,${front}) 0%, rgba(17,17,17,${front}) 55%)`;
-        cardNode.style.boxShadow = `0 0 0 1px rgba(37,99,235,${0.12 * front}), 0 ${18 + 2 * front}px ${45 + 15 * front}px rgba(0,0,0,${0.35 + 0.15 * front}), 0 0 ${45 * front}px rgba(37,99,235,${0.12 * front})`;
+        cardNode.style.backgroundImage = abs < 0.5 ? "linear-gradient(160deg,#151515 0%,#111 55%)" : "none";
+        cardNode.style.boxShadow = abs < 0.5
+            ? "0 0 0 1px rgba(37,99,235,0.12), 0 20px 60px rgba(0,0,0,0.5), 0 0 45px rgba(37,99,235,0.12)"
+            : "0 18px 45px rgba(0,0,0,0.35)";
     });
 }
 
@@ -533,10 +503,10 @@ export function Experience() {
                             renderCoverflow();
                         }}
                     >
-                        <div className="relative h-[456px] touch-pan-y [transform-style:preserve-3d] sm:h-[487px] lg:h-[529px]">
+                        <div className="relative h-[456px] touch-pan-y [perspective:1600px] [transform-style:preserve-3d] sm:h-[487px] lg:h-[529px]">
                             {items.map((exp, index) => {
                                 const active = index === selectedIndex;
-                                const focusItems = compactViewport ? exp.description.slice(0, 2) : exp.description;
+                                const showFull = !compactViewport;
 
                                 return (
                                     <div
@@ -559,14 +529,25 @@ export function Experience() {
                                                 if (event.pointerType !== "mouse") return;
                                                 setHoveredIndex((current) => (current === index ? null : current));
                                             }}
-                                            className="relative flex h-[456px] w-full cursor-pointer flex-col rounded-2xl border border-white/13 bg-[#111] p-5 text-left shadow-[0_18px_45px_rgba(0,0,0,0.35)] sm:h-[487px] sm:p-6 lg:h-[529px] lg:p-[1.875rem]"
-                                            style={{ ["--front" as string]: index === 0 ? 1 : 0 }}
+                                            className="flex h-[456px] w-full cursor-pointer flex-col rounded-2xl border border-white/13 bg-[#111] p-5 text-left shadow-[0_18px_45px_rgba(0,0,0,0.35)] sm:h-[487px] sm:p-6 lg:h-[529px] lg:p-[1.875rem]"
                                         >
-                                            <div className="relative min-h-0 flex-1">
-                                                <div
-                                                    className="flex h-full min-h-0 flex-col"
-                                                    style={{ opacity: "calc(1 - var(--front, 0))" }}
-                                                >
+                                            {showFull ? (
+                                                <>
+                                                    <h3 className="text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl lg:text-[25px]">
+                                                        {exp.role}
+                                                    </h3>
+                                                    <div className="mt-2 flex items-start justify-between gap-3">
+                                                        <p className="min-w-0 text-sm font-medium leading-snug text-[#60A5FA] sm:text-base">
+                                                            {exp.company}
+                                                        </p>
+                                                        <PeriodBadge period={exp.period} />
+                                                    </div>
+                                                    <div className="mt-4 min-h-0 flex-1 overflow-y-auto border-t border-white/7 pt-4">
+                                                        <ActivityList items={exp.description} />
+                                                    </div>
+                                                </>
+                                            ) : (
+                                                <>
                                                     <PeriodBadge period={exp.period} />
                                                     <h3 className="mt-4 text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl lg:text-[24px]">
                                                         {exp.role}
@@ -575,52 +556,15 @@ export function Experience() {
                                                         {exp.company}
                                                     </p>
                                                     <div className="mt-4 min-h-0 flex-1 overflow-hidden border-t border-white/7 pt-4">
-                                                        <ActivityList items={exp.description.slice(0, 1)} />
+                                                        <ActivityList items={exp.description.slice(0, 2)} />
                                                         <p className="mt-4 text-[13px] font-semibold text-[#60A5FA]">
                                                             {copy.seeAll.replace("{n}", String(exp.description.length))}
                                                         </p>
                                                     </div>
-                                                    <TechTags techs={exp.techs} compact />
-                                                </div>
-                                                <div
-                                                    className="absolute inset-0 flex min-h-0 flex-col"
-                                                    style={{ opacity: "var(--front, 0)" }}
-                                                >
-                                                    {compactViewport ? (
-                                                        <>
-                                                            <PeriodBadge period={exp.period} />
-                                                            <h3 className="mt-4 text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl lg:text-[24px]">
-                                                                {exp.role}
-                                                            </h3>
-                                                            <p className="mt-2 text-sm font-medium leading-snug text-[#60A5FA] sm:text-[15px]">
-                                                                {exp.company}
-                                                            </p>
-                                                            <div className="mt-4 min-h-0 flex-1 overflow-hidden border-t border-white/7 pt-4">
-                                                                <ActivityList items={focusItems} />
-                                                                <p className="mt-4 text-[13px] font-semibold text-[#60A5FA]">
-                                                                    {copy.seeAll.replace("{n}", String(exp.description.length))}
-                                                                </p>
-                                                            </div>
-                                                        </>
-                                                    ) : (
-                                                        <>
-                                                            <h3 className="text-xl font-bold leading-tight tracking-tight text-white sm:text-2xl lg:text-[25px]">
-                                                                {exp.role}
-                                                            </h3>
-                                                            <div className="mt-2 flex items-start justify-between gap-3">
-                                                                <p className="min-w-0 text-sm font-medium leading-snug text-[#60A5FA] sm:text-base">
-                                                                    {exp.company}
-                                                                </p>
-                                                                <PeriodBadge period={exp.period} />
-                                                            </div>
-                                                            <div className="mt-4 min-h-0 flex-1 overflow-y-auto border-t border-white/7 pt-4">
-                                                                <ActivityList items={exp.description} />
-                                                            </div>
-                                                        </>
-                                                    )}
-                                                    <TechTags techs={exp.techs} compact={compactViewport} />
-                                                </div>
-                                            </div>
+                                                </>
+                                            )}
+
+                                            <TechTags techs={exp.techs} compact={!showFull} />
                                         </button>
                                     </div>
                                 );
