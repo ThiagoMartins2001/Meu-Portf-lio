@@ -334,9 +334,34 @@ export function Experience() {
     }, []);
 
     useEffect(() => {
-        const endDrag = () => {
+        const onPointerMove = (event: PointerEvent) => {
             const drag = dragState.current;
             if (!drag) return;
+
+            const dx = event.clientX - drag.startX;
+            if (Math.abs(dx) > DRAG_THRESHOLD) {
+                dragMoved.current = true;
+                const viewport = viewportRef.current;
+                if (viewport && !viewport.hasPointerCapture(event.pointerId)) {
+                    viewport.setPointerCapture(event.pointerId);
+                }
+            }
+            if (!dragMoved.current) return;
+
+            const slideWidth = slides()[0]?.offsetWidth || 1;
+            drag.lastProgress = drag.startProgress - dx / slideWidth;
+            progressRef.current = wrapProgress(drag.lastProgress, items.length);
+            renderCoverflow();
+        };
+
+        const endDrag = (event: PointerEvent) => {
+            const drag = dragState.current;
+            if (!drag) return;
+
+            const viewport = viewportRef.current;
+            if (viewport?.hasPointerCapture(event.pointerId)) {
+                viewport.releasePointerCapture(event.pointerId);
+            }
 
             dragState.current = null;
 
@@ -347,13 +372,15 @@ export function Experience() {
             startStep(target - progressRef.current);
         };
 
+        window.addEventListener("pointermove", onPointerMove);
         window.addEventListener("pointerup", endDrag);
         window.addEventListener("pointercancel", endDrag);
         return () => {
+            window.removeEventListener("pointermove", onPointerMove);
             window.removeEventListener("pointerup", endDrag);
             window.removeEventListener("pointercancel", endDrag);
         };
-    }, [startStep]);
+    }, [items.length, renderCoverflow, slides, startStep]);
 
     useEffect(() => {
         if (expanded) return;
@@ -517,19 +544,6 @@ export function Experience() {
                                 startProgress: progressRef.current,
                                 lastProgress: progressRef.current,
                             };
-                            event.currentTarget.setPointerCapture(event.pointerId);
-                        }}
-                        onPointerMove={(event) => {
-                            const drag = dragState.current;
-                            if (!drag) return;
-                            const dx = event.clientX - drag.startX;
-                            if (Math.abs(dx) > DRAG_THRESHOLD) dragMoved.current = true;
-                            if (!dragMoved.current) return;
-
-                            const slideWidth = slides()[0]?.offsetWidth || 1;
-                            drag.lastProgress = drag.startProgress - dx / slideWidth;
-                            progressRef.current = wrapProgress(drag.lastProgress, items.length);
-                            renderCoverflow();
                         }}
                     >
                         <div className="relative h-[456px] touch-pan-y [transform-style:preserve-3d] sm:h-[487px] lg:h-[529px]">
