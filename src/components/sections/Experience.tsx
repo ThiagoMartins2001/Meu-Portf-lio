@@ -199,7 +199,10 @@ export function Experience() {
     const carouselRef = useRef<HTMLDivElement>(null);
     const viewportRef = useRef<HTMLDivElement>(null);
     const dragMoved = useRef(false);
-    const dragState = useRef<{ startX: number; startProgress: number; lastProgress: number } | null>(null);
+    const verticalScroll = useRef(false);
+    const compactViewportRef = useRef(false);
+    const dragState = useRef<{ startX: number; startY: number; startProgress: number; lastProgress: number } | null>(null);
+    compactViewportRef.current = compactViewport;
     const progressRef = useRef(0);
     const stepRef = useRef<StepAnimation | null>(null);
     const frameRef = useRef(0);
@@ -334,26 +337,61 @@ export function Experience() {
     }, []);
 
     useEffect(() => {
-        const endDrag = () => {
+        const onPointerMove = (event: PointerEvent) => {
             const drag = dragState.current;
             if (!drag) return;
 
+            const dx = event.clientX - drag.startX;
+            const dy = event.clientY - drag.startY;
+            if (compactViewportRef.current && !dragMoved.current && !verticalScroll.current) {
+                if (Math.abs(dy) > DRAG_THRESHOLD && Math.abs(dy) > Math.abs(dx)) {
+                    verticalScroll.current = true;
+                }
+            }
+            if (verticalScroll.current) return;
+
+            if (Math.abs(dx) > DRAG_THRESHOLD && (!compactViewportRef.current || Math.abs(dx) >= Math.abs(dy))) {
+                dragMoved.current = true;
+                const viewport = viewportRef.current;
+                if (viewport && !viewport.hasPointerCapture(event.pointerId)) {
+                    viewport.setPointerCapture(event.pointerId);
+                }
+            }
+            if (!dragMoved.current) return;
+
+            const slideWidth = slides()[0]?.offsetWidth || 1;
+            drag.lastProgress = drag.startProgress - dx / slideWidth;
+            progressRef.current = wrapProgress(drag.lastProgress, items.length);
+            renderCoverflow();
+        };
+
+        const endDrag = (event: PointerEvent) => {
+            const drag = dragState.current;
+            if (!drag) return;
+
+            const viewport = viewportRef.current;
+            if (viewport?.hasPointerCapture(event.pointerId)) {
+                viewport.releasePointerCapture(event.pointerId);
+            }
+
             dragState.current = null;
 
-            if (!dragMoved.current) return;
+            if (!dragMoved.current || verticalScroll.current) return;
 
             const direction: -1 | 1 = drag.lastProgress >= drag.startProgress ? 1 : -1;
             const target = stepTarget(progressRef.current, direction);
             startStep(target - progressRef.current);
         };
 
+        window.addEventListener("pointermove", onPointerMove);
         window.addEventListener("pointerup", endDrag);
         window.addEventListener("pointercancel", endDrag);
         return () => {
+            window.removeEventListener("pointermove", onPointerMove);
             window.removeEventListener("pointerup", endDrag);
             window.removeEventListener("pointercancel", endDrag);
         };
-    }, [startStep]);
+    }, [items.length, renderCoverflow, slides, startStep]);
 
     useEffect(() => {
         if (expanded) return;
@@ -421,7 +459,7 @@ export function Experience() {
     }, [expanded, closeExpanded, navigateExpanded]);
 
     const handleCardActivate = (index: number) => {
-        if (dragMoved.current) return;
+        if (dragMoved.current || verticalScroll.current) return;
 
         if (index === selectedIndex) {
             setExpandedIndex(index);
@@ -511,25 +549,14 @@ export function Experience() {
                         onPointerDown={(event) => {
                             if (event.pointerType === "mouse" && event.button !== 0) return;
                             dragMoved.current = false;
+                            verticalScroll.current = false;
                             stopStep();
                             dragState.current = {
                                 startX: event.clientX,
+                                startY: event.clientY,
                                 startProgress: progressRef.current,
                                 lastProgress: progressRef.current,
                             };
-                            event.currentTarget.setPointerCapture(event.pointerId);
-                        }}
-                        onPointerMove={(event) => {
-                            const drag = dragState.current;
-                            if (!drag) return;
-                            const dx = event.clientX - drag.startX;
-                            if (Math.abs(dx) > DRAG_THRESHOLD) dragMoved.current = true;
-                            if (!dragMoved.current) return;
-
-                            const slideWidth = slides()[0]?.offsetWidth || 1;
-                            drag.lastProgress = drag.startProgress - dx / slideWidth;
-                            progressRef.current = wrapProgress(drag.lastProgress, items.length);
-                            renderCoverflow();
                         }}
                     >
                         <div className="relative h-[456px] touch-pan-y [transform-style:preserve-3d] sm:h-[487px] lg:h-[529px]">
@@ -579,6 +606,19 @@ export function Experience() {
                                                         <ActivityList items={exp.description} />
                                                     </div>
                                                 </>
+                                            ) : active && compactViewport ? (
+                                                <>
+                                                    <PeriodBadge period={exp.period} />
+                                                    <h3 className="mt-4 text-xl font-bold leading-tight tracking-tight text-white">
+                                                        {exp.role}
+                                                    </h3>
+                                                    <p className="mt-2 text-sm font-medium leading-snug text-[#60A5FA]">
+                                                        {exp.company}
+                                                    </p>
+                                                    <div className="mt-4 min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain border-t border-white/7 pt-4">
+                                                        <ActivityList items={exp.description} />
+                                                    </div>
+                                                </>
                                             ) : (
                                                 <>
                                                     <PeriodBadge period={exp.period} />
@@ -589,7 +629,7 @@ export function Experience() {
                                                         {exp.company}
                                                     </p>
                                                     <div className="mt-4 min-h-0 flex-1 overflow-hidden border-t border-white/7 pt-4">
-                                                        <ActivityList items={exp.description.slice(0, compactViewport && active ? 2 : 1)} />
+                                                        <ActivityList items={exp.description.slice(0, 1)} />
                                                         <p className="mt-4 text-[13px] font-semibold text-[#60A5FA]">
                                                             {copy.seeAll.replace("{n}", String(exp.description.length))}
                                                         </p>
