@@ -40,8 +40,8 @@ function depthSettings(isMobile: boolean, isTablet: boolean) {
     return {
         maxRotate: 0,
         sideScale: isMobile ? 0.86 : 0.84,
-        pull: isMobile ? 30 : isTablet ? 40 : 48,
-        sideWidth: isMobile ? 92 : isTablet ? 74 : 72,
+        pull: isMobile ? 14 : isTablet ? 18 : 22,
+        sideWidth: isMobile ? 94 : isTablet ? 80 : 78,
         depth: isMobile ? -28 : -40,
     };
 }
