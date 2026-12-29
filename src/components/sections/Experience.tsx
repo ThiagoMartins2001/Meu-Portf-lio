@@ -36,7 +36,39 @@ function formatCount(index: number, total: number) {
     return `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 }
 
-function applyCoverflow(emblaApi: EmblaApi, hoveredIndex: number | null = null) {
+type DepthVariant = 1 | 2 | 3;
+
+function depthSettings(variant: DepthVariant, isMobile: boolean, isTablet: boolean) {
+    if (variant === 2) {
+        return {
+            maxRotate: isMobile ? 14 : isTablet ? 18 : 22,
+            sideScale: isMobile ? 0.8 : 0.78,
+            pull: isMobile ? 26 : isTablet ? 34 : 40,
+            sideWidth: isMobile ? 86 : isTablet ? 62 : 58,
+            depth: isMobile ? -90 : -180,
+        };
+    }
+
+    if (variant === 3) {
+        return {
+            maxRotate: 0,
+            sideScale: isMobile ? 0.86 : 0.84,
+            pull: isMobile ? 30 : isTablet ? 40 : 48,
+            sideWidth: isMobile ? 92 : isTablet ? 74 : 72,
+            depth: isMobile ? -28 : -40,
+        };
+    }
+
+    return {
+        maxRotate: isMobile ? 8 : isTablet ? 11 : 12,
+        sideScale: isMobile ? 0.9 : 0.9,
+        pull: isMobile ? 16 : isTablet ? 20 : 24,
+        sideWidth: isMobile ? 90 : isTablet ? 68 : 64,
+        depth: isMobile ? -42 : -72,
+    };
+}
+
+function applyCoverflow(emblaApi: EmblaApi, hoveredIndex: number | null = null, variant: DepthVariant = 1) {
     const engine = emblaApi.internalEngine() as unknown as EmblaEngine;
     const scrollProgress = emblaApi.scrollProgress();
     const snaps = emblaApi.scrollSnapList();
@@ -46,10 +78,7 @@ function applyCoverflow(emblaApi: EmblaApi, hoveredIndex: number | null = null) 
     const width = window.innerWidth;
     const isMobile = width < 640;
     const isTablet = width < 1024;
-    const maxRotate = isMobile ? 8 : isTablet ? 12 : 14;
-    const sideScale = isMobile ? 0.96 : 0.95;
-    const pull = isMobile ? 1 : isTablet ? 3 : 4;
-    const sideWidth = isMobile ? 88 : isTablet ? 64 : 56;
+    const { maxRotate, sideScale, pull, sideWidth, depth } = depthSettings(variant, isMobile, isTablet);
 
     snaps.forEach((scrollSnap, snapIndex) => {
         let diff = scrollSnap - scrollProgress;
@@ -77,12 +106,13 @@ function applyCoverflow(emblaApi: EmblaApi, hoveredIndex: number | null = null) 
             const scale = (1 - Math.min(abs, 1.35) * (1 - sideScale)) * hoverScale;
             const translateX = normalized * -pull;
             const translateY = Math.min(abs, 1) * (isMobile ? 4 : 10);
+            const translateZ = depth * Math.min(abs, 1);
             const zIndex = Math.round(50 - abs * 12);
             const opacity = abs > 1.45 ? clamp(1 - (abs - 1.45) * 1.4, 0, 1) : 1;
 
             const cardNode = node.querySelector<HTMLElement>("[data-experience-card]");
             if (cardNode) {
-                cardNode.style.transform = `translateX(${translateX}%) translateY(${translateY}px) rotateY(${rotate}deg) scale(${scale})`;
+                cardNode.style.transform = `translateX(${translateX}%) translateY(${translateY}px) translateZ(${translateZ}px) rotateY(${rotate}deg) scale(${scale})`;
                 cardNode.style.transformOrigin = "center center";
             }
             node.style.zIndex = String(Math.max(1, zIndex));
@@ -185,6 +215,7 @@ export function Experience() {
     const [slideDirection, setSlideDirection] = useState(1);
     const [mounted, setMounted] = useState(false);
     const [compactViewport, setCompactViewport] = useState(false);
+    const [depthVariant, setDepthVariant] = useState<DepthVariant>(1);
 
     const lenis = useLenis();
     const dialogRef = useRef<HTMLDivElement>(null);
@@ -194,6 +225,8 @@ export function Experience() {
     const dragMoved = useRef(false);
     const hoveredIndexRef = useRef<number | null>(null);
     hoveredIndexRef.current = hoveredIndex;
+    const depthVariantRef = useRef<DepthVariant>(1);
+    depthVariantRef.current = depthVariant;
     const expanded = expandedIndex !== null;
     const autoplayPaused = hoveredIndex !== null || expanded || dragging || pageHidden || reduceMotion;
 
@@ -235,12 +268,12 @@ export function Experience() {
     useEffect(() => {
         if (!emblaApi) return;
 
-        const onScroll = () => applyCoverflow(emblaApi, hoveredIndexRef.current);
+        const onScroll = () => applyCoverflow(emblaApi, hoveredIndexRef.current, depthVariantRef.current);
         const onPointerDown = () => setDragging(true);
         const onPointerUp = () => setDragging(false);
 
         onSelect();
-        applyCoverflow(emblaApi, hoveredIndexRef.current);
+        applyCoverflow(emblaApi, hoveredIndexRef.current, depthVariantRef.current);
 
         emblaApi.on("select", onSelect);
         emblaApi.on("reInit", onSelect);
@@ -250,7 +283,7 @@ export function Experience() {
         emblaApi.on("pointerDown", onPointerDown);
         emblaApi.on("pointerUp", onPointerUp);
 
-        const onResize = () => applyCoverflow(emblaApi, hoveredIndexRef.current);
+        const onResize = () => applyCoverflow(emblaApi, hoveredIndexRef.current, depthVariantRef.current);
         window.addEventListener("resize", onResize);
 
         return () => {
@@ -267,13 +300,13 @@ export function Experience() {
 
     useEffect(() => {
         if (!emblaApi) return;
-        applyCoverflow(emblaApi, hoveredIndex);
-    }, [emblaApi, hoveredIndex]);
+        applyCoverflow(emblaApi, hoveredIndex, depthVariant);
+    }, [emblaApi, hoveredIndex, depthVariant]);
 
     useEffect(() => {
         if (!emblaApi) return;
         emblaApi.reInit();
-        applyCoverflow(emblaApi, hoveredIndexRef.current);
+        applyCoverflow(emblaApi, hoveredIndexRef.current, depthVariantRef.current);
     }, [emblaApi, language]);
 
     useEffect(() => {
@@ -437,6 +470,31 @@ export function Experience() {
                         </button>
                     </div>
                 </motion.div>
+
+                <div className="mb-3 flex justify-end sm:mb-4">
+                    <div
+                        className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 p-1"
+                        role="group"
+                        aria-label={copy.depth}
+                    >
+                        {([1, 2, 3] as const).map((variant) => (
+                            <button
+                                key={variant}
+                                type="button"
+                                aria-pressed={depthVariant === variant}
+                                aria-label={copy.depthOption.replace("{n}", String(variant))}
+                                onClick={() => setDepthVariant(variant)}
+                                className={`h-8 w-8 rounded-full text-sm font-medium transition-colors ${
+                                    depthVariant === variant
+                                        ? "bg-[#2563EB] text-white"
+                                        : "text-[#a1a1aa] hover:bg-white/10 hover:text-white"
+                                }`}
+                            >
+                                {variant}
+                            </button>
+                        ))}
+                    </div>
+                </div>
 
                 <div
                     ref={carouselRef}

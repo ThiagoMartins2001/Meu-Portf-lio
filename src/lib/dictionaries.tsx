@@ -115,6 +115,8 @@ export const dictionary = {
             close: "Minimizar experiência",
             details: "Detalhes da experiência",
             carousel: "Carrossel de experiências profissionais",
+            depth: "Variação de profundidade",
+            depthOption: "Variação {n}",
             items: [
                 {
                     company: "FUJB (Fundação Universitária José Bonifácio)",
@@ -290,6 +292,8 @@ export const dictionary = {
             close: "Minimize experience",
             details: "Experience details",
             carousel: "Professional experience carousel",
+            depth: "Depth variation",
+            depthOption: "Variation {n}",
             items: [
                 {
                     company: "FUJB (Fundação Universitária José Bonifácio)",
