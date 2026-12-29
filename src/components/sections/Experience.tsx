@@ -66,9 +66,9 @@ function formatCount(index: number, total: number) {
 function depthSettings(isMobile: boolean, isTablet: boolean) {
     return {
         maxRotate: 0,
-        sideScale: isMobile ? 0.9 : 0.88,
+        sideScale: isMobile ? 0.88 : 0.86,
         pull: isMobile ? 14 : isTablet ? 18 : 22,
-        sideWidth: isMobile ? 96 : isTablet ? 84 : 82,
+        sideWidth: isMobile ? 95 : isTablet ? 82 : 80,
         depth: isMobile ? -28 : -40,
     };
 }
@@ -524,7 +524,7 @@ export function Experience() {
                             renderCoverflow();
                         }}
                     >
-                        <div className="relative h-[472px] touch-pan-y [transform-style:preserve-3d] sm:h-[504px] lg:h-[548px]">
+                        <div className="relative h-[456px] touch-pan-y [transform-style:preserve-3d] sm:h-[487px] lg:h-[529px]">
                             {items.map((exp, index) => {
                                 const active = index === selectedIndex;
                                 const showFull = active && !compactViewport;
@@ -533,7 +533,7 @@ export function Experience() {
                                     <div
                                         key={index}
                                         data-experience-slide
-                                        className="absolute top-0 left-1/2 h-full w-[78%] px-1.5 sm:w-[66%] sm:px-2 lg:w-[52%] [transform-style:preserve-3d]"
+                                        className="absolute top-0 left-1/2 h-full w-[76%] px-1.5 sm:w-[64%] sm:px-2 lg:w-[50%] [transform-style:preserve-3d]"
                                     >
                                         <button
                                             type="button"
@@ -550,7 +550,7 @@ export function Experience() {
                                                 if (event.pointerType !== "mouse") return;
                                                 setHoveredIndex((current) => (current === index ? null : current));
                                             }}
-                                            className={`flex h-[472px] w-full cursor-pointer flex-col rounded-2xl border p-5 text-left transition-[border-color,box-shadow] duration-300 sm:h-[504px] sm:p-6 lg:h-[548px] lg:p-8 ${
+                                            className={`flex h-[456px] w-full cursor-pointer flex-col rounded-2xl border p-5 text-left transition-[border-color,box-shadow] duration-300 sm:h-[487px] sm:p-6 lg:h-[529px] lg:p-[1.875rem] ${
                                                 active
                                                     ? "border-[rgba(96,165,250,0.48)] bg-[linear-gradient(160deg,#151515_0%,#111_55%)] shadow-[0_0_0_1px_rgba(37,99,235,0.12),0_20px_60px_rgba(0,0,0,0.5),0_0_45px_rgba(37,99,235,0.12)]"
                                                     : "border-white/13 bg-[#111] shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
