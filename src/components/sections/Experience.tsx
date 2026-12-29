@@ -39,9 +39,9 @@ function formatCount(index: number, total: number) {
 function depthSettings(isMobile: boolean, isTablet: boolean) {
     return {
         maxRotate: 0,
-        sideScale: isMobile ? 0.86 : 0.84,
+        sideScale: isMobile ? 0.9 : 0.88,
         pull: isMobile ? 14 : isTablet ? 18 : 22,
-        sideWidth: isMobile ? 94 : isTablet ? 80 : 78,
+        sideWidth: isMobile ? 96 : isTablet ? 84 : 82,
         depth: isMobile ? -28 : -40,
     };
 }
@@ -479,7 +479,7 @@ export function Experience() {
                                 return (
                                     <div
                                         key={index}
-                                        className="relative min-w-0 flex-[0_0_74%] px-1.5 sm:flex-[0_0_62%] sm:px-2 lg:flex-[0_0_48%] [transform-style:preserve-3d]"
+                                        className="relative min-w-0 flex-[0_0_78%] px-1.5 sm:flex-[0_0_66%] sm:px-2 lg:flex-[0_0_52%] [transform-style:preserve-3d]"
                                     >
                                         <button
                                             type="button"
@@ -495,7 +495,7 @@ export function Experience() {
                                                 if (event.pointerType !== "mouse") return;
                                                 setHoveredIndex((current) => (current === index ? null : current));
                                             }}
-                                            className={`flex h-[440px] w-full cursor-pointer flex-col rounded-2xl border p-5 text-left transition-[border-color,box-shadow] duration-300 sm:h-[470px] sm:p-6 lg:h-[510px] lg:p-7 ${
+                                            className={`flex h-[472px] w-full cursor-pointer flex-col rounded-2xl border p-5 text-left transition-[border-color,box-shadow] duration-300 sm:h-[504px] sm:p-6 lg:h-[548px] lg:p-8 ${
                                                 active
                                                     ? "border-[rgba(96,165,250,0.48)] bg-[linear-gradient(160deg,#151515_0%,#111_55%)] shadow-[0_0_0_1px_rgba(37,99,235,0.12),0_20px_60px_rgba(0,0,0,0.5),0_0_45px_rgba(37,99,235,0.12)]"
                                                     : "border-white/13 bg-[#111] shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
