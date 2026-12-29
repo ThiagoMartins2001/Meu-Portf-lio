@@ -466,7 +466,7 @@ export function Experience() {
                             type="button"
                             onClick={scrollPrev}
                             aria-label={copy.previous}
-                            className="absolute left-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/12 bg-[#0a0a0a]/80 text-[#E6F0FA] opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-[opacity,border-color,background-color] duration-200 pointer-events-none hover:border-white/25 hover:bg-white/10 focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:left-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                            className="absolute left-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:left-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
                         >
                             <ArrowLeft size={19} />
                         </button>
@@ -474,7 +474,7 @@ export function Experience() {
                             type="button"
                             onClick={scrollNext}
                             aria-label={copy.next}
-                            className="absolute right-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#3b82f6] bg-[#2563EB]/90 text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] backdrop-blur-sm transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:right-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                            className="absolute right-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:right-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
                         >
                             <ArrowRight size={19} />
                         </button>
@@ -614,7 +614,7 @@ export function Experience() {
                                 navigateExpanded(-1);
                             }}
                             aria-label={copy.previous}
-                            className="absolute left-3 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/12 bg-white/5 text-[#E6F0FA] transition-colors hover:bg-white/10 sm:inline-flex lg:left-8"
+                            className="absolute left-3 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-colors hover:bg-[#1d4ed8] sm:inline-flex lg:left-8"
                         >
                             <ArrowLeft size={20} />
                         </button>
@@ -625,7 +625,7 @@ export function Experience() {
                                 navigateExpanded(1);
                             }}
                             aria-label={copy.next}
-                            className="absolute right-3 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#3b82f6] bg-[#2563EB] text-white shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-colors hover:bg-[#1d4ed8] sm:inline-flex lg:right-8"
+                            className="absolute right-3 top-1/2 z-10 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-colors hover:bg-[#1d4ed8] sm:inline-flex lg:right-8"
                         >
                             <ArrowRight size={20} />
                         </button>
@@ -689,7 +689,7 @@ export function Experience() {
                                     type="button"
                                     onClick={() => navigateExpanded(-1)}
                                     aria-label={copy.previous}
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/12 bg-white/5 text-[#E6F0FA]"
+                                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white shadow-[0_0_22px_rgba(37,99,235,0.3)]"
                                 >
                                     <ArrowLeft size={18} />
                                 </button>
@@ -700,7 +700,7 @@ export function Experience() {
                                     type="button"
                                     onClick={() => navigateExpanded(1)}
                                     aria-label={copy.next}
-                                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#3b82f6] bg-[#2563EB] text-white"
+                                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white shadow-[0_0_22px_rgba(37,99,235,0.3)]"
                                 >
                                     <ArrowRight size={18} />
                                 </button>
