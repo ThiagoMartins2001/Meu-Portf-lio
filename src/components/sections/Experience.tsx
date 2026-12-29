@@ -63,42 +63,68 @@ function formatCount(index: number, total: number) {
     return `${String(index + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
 }
 
+function depthSettings(isMobile: boolean, isTablet: boolean) {
+    return {
+        maxRotate: 0,
+        sideScale: isMobile ? 0.88 : 0.86,
+        pull: isMobile ? 14 : isTablet ? 18 : 22,
+        sideWidth: isMobile ? 95 : isTablet ? 82 : 80,
+        depth: isMobile ? -28 : -40,
+    };
+}
+
 function applyCoverflow(slides: HTMLElement[], progress: number, hoveredIndex: number | null = null) {
     const count = slides.length;
     if (count === 0) return;
 
+    const width = window.innerWidth;
+    const isMobile = width < 640;
+    const isTablet = width < 1024;
+    const { maxRotate, sideScale, pull, sideWidth, depth } = depthSettings(isMobile, isTablet);
     const slideWidth = slides[0]?.offsetWidth ?? 0;
 
     slides.forEach((node, slideIndex) => {
         const normalized = wrappedDiff(slideIndex, progress, count);
         const abs = Math.abs(normalized);
-        const turning = clamp(normalized, -1, 1);
+        const rotate = clamp(normalized, -1.7, 1.7) * maxRotate * -1;
         const hoverScale = slideIndex === hoveredIndex ? 1.02 : 1;
-        const rotate = turning * -82;
-        const shift = turning * slideWidth * 0.55;
-        const visible = abs < 0.56;
-        const opacity = visible ? 1 : 0;
+        const scale = (1 - Math.min(abs, 1.35) * (1 - sideScale)) * hoverScale;
+        const translateX = normalized * -pull;
+        const translateY = Math.min(abs, 1) * (isMobile ? 4 : 10);
+        const translateZ = depth * Math.min(abs, 1);
+        const zIndex = Math.round(50 - abs * 12);
+        const opacity = abs > 1.45 ? clamp(1 - (abs - 1.45) * 1.4, 0, 1) : 1;
 
-        node.style.transform = `translateX(-50%)`;
-        node.style.zIndex = String(visible ? Math.round(20 - abs * 8) : 1);
+        node.style.transform = `translateX(calc(-50% + ${normalized * slideWidth}px))`;
+        node.style.zIndex = String(Math.max(1, zIndex));
         node.style.opacity = String(opacity);
         node.style.pointerEvents = "none";
 
         const cardNode = node.querySelector<HTMLElement>("[data-experience-card]");
         if (!cardNode) return;
 
-        cardNode.style.width = "100%";
-        cardNode.style.marginLeft = "auto";
-        cardNode.style.marginRight = "auto";
-        cardNode.style.transformOrigin = "right center";
-        cardNode.style.transform = `translateX(${shift}px) rotateY(${rotate}deg) scale(${hoverScale})`;
-        cardNode.style.pointerEvents = visible && abs < 0.98 ? "auto" : "none";
-        cardNode.style.borderColor = abs < 0.5 ? "rgba(96,165,250,0.48)" : "rgba(255,255,255,0.13)";
-        cardNode.style.backgroundColor = "#111";
-        cardNode.style.backgroundImage = abs < 0.5 ? "linear-gradient(160deg,#151515 0%,#111 55%)" : "none";
-        cardNode.style.boxShadow = abs < 0.5
-            ? "0 0 0 1px rgba(37,99,235,0.12), 0 20px 60px rgba(0,0,0,0.5), 0 0 45px rgba(37,99,235,0.12)"
-            : "0 18px 45px rgba(0,0,0,0.35)";
+        cardNode.style.transform = `translateX(${translateX}%) translateY(${translateY}px) translateZ(${translateZ}px) rotateY(${rotate}deg) scale(${scale})`;
+        cardNode.style.transformOrigin = "center center";
+        cardNode.style.pointerEvents = abs < 1.45 ? "auto" : "none";
+        cardNode.style.borderColor = "";
+        cardNode.style.backgroundColor = "";
+        cardNode.style.backgroundImage = "";
+        cardNode.style.boxShadow = "";
+
+        const t = clamp(abs, 0, 1);
+        const cardWidth = 100 - t * (100 - sideWidth);
+        cardNode.style.width = `${cardWidth}%`;
+
+        if (normalized < -0.04) {
+            cardNode.style.marginLeft = "auto";
+            cardNode.style.marginRight = "0";
+        } else if (normalized > 0.04) {
+            cardNode.style.marginLeft = "0";
+            cardNode.style.marginRight = "auto";
+        } else {
+            cardNode.style.marginLeft = "auto";
+            cardNode.style.marginRight = "auto";
+        }
     });
 }
 
@@ -431,7 +457,13 @@ export function Experience() {
 
     const handleCardActivate = (index: number) => {
         if (dragMoved.current) return;
-        setExpandedIndex(index);
+
+        if (index === selectedIndex) {
+            setExpandedIndex(index);
+            return;
+        }
+
+        goTo(index);
     };
 
     const onCarouselKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -505,7 +537,7 @@ export function Experience() {
                             type="button"
                             onClick={scrollPrev}
                             aria-label={copy.previous}
-                            className="absolute left-1 top-1/2 z-50 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:left-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                            className="absolute left-1 top-1/2 z-[60] hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:left-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
                         >
                             <ArrowLeft size={19} />
                         </button>
@@ -513,7 +545,7 @@ export function Experience() {
                             type="button"
                             onClick={scrollNext}
                             aria-label={copy.next}
-                            className="absolute right-1 top-1/2 z-50 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:right-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                            className="absolute right-1 top-1/2 z-[60] hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#2563EB] bg-[#2563EB] text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:right-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
                         >
                             <ArrowRight size={19} />
                         </button>
@@ -546,10 +578,10 @@ export function Experience() {
                             renderCoverflow();
                         }}
                     >
-                        <div className="relative h-[456px] touch-pan-y [perspective:1600px] [transform-style:preserve-3d] sm:h-[487px] lg:h-[529px]">
+                        <div className="relative h-[456px] touch-pan-y [transform-style:preserve-3d] sm:h-[487px] lg:h-[529px]">
                             {items.map((exp, index) => {
                                 const active = index === selectedIndex;
-                                const showFull = !compactViewport;
+                                const showFull = active && !compactViewport;
 
                                 return (
                                     <div
@@ -572,7 +604,11 @@ export function Experience() {
                                                 if (event.pointerType !== "mouse") return;
                                                 setHoveredIndex((current) => (current === index ? null : current));
                                             }}
-                                            className="flex h-[456px] w-full cursor-pointer flex-col rounded-2xl border border-white/13 bg-[#111] p-5 text-left shadow-[0_18px_45px_rgba(0,0,0,0.35)] sm:h-[487px] sm:p-6 lg:h-[529px] lg:p-[1.875rem]"
+                                            className={`flex h-[456px] w-full cursor-pointer flex-col rounded-2xl border p-5 text-left transition-[border-color,box-shadow] duration-300 sm:h-[487px] sm:p-6 lg:h-[529px] lg:p-[1.875rem] ${
+                                                active
+                                                    ? "border-[rgba(96,165,250,0.48)] bg-[linear-gradient(160deg,#151515_0%,#111_55%)] shadow-[0_0_0_1px_rgba(37,99,235,0.12),0_20px_60px_rgba(0,0,0,0.5),0_0_45px_rgba(37,99,235,0.12)]"
+                                                    : "border-white/13 bg-[#111] shadow-[0_18px_45px_rgba(0,0,0,0.35)]"
+                                            }`}
                                         >
                                             {showFull ? (
                                                 <>
@@ -599,7 +635,7 @@ export function Experience() {
                                                         {exp.company}
                                                     </p>
                                                     <div className="mt-4 min-h-0 flex-1 overflow-hidden border-t border-white/7 pt-4">
-                                                        <ActivityList items={exp.description.slice(0, 2)} />
+                                                        <ActivityList items={exp.description.slice(0, compactViewport && active ? 2 : 1)} />
                                                         <p className="mt-4 text-[13px] font-semibold text-[#60A5FA]">
                                                             {copy.seeAll.replace("{n}", String(exp.description.length))}
                                                         </p>
