@@ -7,7 +7,6 @@ import { createPortal } from "react-dom";
 import { useLenis } from "lenis/react";
 import { useLanguage } from "@/context/LanguageContext";
 
-const ROTATION_MS_PER_CARD = 8000;
 const STEP_MS = 520;
 const DRAG_THRESHOLD = 8;
 
@@ -189,8 +188,6 @@ export function Experience() {
     const [selectedIndex, setSelectedIndex] = useState(0);
     const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-    const [dragging, setDragging] = useState(false);
-    const [pageHidden, setPageHidden] = useState(false);
     const [reduceMotion, setReduceMotion] = useState(false);
     const [slideDirection, setSlideDirection] = useState(1);
     const [mounted, setMounted] = useState(false);
@@ -200,20 +197,16 @@ export function Experience() {
     const dialogRef = useRef<HTMLDivElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
     const carouselRef = useRef<HTMLDivElement>(null);
-    const carouselAreaRef = useRef<HTMLDivElement>(null);
     const viewportRef = useRef<HTMLDivElement>(null);
-    const pointerRef = useRef<{ x: number; y: number } | null>(null);
     const dragMoved = useRef(false);
     const dragState = useRef<{ startX: number; startProgress: number; lastProgress: number } | null>(null);
     const progressRef = useRef(0);
     const stepRef = useRef<StepAnimation | null>(null);
+    const frameRef = useRef(0);
     const hoveredIndexRef = useRef<number | null>(null);
-    const pausedRef = useRef(false);
     const selectedIndexRef = useRef(0);
-    const carouselHoveredRef = useRef(false);
     hoveredIndexRef.current = hoveredIndex;
     const expanded = expandedIndex !== null;
-    pausedRef.current = carouselHoveredRef.current || expanded || dragging || pageHidden;
 
     const slides = useCallback(() => {
         return Array.from(viewportRef.current?.querySelectorAll<HTMLElement>("[data-experience-slide]") ?? []);
@@ -228,6 +221,14 @@ export function Experience() {
         }
     }, [items.length, slides]);
 
+    const stopStep = useCallback(() => {
+        if (frameRef.current) {
+            window.cancelAnimationFrame(frameRef.current);
+            frameRef.current = 0;
+        }
+        stepRef.current = null;
+    }, []);
+
     const startStep = useCallback(
         (delta: number) => {
             if (Math.abs(delta) < 1e-4) return;
@@ -237,8 +238,33 @@ export function Experience() {
                 start: performance.now(),
                 duration: STEP_MS,
             };
+
+            if (frameRef.current) return;
+
+            const tick = (now: number) => {
+                const step = stepRef.current;
+                if (!step) {
+                    frameRef.current = 0;
+                    return;
+                }
+
+                const t = clamp((now - step.start) / step.duration, 0, 1);
+                progressRef.current = wrapProgress(step.from + step.delta * easeOutCubic(t), items.length);
+                if (t >= 1) {
+                    progressRef.current = wrapProgress(step.from + step.delta, items.length);
+                    stepRef.current = null;
+                    frameRef.current = 0;
+                    renderCoverflow();
+                    return;
+                }
+
+                renderCoverflow();
+                frameRef.current = window.requestAnimationFrame(tick);
+            };
+
+            frameRef.current = window.requestAnimationFrame(tick);
         },
-        []
+        [items.length, renderCoverflow]
     );
 
     const scrollPrev = useCallback(() => {
@@ -258,15 +284,6 @@ export function Experience() {
         [items.length, startStep]
     );
 
-    const settleIncomingCard = useCallback(() => {
-        const progress = progressRef.current;
-        const wrapped = wrapProgress(progress, items.length);
-        const rounded = Math.round(wrapped);
-        const incoming = Math.abs(wrapped - rounded) < 0.001 ? rounded % items.length : Math.ceil(wrapped) % items.length;
-        const delta = incoming - wrapped;
-        startStep(delta < 0 ? delta + items.length : delta);
-    }, [items.length, startStep]);
-
     const closeExpanded = useCallback(() => {
         setExpandedIndex(null);
     }, []);
@@ -278,47 +295,26 @@ export function Experience() {
             setSlideDirection(direction);
             setExpandedIndex(next);
             progressRef.current = next;
-            stepRef.current = null;
+            stopStep();
             selectedIndexRef.current = next;
             setSelectedIndex(next);
-        },
-        [expandedIndex, items.length]
-    );
-
-    useEffect(() => {
-        let frame = 0;
-        let last = performance.now();
-
-        const tick = (now: number) => {
-            const dt = Math.min(48, now - last);
-            last = now;
-            const step = stepRef.current;
-
-            if (step) {
-                const t = clamp((now - step.start) / step.duration, 0, 1);
-                progressRef.current = wrapProgress(step.from + step.delta * easeOutCubic(t), items.length);
-                if (t >= 1) {
-                    progressRef.current = wrapProgress(step.from + step.delta, items.length);
-                    stepRef.current = null;
-                }
-            } else if (!pausedRef.current && !dragState.current) {
-                progressRef.current = wrapProgress(
-                    progressRef.current + dt / ROTATION_MS_PER_CARD,
-                    items.length
-                );
-            }
-
             renderCoverflow();
-            frame = window.requestAnimationFrame(tick);
-        };
-
-        frame = window.requestAnimationFrame(tick);
-        return () => window.cancelAnimationFrame(frame);
-    }, [items.length, renderCoverflow]);
+        },
+        [expandedIndex, items.length, renderCoverflow, stopStep]
+    );
 
     useEffect(() => {
         renderCoverflow();
     }, [hoveredIndex, language, renderCoverflow]);
+
+    useEffect(() => {
+        const onResize = () => renderCoverflow();
+        window.addEventListener("resize", onResize);
+        return () => {
+            window.removeEventListener("resize", onResize);
+            stopStep();
+        };
+    }, [renderCoverflow, stopStep]);
 
     useEffect(() => {
         setMounted(true);
@@ -338,22 +334,11 @@ export function Experience() {
     }, []);
 
     useEffect(() => {
-        const onVisibility = () => setPageHidden(document.hidden);
-        onVisibility();
-        document.addEventListener("visibilitychange", onVisibility);
-        return () => document.removeEventListener("visibilitychange", onVisibility);
-    }, []);
-
-    useEffect(() => {
         const endDrag = () => {
             const drag = dragState.current;
-            if (!drag) {
-                setDragging(false);
-                return;
-            }
+            if (!drag) return;
 
             dragState.current = null;
-            setDragging(false);
 
             if (!dragMoved.current) return;
 
@@ -369,26 +354,6 @@ export function Experience() {
             window.removeEventListener("pointercancel", endDrag);
         };
     }, [startStep]);
-
-    useEffect(() => {
-        const onPointerMove = (event: PointerEvent) => {
-            pointerRef.current = { x: event.clientX, y: event.clientY };
-        };
-        window.addEventListener("pointermove", onPointerMove);
-        return () => window.removeEventListener("pointermove", onPointerMove);
-    }, []);
-
-    useEffect(() => {
-        if (expanded) return;
-        const point = pointerRef.current;
-        const area = carouselAreaRef.current;
-        if (!point || !area) return;
-
-        const rect = area.getBoundingClientRect();
-        const inside = point.x >= rect.left && point.x <= rect.right && point.y >= rect.top && point.y <= rect.bottom;
-        carouselHoveredRef.current = inside;
-        pausedRef.current = inside || dragging || pageHidden;
-    }, [expanded, dragging, pageHidden]);
 
     useEffect(() => {
         if (expanded) return;
@@ -518,19 +483,10 @@ export function Experience() {
                     className="outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
                 >
                     <div
-                        ref={carouselAreaRef}
                         className="group relative isolate"
-                        onPointerEnter={(event) => {
-                            if (event.pointerType !== "mouse") return;
-                            carouselHoveredRef.current = true;
-                            pausedRef.current = true;
-                            settleIncomingCard();
-                        }}
                         onPointerLeave={(event) => {
                             if (event.pointerType !== "mouse") return;
-                            carouselHoveredRef.current = false;
                             setHoveredIndex(null);
-                            pausedRef.current = expanded || dragging || pageHidden;
                         }}
                     >
                         <button
@@ -554,15 +510,13 @@ export function Experience() {
                         ref={viewportRef}
                         onPointerDown={(event) => {
                             if (event.pointerType === "mouse" && event.button !== 0) return;
-                            if (event.pointerType === "mouse" && carouselHoveredRef.current) return;
                             dragMoved.current = false;
-                            stepRef.current = null;
+                            stopStep();
                             dragState.current = {
                                 startX: event.clientX,
                                 startProgress: progressRef.current,
                                 lastProgress: progressRef.current,
                             };
-                            setDragging(true);
                             event.currentTarget.setPointerCapture(event.pointerId);
                         }}
                         onPointerMove={(event) => {
