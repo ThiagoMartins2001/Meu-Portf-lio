@@ -426,7 +426,7 @@ export function Experience() {
                         </p>
                     </div>
 
-                    <div className="flex shrink-0 items-center gap-2.5 self-end">
+                    <div className="hidden shrink-0 items-center gap-2.5 self-end">
                         <button
                             type="button"
                             onClick={scrollPrev}
