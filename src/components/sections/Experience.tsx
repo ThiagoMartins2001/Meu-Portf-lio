@@ -425,25 +425,6 @@ export function Experience() {
                             {copy.description}
                         </p>
                     </div>
-
-                    <div className="hidden shrink-0 items-center gap-2.5 self-end">
-                        <button
-                            type="button"
-                            onClick={scrollPrev}
-                            aria-label={copy.previous}
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/12 bg-white/5 text-[#E6F0FA] transition-colors hover:border-white/25 hover:bg-white/10"
-                        >
-                            <ArrowLeft size={19} />
-                        </button>
-                        <button
-                            type="button"
-                            onClick={scrollNext}
-                            aria-label={copy.next}
-                            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#3b82f6] bg-[#2563EB] text-white shadow-[0_0_22px_rgba(37,99,235,0.3)] transition-colors hover:bg-[#1d4ed8]"
-                        >
-                            <ArrowRight size={19} />
-                        </button>
-                    </div>
                 </motion.div>
 
                 <div
@@ -455,6 +436,23 @@ export function Experience() {
                     onKeyDown={onCarouselKeyDown}
                     className="outline-none focus-visible:ring-2 focus-visible:ring-[#60A5FA]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0a]"
                 >
+                    <div className="group relative">
+                        <button
+                            type="button"
+                            onClick={scrollPrev}
+                            aria-label={copy.previous}
+                            className="absolute left-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/12 bg-[#0a0a0a]/80 text-[#E6F0FA] opacity-0 shadow-[0_8px_24px_rgba(0,0,0,0.35)] backdrop-blur-sm transition-[opacity,border-color,background-color] duration-200 pointer-events-none hover:border-white/25 hover:bg-white/10 focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:left-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                        >
+                            <ArrowLeft size={19} />
+                        </button>
+                        <button
+                            type="button"
+                            onClick={scrollNext}
+                            aria-label={copy.next}
+                            className="absolute right-1 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[#3b82f6] bg-[#2563EB]/90 text-white opacity-0 shadow-[0_0_22px_rgba(37,99,235,0.3)] backdrop-blur-sm transition-[opacity,background-color] duration-200 pointer-events-none hover:bg-[#1d4ed8] focus-visible:pointer-events-auto focus-visible:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:opacity-100 sm:right-2 [@media(hover:hover)_and_(pointer:fine)]:flex"
+                        >
+                            <ArrowRight size={19} />
+                        </button>
                     <div
                         className="overflow-hidden py-4 [perspective:1500px] sm:py-6"
                         ref={emblaRef}
@@ -540,6 +538,7 @@ export function Experience() {
                                 );
                             })}
                         </div>
+                    </div>
                     </div>
                 </div>
 
